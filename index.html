@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<script src="occ-animate.js"></script>
+<style>
+html,body{margin:0;padding:0;background:rgb(242,244,247);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:rgb(0,144,179);text-decoration:none}a:hover{color:rgb(0,115,143)}
+@keyframes occSpin{to{transform:rotate(360deg)}}
+@keyframes occPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes occBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+</style>
+<link rel="preload" as="image" href="assets/loading-bg-hd.jpg">
+<link rel="preload" as="image" href="assets/vna-logo.png">
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;width:100%;min-height:100vh;background:rgb(242,244,247);overflow:clip">
+<div ref="{{ pinRef }}" style="position:sticky;top:0;z-index:40;height:44px;overflow:visible">
+  <div data-occ="head" ref="{{ headRef }}" style="position:relative;width:1920px;height:44px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);transform-origin:0 0;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;gap:16px;padding:4px 6px;align-items:center;box-sizing:border-box">
+    <div style="display:flex;gap:6px;align-items:center;width:399px;height:32px;flex-shrink:0">
+      <div style="position:relative;width:32px;height:32px;flex-shrink:0"><img src="assets/brand-logo.svg" alt="" style="position:absolute;left:0.406px;top:6.617px;width:31.586px;height:19.023px"></div>
+      <span style="font-weight:700;font-size:20px;line-height:30px;white-space:nowrap;color:rgb(0,11,23)">Trung tâm Điều hành Khai thác · OCC</span>
+    </div>
+    <div ref="{{ ddRef }}" onClick="{{ toggleDD }}" style="position:relative;width:220px;height:36px;flex-shrink:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(208,213,221);display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;box-sizing:border-box;cursor:pointer;user-select:none;z-index:30" style-hover="box-shadow:inset 0 0 0 1px rgb(0,115,143)">
+      <span style="flex:1;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23)">{{ curSec }}</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="rgb(0,11,23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;transform:rotate({{ ddRot }}deg)"><path d="M5 7.5l5 5 5-5"></path></svg>
+      <sc-if value="{{ ddOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:0;top:40px;width:240px;padding:4px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236),0 12px 16px -4px rgba(16,24,40,0.1),0 4px 6px -2px rgba(16,24,40,0.05);display:flex;flex-direction:column;gap:2px;box-sizing:border-box">
+          <sc-for list="{{ secs }}" as="o" hint-placeholder-count="6">
+            <div onClick="{{ o.go }}" style="height:36px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:8px;font-weight:{{ o.fw }};font-size:12px;line-height:16px;color:{{ o.c }};background:{{ o.bg }}" style-hover="background:rgb(239,248,255)"><span style="flex:1">{{ o.l }}</span><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgb(0,144,179)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"></path></svg></sc-if></div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div style="flex:1;height:10px"></div>
+    <div style="display:flex;align-items:center;width:162px;height:32px;flex-shrink:0;padding:2px;box-sizing:border-box;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236)">
+      <div style="flex:1;height:28px;border-radius:4px;background:rgb(0,144,179);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;line-height:20px;color:#fff">Default</div>
+      <div style="flex:1;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;line-height:20px;color:rgb(24,34,48)">Custom</div>
+    </div>
+  </div>
+</div>
+<div ref="{{ stageRef }}" data-occ-stage="1" style="position:relative;width:1920px;height:5712px;transform-origin:0 0;background:rgb(242,244,247);display:flex;flex-direction:column;font-family:Inter,sans-serif;color:rgb(0,11,23)">
+  
+
+  <div style="position:relative;display:flex;flex-direction:column;gap:12px;padding:12px 24px;box-sizing:border-box;flex:1">
+    <section data-screen-label="Sản lượng" style="display:flex;flex-direction:column;gap:12px;height:1107px;flex-shrink:0">
+      <div style="position:relative;height:32px;display:flex;align-items:center;flex-shrink:0;overflow:hidden">
+        <div style="position:relative;width:194px;height:32px;display:flex;gap:6px;padding:0 8px;align-items:center;box-sizing:border-box;flex-shrink:0">
+          <img data-crop="sec-sanluong" src="assets/ic/sec-sanluong.png" alt="" style="width:20px;height:20px;flex-shrink:0">
+          <span style="font-weight:700;font-size:20px;line-height:30px;white-space:nowrap;color:rgb(0,144,179)">Sản lượng</span>
+          <div style="position:absolute;left:4px;top:22px;width:140.453px;height:7px;background:linear-gradient(0deg, rgba(48,134,243,0.22) 0%, rgba(48,134,243,0) 100%);filter:blur(1.5px);pointer-events:none"></div><svg width="144.453" height="3" viewBox="0 0 144.453 3" preserveAspectRatio="none" style="position:absolute;left:0;top:29px"><path d="M 144.453 3 L 5 3 L 0 0 L 144.453 0 Z" fill="rgb(0,144,179)"></path></svg>
+        </div>
+        <div style="position:relative;height:32px;flex:1;overflow:visible"><svg width="1799.349" height="6" viewBox="0 0 1799.349 6" style="position:absolute;left:-49.5px;top:25px"><path d="M 0 5 L 0 6 L 4.207 6 L 13.207 1 L 18 1 L 1799.349 1.033 L 1799.349 0.033 L 18 0 L 12.793 0 L 3.793 5 L 0 5 Z" fill="rgb(208,213,221)" fill-rule="evenodd"></path></svg></div>
+      </div>
+      <div style="display:flex;gap:12px;height:114px;flex-shrink:0">
+        <sc-for list="{{ kpiSL }}" as="k" hint-placeholder-count="6">
+          <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;height:114px;overflow:hidden;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:4px;padding:8px 12px 4px;box-sizing:border-box">
+            <span style="font-weight:500;font-size:12px;line-height:16px;white-space:nowrap;color:rgb(24,34,48)">{{ k.t }}</span>
+            <div style="height:40px;display:flex;gap:8px;padding:4px 0;align-items:center;box-sizing:border-box;flex-shrink:0">
+              <span data-occ="n" style="font-weight:700;font-size:24px;line-height:32px;white-space:nowrap;color:{{ k.vc }}">{{ k.v }}</span>
+              <sc-for list="{{ k.chips }}" as="c" hint-placeholder-count="0">
+                <span style="display:flex;align-items:center;gap:3px;height:16px;padding:0 5px;border-radius:4px;font-weight:500;font-size:10px;line-height:12px;white-space:nowrap;box-sizing:border-box;background:{{ c.bg }};box-shadow:inset 0 0 0 0.7px {{ c.bd }};color:{{ c.c }}"><sc-if value="{{ c.up }}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l3.5-3.5 2 2L11 3"></path><path d="M8 3h3v3"></path></svg></sc-if><sc-if value="{{ c.down }}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3l3.5 3.5 2-2L11 9"></path><path d="M8 9h3V6"></path></svg></sc-if>{{ c.t }}</span>
+              </sc-for>
+            </div>
+            <div style="height:0;border-top:1px dashed rgb(208,213,221);flex-shrink:0"></div>
+            <div style="height:32px;display:flex;align-items:center;padding:6px 0;box-sizing:border-box;flex-shrink:0"><span style="font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;color:rgb(71,84,103)">{{ k.s }}</span></div>
+            <img data-crop="{{ k.ic }}" src="{{ k.src }}" alt="" style="position:absolute;right:18px;top:13px;width:36px;height:36px">
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:12px;height:639px;flex-shrink:0">
+        <div data-occ="card" style="position:relative;width:930px;height:639px;flex-shrink:0;overflow:hidden;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column">
+          <div style="height:40px;flex-shrink:0;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;gap:8px;padding:6px 12px;align-items:center;box-sizing:border-box;border-radius:6px 6px 0 0">
+            <img data-crop="map-ic" src="assets/ic/map-ic.png" alt="" style="width:16px;height:16px;flex-shrink:0">
+            <span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">2D Fleet Map</span>
+            <span style="display:flex;align-items:center;gap:4px;width:105px;height:24px;flex-shrink:0;border-radius:4px;background:rgb(0,144,179);padding:0 6px;box-sizing:border-box;font-weight:500;font-size:12px;line-height:16px;color:#fff;white-space:nowrap"><img data-crop="chip-op" src="assets/ic/chip-op.png" alt="" style="width:14px;height:14px">22 Operating</span>
+            <span style="display:flex;align-items:center;gap:4px;width:116px;height:24px;flex-shrink:0;border-radius:4px;background:rgb(239,104,32);padding:0 6px;box-sizing:border-box;font-weight:500;font-size:12px;line-height:16px;color:#fff;white-space:nowrap"><img data-crop="chip-mt" src="assets/ic/chip-mt.png" alt="" style="width:14px;height:14px">3 Maintenance</span>
+            <span style="font-weight:700;font-size:14px;line-height:20px;white-space:nowrap">Total: 94</span>
+            <div style="flex:1"></div>
+            <div style="position:relative;width:100px;height:28px;flex-shrink:0"><img data-crop="map-zoom" src="assets/ic/map-zoom.png" alt="" style="width:100px;height:28px;display:block"><div data-map-btn="out" title="Thu nhỏ" style="position:absolute;left:0;top:0;width:33px;height:28px;cursor:pointer;border-radius:6px" style-hover="background:rgba(0,11,23,0.06)"></div><div data-map-btn="in" title="Phóng to" style="position:absolute;left:34px;top:0;width:33px;height:28px;cursor:pointer;border-radius:6px" style-hover="background:rgba(0,11,23,0.06)"></div><div data-map-btn="reset" title="Về mặc định" style="position:absolute;left:68px;top:0;width:32px;height:28px;cursor:pointer;border-radius:6px" style-hover="background:rgba(0,11,23,0.06)"></div></div>
+          </div>
+          <div style="position:relative;width:928px;height:597px;margin-left:1px;margin-top:1px;overflow:hidden;background:rgb(218,238,255)">
+            <iframe data-fleet-map="1" src="fleet-map.html" title="2D Fleet Map" scrolling="no" style="position:absolute;inset:0;width:928px;height:597px;border:0;display:block;background:rgb(218,238,255)"></iframe>
+          </div>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <div data-occ="card" style="position:relative;height:302px;flex-shrink:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+            <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+              <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Chuyến bay theo khung giờ</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+              <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(0,144,179)"></span>Đã khai thác</span>
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(228,231,236)"></span>Kế hoạch</span>
+              </div>
+            </div>
+            <div style="position:relative;height:224px;flex-shrink:0">
+              <sc-for list="{{ hourGrid }}" as="g" hint-placeholder-count="5">
+                <div style="position:absolute;left:32px;top:{{ g.y }}px;width:851px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+                <span style="position:absolute;left:0;top:{{ g.ly }}px;width:26px;text-align:right;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ g.l }}</span>
+              </sc-for>
+              <sc-for list="{{ hours }}" as="b" hint-placeholder-count="24">
+                <div data-tip="{{ b.tipP }}" data-occ="v" style="position:absolute;left:{{ b.x }}px;top:{{ b.pt }}px;width:30px;height:{{ b.ph }}px;;border-radius:2px 2px 0 0;background:rgb(228,231,236)"></div>
+                <div data-tip="{{ b.tipA }}" data-occ="v" style="position:absolute;left:{{ b.x }}px;top:{{ b.at }}px;width:30px;height:{{ b.ah }}px;;border-radius:2px 2px 0 0;background:linear-gradient(119.476deg, rgb(0,144,179) 0%, rgb(6,178,220) 97.19%)"></div>
+                <span data-occ="lbl" style="position:absolute;left:{{ b.x }}px;top:{{ b.lt }}px;width:30px;text-align:center;font-weight:700;font-size:10px;line-height:12px">{{ b.lv }}</span>
+                <span data-occ="lbl" style="position:absolute;left:{{ b.x }}px;top:{{ b.lt2 }}px;width:30px;text-align:center;font-weight:700;font-size:10px;line-height:12px">{{ b.lv2 }}</span>
+                <span style="position:absolute;left:{{ b.xl }}px;top:210px;width:40px;text-align:center;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ b.xlab }}</span>
+              </sc-for>
+            </div>
+          </div>
+          <div data-occ="card" style="position:relative;flex:1;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+            <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+              <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Cơ cấu chuyến bay theo loại hình</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+              <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(0,144,179)"></span>VN</span>
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(48,134,243)"></span>0V</span>
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:linear-gradient(90deg, rgb(249,192,47) 0%, rgb(201,155,38) 100%)"></span>BL</span>
+              </div>
+            </div>
+            <div style="position:relative;flex:1">
+              <sc-for list="{{ mixGrid }}" as="g" hint-placeholder-count="5">
+                <div style="position:absolute;left:{{ g.x }}px;top:0;width:0;height:230px;border-left:1px dashed rgb(228,231,236)"></div>
+                <span style="position:absolute;left:{{ g.lx }}px;top:244px;width:40px;text-align:center;font-weight:500;font-size:11px;line-height:14px;color:rgb(71,84,103)">{{ g.l }}</span>
+              </sc-for>
+              <div style="position:absolute;left:0;top:230px;width:885px;height:0;border-top:1px solid rgb(228,231,236)"></div>
+              <sc-for list="{{ mixRows }}" as="r" hint-placeholder-count="6">
+                <div style="position:absolute;left:0;top:{{ r.y }}px;width:885px;height:24px;display:flex;align-items:center">
+                  <span style="width:99px;flex-shrink:0;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23)">{{ r.l }}</span>
+                  <div style="position:relative;width:626px;height:24px;flex-shrink:0;border-radius:6px;background:rgb(228,231,236);overflow:hidden">
+                    <div data-tip="{{ r.tip }}" data-occ="h" style="position:absolute;left:0;top:0;height:24px;width:{{ r.vn }}px;background:linear-gradient(90deg, rgb(0,144,179) 0%, rgb(6,178,220) 100%)"></div>
+                    <div data-tip="{{ r.tip }}" data-occ="h" style="position:absolute;left:{{ r.ovx }}px;top:0;height:24px;width:{{ r.ov }}px;background:linear-gradient(90deg, rgb(48,134,243) 0%, rgb(60,122,188) 100%)"></div>
+                    <div data-tip="{{ r.tip }}" data-occ="h" style="position:absolute;left:{{ r.blx }}px;top:0;height:24px;width:{{ r.bl }}px;background:linear-gradient(90deg, rgb(249,192,47) 0%, rgb(147,113,28) 100%)"></div>
+                  </div>
+                  <div style="flex:1;display:flex;justify-content:flex-end;align-items:center;gap:6px;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23);white-space:nowrap"><span>{{ r.c }}</span><span>|</span><span style="width:40px;text-align:right">{{ r.p }}</span></div>
+                </div>
+                <div style="position:absolute;left:0;top:{{ r.sy }}px;width:885px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex:1;min-height:0">
+        <div data-occ="card" style="position:relative;width:712px;flex-shrink:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+          <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+            <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Giờ bay theo đội tàu</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+            <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(48,134,243)"></span>Kế hoạch</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(0,144,179)"></span>Thực hiện</span>
+            </div>
+          </div>
+          <div style="position:relative;flex:1">
+            <sc-for list="{{ fleetGrid }}" as="g" hint-placeholder-count="5">
+              <div style="position:absolute;left:32px;top:{{ g.y }}px;width:656px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:0;top:{{ g.ly }}px;width:26px;text-align:right;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ g.l }}</span>
+            </sc-for>
+            <sc-for list="{{ fleetBars }}" as="b" hint-placeholder-count="10">
+              <div data-tip="{{ b.tip }}" data-occ="v" style="position:absolute;left:{{ b.x }}px;top:{{ b.t }}px;width:30px;height:{{ b.h }}px;border-radius:2px 2px 0 0;background:{{ b.bg }}"></div>
+              <span data-occ="lbl" style="position:absolute;left:{{ b.x }}px;top:{{ b.lt }}px;width:30px;text-align:center;font-weight:700;font-size:10px;line-height:12px">{{ b.v }}</span>
+            </sc-for>
+            <sc-for list="{{ fleetX }}" as="x" hint-placeholder-count="5">
+              <span style="position:absolute;left:{{ x.x }}px;top:188px;width:66px;text-align:center;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ x.l }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div data-occ="card" style="position:relative;flex:1;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+          <div style="height:28px;display:flex;gap:8px;align-items:center;flex-shrink:0"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Danh sách chuyến bay VIP</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">6 chuyến trong ngày</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+          <div style="border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(228,231,236)">
+            <div style="display:flex;height:28px;background:rgb(242,244,247);font-weight:600;font-size:12px;line-height:16px;color:rgb(24,34,48)">
+              <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Chuyến bay</div>
+              <div style="width:229px;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Loại</div>
+              <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">DEP</div>
+              <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">ARR</div>
+              <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">ETD</div>
+              <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">ETA</div>
+              <div style="flex:1;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">Trạng thái</div>
+            </div>
+            <sc-for list="{{ vipRows }}" as="r" hint-placeholder-count="6">
+              <div style="display:flex;height:32px;background:#fff;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.f }}</div>
+                <div style="width:229px;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">
+                  <span style="display:flex;align-items:center;gap:2px;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;white-space:nowrap;background:{{ r.tbg }};box-shadow:inset 0 0 0 0.7px {{ r.tbd }};color:{{ r.tc }}"><sc-if value="{{ r.crown }}" hint-placeholder-val="{{ false }}"><img data-crop="crown" src="assets/ic/crown.png" alt="" style="width:10px;height:10px"></sc-if>{{ r.t }}</span>
+                </div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.d }}</div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.a }}</div>
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.etd }}</div>
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.eta }}</div>
+                <div style="flex:1;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">
+                  <span style="display:flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;white-space:nowrap;background:{{ r.sbg }};box-shadow:inset 0 0 0 0.7px {{ r.sbd }};color:{{ r.sc }}">{{ r.s }}</span>
+                </div>
+              </div>
+            </sc-for>
+<div data-more="1" style="display:none"><sc-for list="{{ vipRowsMore }}" as="r" hint-placeholder-count="0">
+              <div style="display:flex;height:32px;background:#fff;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.f }}</div>
+                <div style="width:229px;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">
+                  <span style="display:flex;align-items:center;gap:2px;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;white-space:nowrap;background:{{ r.tbg }};box-shadow:inset 0 0 0 0.7px {{ r.tbd }};color:{{ r.tc }}"><sc-if value="{{ r.crown }}" hint-placeholder-val="{{ false }}"><img data-crop="crown" src="assets/ic/crown.png" alt="" style="width:10px;height:10px"></sc-if>{{ r.t }}</span>
+                </div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.d }}</div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.a }}</div>
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.etd }}</div>
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.eta }}</div>
+                <div style="flex:1;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">
+                  <span style="display:flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;white-space:nowrap;background:{{ r.sbg }};box-shadow:inset 0 0 0 0.7px {{ r.sbd }};color:{{ r.sc }}">{{ r.s }}</span>
+                </div>
+              </div>
+            </sc-for></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-screen-label="OTP / OSP" style="display:flex;flex-direction:column;gap:12px;height:976px;flex-shrink:0">
+      <div style="position:relative;height:32px;display:flex;align-items:center;flex-shrink:0;overflow:hidden">
+        <div style="position:relative;width:194px;height:32px;display:flex;gap:6px;padding:0 8px;align-items:center;box-sizing:border-box;flex-shrink:0">
+          <img data-crop="sec-otp" src="assets/ic/sec-otp.png" alt="" style="width:20px;height:20px;flex-shrink:0">
+          <span style="font-weight:700;font-size:20px;line-height:30px;white-space:nowrap;color:rgb(0,144,179)">OTP / OSP</span>
+          <div style="position:absolute;left:4px;top:22px;width:140.453px;height:7px;background:linear-gradient(0deg, rgba(48,134,243,0.22) 0%, rgba(48,134,243,0) 100%);filter:blur(1.5px);pointer-events:none"></div><svg width="144.453" height="3" viewBox="0 0 144.453 3" preserveAspectRatio="none" style="position:absolute;left:0;top:29px"><path d="M 144.453 3 L 5 3 L 0 0 L 144.453 0 Z" fill="rgb(0,144,179)"></path></svg>
+        </div>
+        <div style="position:relative;height:32px;flex:1;overflow:visible"><svg width="1799.349" height="6" viewBox="0 0 1799.349 6" style="position:absolute;left:-49.5px;top:25px"><path d="M 0 5 L 0 6 L 4.207 6 L 13.207 1 L 18 1 L 1799.349 1.033 L 1799.349 0.033 L 18 0 L 12.793 0 L 3.793 5 L 0 5 Z" fill="rgb(208,213,221)" fill-rule="evenodd"></path></svg></div>
+      </div>
+      <div style="display:flex;gap:12px;height:114px;flex-shrink:0">
+        <sc-for list="{{ kpiOTP }}" as="k" hint-placeholder-count="4">
+          <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;height:114px;overflow:hidden;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:4px;padding:8px 12px 4px;box-sizing:border-box">
+            <span style="font-weight:500;font-size:12px;line-height:16px;white-space:nowrap;color:rgb(24,34,48)">{{ k.t }}</span>
+            <div style="height:40px;display:flex;gap:8px;padding:4px 0;align-items:center;box-sizing:border-box;flex-shrink:0">
+              <span data-occ="n" style="font-weight:700;font-size:24px;line-height:32px;white-space:nowrap;color:{{ k.vc }}">{{ k.v }}</span>
+              <sc-for list="{{ k.chips }}" as="c" hint-placeholder-count="0">
+                <span style="display:flex;align-items:center;gap:3px;height:16px;padding:0 5px;border-radius:4px;font-weight:500;font-size:10px;line-height:12px;white-space:nowrap;box-sizing:border-box;background:{{ c.bg }};box-shadow:inset 0 0 0 0.7px {{ c.bd }};color:{{ c.c }}"><sc-if value="{{ c.up }}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l3.5-3.5 2 2L11 3"></path><path d="M8 3h3v3"></path></svg></sc-if><sc-if value="{{ c.down }}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3l3.5 3.5 2-2L11 9"></path><path d="M8 9h3V6"></path></svg></sc-if>{{ c.t }}</span>
+              </sc-for>
+            </div>
+            <div style="height:0;border-top:1px dashed rgb(208,213,221);flex-shrink:0"></div>
+            <div style="height:32px;display:flex;align-items:center;padding:6px 0;box-sizing:border-box;flex-shrink:0"><span style="font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;color:rgb(71,84,103)">{{ k.s }}</span></div>
+            <img data-crop="{{ k.ic }}" src="{{ k.src }}" alt="" style="position:absolute;right:18px;top:13px;width:36px;height:36px">
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:12px;height:427px;flex-shrink:0">
+        <div data-occ="card" style="position:relative;width:1205px;flex-shrink:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+          <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+            <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">OTP đi / đến theo khung giờ</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">Rê chuột để xem OTP, mục tiêu và chênh lệch</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+            <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(0,144,179)"></span>OTP đi</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(249,192,47)"></span>OTP đến</span>
+              <span style="display:flex;align-items:center;gap:8px"><svg width="14" height="2" viewBox="0 0 14 2"><line x1="0" y1="1" x2="14" y2="1" stroke="rgb(250,57,57)" stroke-width="1.5" stroke-dasharray="3 2"></line></svg>Mục tiêu</span>
+            </div>
+          </div>
+          <div style="position:relative;flex:1">
+            <sc-for list="{{ otpY }}" as="g" hint-placeholder-count="5">
+              <div style="position:absolute;left:36px;top:{{ g.y }}px;width:1142px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:0;top:{{ g.ly }}px;width:30px;text-align:right;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ g.l }}</span>
+            </sc-for>
+            <sc-for list="{{ otpX }}" as="x" hint-placeholder-count="12">
+              <div style="position:absolute;left:{{ x.x }}px;top:7px;width:0;height:320px;border-left:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:{{ x.lx }}px;top:333px;width:40px;text-align:center;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ x.l }}</span>
+            </sc-for>
+            <div style="position:absolute;left:36px;top:327px;width:1142px;height:0;border-top:1px solid rgb(152,162,179)"></div>
+            <svg width="1142" height="2" viewBox="0 0 1142 2" style="position:absolute;left:36px;top:126px"><line x1="0" y1="1" x2="1142" y2="1" stroke="rgb(250,57,57)" stroke-opacity="0.8" stroke-width="1" stroke-dasharray="4 3"></line></svg>
+            <svg data-occ="line" width="1181" height="351" viewBox="0 0 1181 351" fill="none" style="position:absolute;left:0;top:0;overflow:visible">
+              <defs><linearGradient id="otpFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(6,178,220)" stop-opacity="0.22"></stop><stop offset="1" stop-color="rgb(6,178,220)" stop-opacity="0.04"></stop></linearGradient></defs>
+              <linearGradient id="otpFillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(255,146,138)" stop-opacity="0.18"></stop><stop offset="1" stop-color="rgb(255,146,138)" stop-opacity="0"></stop></linearGradient>
+              <polygon points="{{ otpAreaB }}" fill="url(#otpFillB)"></polygon>
+              <polygon points="{{ otpArea }}" fill="url(#otpFill)"></polygon>
+              <polyline points="{{ ptsB }}" stroke="rgb(249,192,47)" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 6px 6px rgba(255,146,138,0.35))"></polyline>
+              <polyline points="{{ ptsA }}" stroke="rgb(0,144,179)" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 6px 6px rgba(121,210,255,0.35))"></polyline>
+              <sc-for list="{{ otpDotsB }}" as="d" hint-placeholder-count="0"><circle data-tip="{{ d.tip }}" data-occ="dot" cx="{{ d.x }}" cy="{{ d.y }}" r="3" fill="#fff" stroke="rgb(249,192,47)" stroke-width="1.5" style="transform-box:fill-box;transform-origin:center"></circle></sc-for>
+              <sc-for list="{{ otpDotsA }}" as="d" hint-placeholder-count="0"><circle data-tip="{{ d.tip }}" data-occ="dot" cx="{{ d.x }}" cy="{{ d.y }}" r="3" fill="#fff" stroke="rgb(0,144,179)" stroke-width="1.5" style="transform-box:fill-box;transform-origin:center"></circle></sc-for>
+            </svg>
+          </div>
+        </div>
+        <div data-occ="card" style="position:relative;flex:1;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);padding:12px;box-sizing:border-box">
+          <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Nguyên nhân chậm chuyến</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+          <div style="height:22px;display:flex;gap:6px;align-items:baseline;margin-top:2px"><span data-occ="n" style="font-weight:700;font-size:18px;line-height:22px;color:rgb(239,104,32)">200</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">chuyến</span></div>
+          <div style="position:absolute;left:12px;right:12px;top:82px;height:340px">
+            <sc-for list="{{ delayGrid }}" as="g" hint-placeholder-count="5">
+              <div style="position:absolute;left:{{ g.x }}px;top:-4px;width:0;height:312px;border-left:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:{{ g.lx }}px;top:319px;width:40px;text-align:center;font-weight:500;font-size:11px;line-height:14px;color:rgb(71,84,103)">{{ g.l }}</span>
+            </sc-for>
+            <div style="position:absolute;left:0;right:0;top:308px;height:0;border-top:1px solid rgb(228,231,236)"></div>
+            <sc-for list="{{ delayRows }}" as="r" hint-placeholder-count="8">
+              <div style="position:absolute;left:0;right:0;top:{{ r.y }}px;height:24px;display:flex;align-items:center">
+                <span style="width:120px;flex-shrink:0;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23)">{{ r.l }}</span>
+                <div style="position:absolute;left:133px;top:0;width:337px;height:24px;border-radius:4px;background:rgb(228,231,236);overflow:hidden"><div data-tip="{{ r.tip }}" data-occ="h" style="height:24px;width:{{ r.w }}px;border-radius:4px;background:linear-gradient(180deg, rgb(243,136,68) 0%, rgb(224,79,22) 100%)"></div></div>
+                <div style="position:absolute;right:0;top:0;height:24px;display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:rgb(0,11,23);white-space:nowrap"><span style="font-weight:500;color:rgb(71,84,103)">{{ r.c }}</span><span style="color:rgb(71,84,103)">|</span><span style="width:40px;text-align:right;font-weight:600">{{ r.p }}</span></div>
+              </div>
+              <div style="position:absolute;left:0;right:0;top:{{ r.sy }}px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex:1;min-height:0">
+        <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+          <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+            <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">OTP - OSP đi tại sân bay hub</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+            <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(33,118,239)"></span>OTP đi</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(249,192,47)"></span>OSP đi</span>
+              <span style="display:flex;align-items:center;gap:8px"><svg width="14" height="2" viewBox="0 0 14 2"><line x1="0" y1="1" x2="14" y2="1" stroke="rgb(250,57,57)" stroke-width="1.5" stroke-dasharray="3 2"></line></svg>MT 85%</span>
+            </div>
+          </div>
+          <div style="position:relative;flex:1">
+            <sc-for list="{{ hubGrid }}" as="g" hint-placeholder-count="5">
+              <div style="position:absolute;left:36px;top:{{ g.y }}px;width:870px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:0;top:{{ g.ly }}px;width:30px;text-align:right;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ g.l }}</span>
+            </sc-for>
+            <svg width="870" height="2" viewBox="0 0 870 2" style="position:absolute;left:36px;top:58px"><line x1="0" y1="1" x2="870" y2="1" stroke="rgb(250,57,57)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 3"></line></svg>
+            <sc-for list="{{ hubBars }}" as="b" hint-placeholder-count="3">
+              <div data-tip="{{ b.tipA }}" data-occ="v" style="position:absolute;left:{{ b.ax }}px;top:{{ b.at }}px;width:30px;height:{{ b.ah }}px;border-radius:2px 2px 0 0;background:linear-gradient(119.476deg, rgb(0,144,179) 0%, rgb(6,178,220) 97.19%)"></div>
+              <div data-tip="{{ b.tipB }}" data-occ="v" style="position:absolute;left:{{ b.bx }}px;top:{{ b.bt }}px;width:30px;height:{{ b.bh }}px;border-radius:2px 2px 0 0;background:linear-gradient(119.476deg, rgb(249,192,47) 0%, rgb(147,113,28) 100%)"></div>
+              <span data-occ="lbl" style="position:absolute;left:{{ b.ax }}px;top:{{ b.alt }}px;width:30px;text-align:center;font-weight:700;font-size:10px;line-height:12px;white-space:nowrap">{{ b.al }}</span>
+              <span data-occ="lbl" style="position:absolute;left:{{ b.bx }}px;top:{{ b.blt }}px;width:30px;text-align:center;font-weight:700;font-size:10px;line-height:12px;white-space:nowrap">{{ b.bl }}</span>
+              <span style="position:absolute;left:{{ b.lx }}px;top:272px;width:79px;text-align:center;font-weight:700;font-size:12px;line-height:16px">{{ b.l }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+          <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+            <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">OSP chuyến bay đầu ngày</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+            <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(22,179,100)"></span>Đạt</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(208,213,221)"></span>Không đạt</span>
+            </div>
+          </div>
+          <div style="height:56px;display:flex;align-items:center;gap:10px;flex-shrink:0;border-bottom:1px solid rgb(228,231,236);padding-bottom:8px;box-sizing:border-box"><span data-occ="n" style="font-weight:700;font-size:30px;line-height:36px">132</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">chuyến bay đầu ngày</span></div>
+          <div style="position:relative;flex:1">
+            <sc-for list="{{ ospGrid }}" as="g" hint-placeholder-count="6">
+              <div style="position:absolute;left:{{ g }}px;top:0;width:0;height:220px;border-left:1px dashed rgb(228,231,236)"></div>
+            </sc-for>
+            <div style="position:absolute;left:0;right:0;top:107px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+            <sc-for list="{{ ospRows }}" as="r" hint-placeholder-count="2">
+              <div style="position:absolute;left:0;top:{{ r.ly }}px;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:12px;line-height:16px">{{ r.l }}</span><span style="font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ r.s }}</span></div>
+              <div style="position:absolute;left:216px;top:{{ r.y }}px;width:668px;height:24px;border-radius:4px;background:rgb(228,231,236);overflow:hidden;display:flex">
+                <div data-tip="{{ r.tip }}" data-occ="h" style="height:24px;width:{{ r.w }}px;flex-shrink:0;border-radius:4px 0 0 4px;background:{{ r.bg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;line-height:12px;color:#fff">{{ r.a }}</div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;line-height:12px;color:rgb(0,11,23)">{{ r.b }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-screen-label="Nguồn lực" style="display:flex;flex-direction:column;gap:12px;height:1025px;flex-shrink:0">
+      <div style="position:relative;height:32px;display:flex;align-items:center;flex-shrink:0;overflow:hidden">
+        <div style="position:relative;width:194px;height:32px;display:flex;gap:6px;padding:0 8px;align-items:center;box-sizing:border-box;flex-shrink:0">
+          <img data-crop="sec-nguonluc" src="assets/ic/sec-nguonluc.png" alt="" style="width:20px;height:20px;flex-shrink:0">
+          <span style="font-weight:700;font-size:20px;line-height:30px;white-space:nowrap;color:rgb(0,144,179)">Nguồn lực</span>
+          <div style="position:absolute;left:4px;top:22px;width:140.453px;height:7px;background:linear-gradient(0deg, rgba(48,134,243,0.22) 0%, rgba(48,134,243,0) 100%);filter:blur(1.5px);pointer-events:none"></div><svg width="144.453" height="3" viewBox="0 0 144.453 3" preserveAspectRatio="none" style="position:absolute;left:0;top:29px"><path d="M 144.453 3 L 5 3 L 0 0 L 144.453 0 Z" fill="rgb(0,144,179)"></path></svg>
+        </div>
+        <div style="position:relative;height:32px;flex:1;overflow:visible"><svg width="1799.349" height="6" viewBox="0 0 1799.349 6" style="position:absolute;left:-49.5px;top:25px"><path d="M 0 5 L 0 6 L 4.207 6 L 13.207 1 L 18 1 L 1799.349 1.033 L 1799.349 0.033 L 18 0 L 12.793 0 L 3.793 5 L 0 5 Z" fill="rgb(208,213,221)" fill-rule="evenodd"></path></svg></div>
+      </div>
+      <div style="height:24px;flex-shrink:0;font-weight:700;font-size:14px;line-height:24px;color:rgb(0,11,23)">NGUỒN LỰC TÀU BAY</div>
+      <div style="display:flex;gap:14px;height:436px;flex-shrink:0">
+        <div style="width:752px;flex-shrink:0;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:8px;height:113px;flex-shrink:0">
+            <sc-for list="{{ kpiAC }}" as="k" hint-placeholder-count="2">
+              <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;height:113px;overflow:hidden;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:4px;padding:8px 12px 4px;box-sizing:border-box">
+                <span style="font-weight:500;font-size:12px;line-height:16px;white-space:nowrap;color:rgb(24,34,48)">{{ k.t }}</span>
+                <div style="height:40px;display:flex;gap:8px;padding:4px 0;align-items:center;box-sizing:border-box;flex-shrink:0"><span data-occ="n" style="font-weight:700;font-size:24px;line-height:32px;white-space:nowrap;color:{{ k.vc }}">{{ k.v }}</span></div>
+                <div style="height:0;border-top:1px dashed rgb(208,213,221);flex-shrink:0"></div>
+                <div style="height:32px;display:flex;align-items:center;padding:6px 0;box-sizing:border-box;flex-shrink:0"><span style="font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;color:rgb(71,84,103)">{{ k.s }}</span></div>
+                <img data-crop="{{ k.ic }}" src="{{ k.src }}" alt="" style="position:absolute;right:18px;top:13px;width:36px;height:36px">
+              </div>
+            </sc-for>
+          </div>
+          <div data-occ="card" style="position:relative;flex:1;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+            <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+              <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Tàu bay theo đội</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">Số lượng tàu bay theo đội</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+              <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(0,144,179)"></span>Khai thác</span>
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:linear-gradient(90deg, rgb(249,192,47) 0%, rgb(201,155,38) 100%)"></span>Dự bị</span>
+                <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(220,45,45)"></span>Bảo dưỡng/AOG</span>
+              </div>
+            </div>
+            <div style="position:relative;flex:1">
+              <sc-for list="{{ acGrid }}" as="g" hint-placeholder-count="5">
+                <div style="position:absolute;left:36px;top:{{ g.y }}px;width:692px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+                <span style="position:absolute;left:0;top:{{ g.ly }}px;width:30px;text-align:right;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ g.l }}</span>
+              </sc-for>
+              <sc-for list="{{ acBars }}" as="b" hint-placeholder-count="14">
+                <div data-tip="{{ b.tip }}" data-occ="v" style="position:absolute;left:{{ b.x }}px;top:{{ b.t }}px;width:30px;height:{{ b.h }}px;border-radius:2px 2px 0 0;background:{{ b.bg }}"></div>
+                <span data-occ="lbl" style="position:absolute;left:{{ b.x }}px;top:{{ b.lt }}px;width:30px;text-align:center;font-weight:700;font-size:10px;line-height:12px">{{ b.v }}</span>
+              </sc-for>
+              <sc-for list="{{ acX }}" as="x" hint-placeholder-count="5">
+                <span style="position:absolute;left:{{ x.x }}px;top:224px;width:80px;text-align:center;font-weight:700;font-size:12px;line-height:16px">{{ x.l }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div data-occ="card" style="position:relative;flex:1;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+          <div style="height:28px;display:flex;gap:8px;align-items:center;flex-shrink:0"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Tàu bay lưu ý</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">6 tàu bay</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+          <div style="border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(228,231,236)">
+            <div style="display:flex;height:28px;background:rgb(242,244,247);font-weight:600;font-size:12px;line-height:16px;color:rgb(24,34,48)">
+              <div style="width:110px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">AC REG</div>
+              <div style="width:100px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Phát sinh</div>
+              <div style="width:300px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Nguyên nhân</div>
+              <div style="flex:1;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">Hành trình ảnh hưởng</div>
+            </div>
+            <sc-for list="{{ acRows }}" as="r" hint-placeholder-count="8">
+              <div style="display:flex;height:42.5px;background:#fff;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                <div style="width:110px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:500">{{ r.reg }}</div>
+                <div style="width:100px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.t }}</div>
+                <div style="width:300px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.c }}</div>
+                <div style="flex:1;padding:0 12px;display:flex;align-items:center;gap:6px;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">
+                  <sc-for list="{{ r.routes }}" as="rt" hint-placeholder-count="2"><span style="white-space:nowrap;padding:0 4px">{{ rt }}</span></sc-for>
+                </div>
+              </div>
+            </sc-for>
+<div data-more="1" style="display:none"><sc-for list="{{ acRowsMore }}" as="r" hint-placeholder-count="0">
+              <div style="display:flex;height:42.5px;background:#fff;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                <div style="width:110px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:500">{{ r.reg }}</div>
+                <div style="width:100px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.t }}</div>
+                <div style="width:300px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.c }}</div>
+                <div style="flex:1;padding:0 12px;display:flex;align-items:center;gap:6px;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">
+                  <sc-for list="{{ r.routes }}" as="rt" hint-placeholder-count="2"><span style="white-space:nowrap;padding:0 4px">{{ rt }}</span></sc-for>
+                </div>
+              </div>
+            </sc-for></div>
+          </div>
+        </div>
+      </div>
+      <div style="height:24px;flex-shrink:0;font-weight:700;font-size:14px;line-height:24px;color:rgb(0,11,23)">NGUỒN LỰC PHI CÔNG &amp; TIẾP VIÊN</div>
+      <div style="display:flex;gap:12px;height:114px;flex-shrink:0">
+        <sc-for list="{{ kpiCrew }}" as="k" hint-placeholder-count="4">
+          <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;height:114px;overflow:hidden;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:4px;padding:8px 12px 4px;box-sizing:border-box">
+            <span style="font-weight:500;font-size:12px;line-height:16px;white-space:nowrap;color:rgb(24,34,48)">{{ k.t }}</span>
+            <div style="height:40px;display:flex;gap:8px;padding:4px 0;align-items:center;box-sizing:border-box;flex-shrink:0"><span data-occ="n" style="font-weight:700;font-size:24px;line-height:32px;white-space:nowrap;color:{{ k.vc }}">{{ k.v }}</span></div>
+            <div style="height:0;border-top:1px dashed rgb(208,213,221);flex-shrink:0"></div>
+            <div style="height:32px;display:flex;align-items:center;padding:6px 0;box-sizing:border-box;flex-shrink:0"><span style="font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;color:rgb(71,84,103)">{{ k.s }}</span></div>
+            <img data-crop="{{ k.ic }}" src="{{ k.src }}" alt="" style="position:absolute;right:18px;top:13px;width:36px;height:36px">
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:12px;flex:1;min-height:0">
+        <sc-for list="{{ crewCharts }}" as="ch" hint-placeholder-count="3">
+          <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+            <div style="height:44px;display:flex;flex-direction:column;flex-shrink:0">
+              <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">{{ ch.title }}</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+              <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+                <sc-for list="{{ ch.legend }}" as="lg" hint-placeholder-count="0"><span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:{{ lg.c }}"></span>{{ lg.l }}</span></sc-for>
+              </div>
+            </div>
+            <div style="position:relative;flex:1">
+              <sc-for list="{{ ch.grid }}" as="g" hint-placeholder-count="5">
+                <div style="position:absolute;left:36px;top:{{ g.y }}px;width:556px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+                <span style="position:absolute;left:0;top:{{ g.ly }}px;width:30px;text-align:right;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ g.l }}</span>
+              </sc-for>
+              <sc-for list="{{ ch.bars }}" as="b" hint-placeholder-count="10">
+                <div data-tip="{{ b.tip }}" data-occ="v" style="position:absolute;left:{{ b.x }}px;top:{{ b.t }}px;width:30px;height:{{ b.h }}px;border-radius:2px 2px 0 0;background:{{ b.bg }}"></div>
+                <span data-occ="lbl" style="position:absolute;left:{{ b.x }}px;top:{{ b.lt }}px;width:30px;text-align:center;font-weight:700;font-size:10px;line-height:12px">{{ b.v }}</span>
+              </sc-for>
+              <sc-for list="{{ ch.xs }}" as="x" hint-placeholder-count="5">
+                <span style="position:absolute;left:{{ x.x }}px;top:251px;width:80px;text-align:center;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ x.l }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section data-screen-label="Load factor" style="display:flex;flex-direction:column;gap:12px;height:771px;flex-shrink:0">
+      <div style="position:relative;height:32px;display:flex;align-items:center;flex-shrink:0;overflow:hidden">
+        <div style="position:relative;width:194px;height:32px;display:flex;gap:6px;padding:0 8px;align-items:center;box-sizing:border-box;flex-shrink:0">
+          <img data-crop="sec-lf" src="assets/ic/sec-lf.png" alt="" style="width:20px;height:20px;flex-shrink:0">
+          <span style="font-weight:700;font-size:20px;line-height:30px;white-space:nowrap;color:rgb(0,144,179)">Load factor</span>
+          <div style="position:absolute;left:4px;top:22px;width:140.453px;height:7px;background:linear-gradient(0deg, rgba(48,134,243,0.22) 0%, rgba(48,134,243,0) 100%);filter:blur(1.5px);pointer-events:none"></div><svg width="144.453" height="3" viewBox="0 0 144.453 3" preserveAspectRatio="none" style="position:absolute;left:0;top:29px"><path d="M 144.453 3 L 5 3 L 0 0 L 144.453 0 Z" fill="rgb(0,144,179)"></path></svg>
+        </div>
+        <div style="position:relative;height:32px;flex:1;overflow:visible"><svg width="1799.349" height="6" viewBox="0 0 1799.349 6" style="position:absolute;left:-49.5px;top:25px"><path d="M 0 5 L 0 6 L 4.207 6 L 13.207 1 L 18 1 L 1799.349 1.033 L 1799.349 0.033 L 18 0 L 12.793 0 L 3.793 5 L 0 5 Z" fill="rgb(208,213,221)" fill-rule="evenodd"></path></svg></div>
+      </div>
+      <div style="display:flex;gap:14px;height:421px;flex-shrink:0">
+        <div data-occ="card" style="position:relative;width:752px;flex-shrink:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);padding:12px;box-sizing:border-box">
+          <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">LF toàn mạng</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">Tỷ lệ sử dụng ghế · Hôm nay</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+          <svg width="240" height="240" viewBox="0 0 240 240" style="position:absolute;left:69px;top:96px;transform:rotate(-90deg)">
+            <defs><linearGradient id="lfRing" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="rgb(6,178,220)"></stop><stop offset="1" stop-color="rgb(0,144,179)"></stop></linearGradient></defs>
+            <circle cx="120" cy="120" r="102.5" fill="none" stroke="rgb(228,231,236)" stroke-width="35"></circle>
+            <circle data-occ="donut" data-len="644.03" data-off="99.18" cx="120" cy="120" r="102.5" fill="none" stroke="url(#lfRing)" stroke-width="35" stroke-dasharray="644.03" stroke-dashoffset="99.18"></circle>
+          </svg>
+          <div style="position:absolute;left:69px;top:96px;width:240px;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <span style="font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">TOÀN MẠNG</span>
+            <span data-occ="n" style="font-weight:700;font-size:30px;line-height:38px">84,6%</span>
+            <span style="font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23)">Load factor</span>
+          </div>
+          <div style="position:absolute;left:69px;top:349px;width:240px;display:flex;justify-content:center;gap:16px;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:rgb(0,144,179)"></span>Đã sử dụng ghế</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:rgb(228,231,236)"></span>Ghế trống</span>
+          </div>
+          <div style="position:absolute;left:351px;top:116px;width:0;height:225px;border-left:1px solid rgb(228,231,236)"></div>
+          <div style="position:absolute;left:384px;top:229px;width:300px;height:0;border-top:1px dashed rgb(208,213,221)"></div>
+          <sc-for list="{{ lfSeg }}" as="s" hint-placeholder-count="2">
+            <img src="{{ s.img }}" alt="" style="position:absolute;left:{{ s.ix }}px;top:{{ s.iy }}px;width:{{ s.iw }}px;height:{{ s.ih }}px;opacity:0.9">
+            <div style="position:absolute;left:507px;top:{{ s.y }}px;width:175px;display:flex;flex-direction:column">
+              <div style="height:16px;display:flex;align-items:baseline;gap:6px"><span style="font-weight:700;font-size:12px;line-height:16px">{{ s.k }}</span><span style="font-weight:400;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ s.sub }}</span></div>
+              <div style="height:44px;margin-top:3px;display:flex;align-items:baseline;gap:5px;white-space:nowrap"><span data-occ="n" style="font-weight:700;font-size:30px;line-height:44px">{{ s.v }}</span><span style="font-weight:500;font-size:14px;line-height:20px;color:rgb(24,34,48)">% | {{ s.c }}</span></div>
+              <div style="height:5px;border-radius:3px;background:rgb(228,231,236);overflow:hidden;margin-top:3px"><div data-tip="{{ s.tip }}" data-occ="h" style="height:5px;border-radius:3px;width:{{ s.w }}px;background:linear-gradient(90deg, rgb(0,144,179) 0%, rgb(6,178,220) 100%)"></div></div>
+            </div>
+          </sc-for>
+        </div>
+        <div data-occ="card" style="position:relative;flex:1;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);padding:12px;box-sizing:border-box">
+          <div style="height:44px;display:flex;flex-direction:column">
+            <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">LF các đường trục</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+            <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(33,118,239)"></span>LF chiều đi</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(22,179,100)"></span>LF chiều về</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:linear-gradient(90deg, rgb(249,192,47) 0%, rgb(201,155,38) 100%)"></span>LF trung bình</span>
+            </div>
+          </div>
+          <div style="position:absolute;left:12px;top:0;right:12px;bottom:0">
+            <sc-for list="{{ trunkGrid }}" as="g" hint-placeholder-count="6">
+              <div style="position:absolute;left:{{ g.x }}px;top:66px;width:0;height:322px;border-left:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:{{ g.lx }}px;top:398px;width:40px;text-align:center;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ g.l }}</span>
+            </sc-for>
+            <div style="position:absolute;left:0;right:0;top:388px;height:0;border-top:1px solid rgb(228,231,236)"></div>
+            <div style="position:absolute;left:0;right:0;top:170px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+            <div style="position:absolute;left:0;right:0;top:275px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+            <sc-for list="{{ trunkRows }}" as="r" hint-placeholder-count="3">
+              <div style="position:absolute;left:0;top:{{ r.ly }}px;display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:12px;line-height:16px">{{ r.l }}</span><span style="font-weight:400;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ r.s }}</span></div>
+              <div style="position:absolute;left:176px;top:{{ r.y1 }}px;width:882px;height:24px;border-radius:4px;background:rgb(228,231,236)"><div data-tip="{{ r.tip1 }}" data-occ="h" style="height:24px;border-radius:4px;width:{{ r.w1 }}px;background:linear-gradient(180deg, rgb(33,118,239) 0%, rgb(27,77,178) 100%)"></div><span style="position:absolute;right:0;top:4px;font-weight:700;font-size:12px;line-height:16px">{{ r.p1 }}</span></div>
+              <div style="position:absolute;left:176px;top:{{ r.y2 }}px;width:882px;height:24px;border-radius:4px;background:rgb(228,231,236)"><div data-tip="{{ r.tip2 }}" data-occ="h" style="height:24px;border-radius:4px;width:{{ r.w2 }}px;background:linear-gradient(180deg, rgb(22,179,100) 0%, rgb(10,145,80) 100%)"></div><span style="position:absolute;right:0;top:4px;font-weight:700;font-size:12px;line-height:16px">{{ r.p2 }}</span></div>
+              <div data-occ="lbl" style="position:absolute;left:{{ r.mx }}px;top:{{ r.my }}px;width:0;height:76px">
+                <span style="position:absolute;left:-20px;top:-17px;width:40px;text-align:center;font-weight:700;font-size:10px;line-height:12px;color:rgb(215,118,8)">{{ r.avg }}</span>
+                <div style="position:absolute;left:-1px;top:4px;width:2px;height:68px;background:rgb(196,138,72)"></div>
+                <div style="position:absolute;left:-5px;top:0;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgb(249,192,47), rgb(201,155,38))"></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div data-occ="card" style="position:relative;flex:1;min-height:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box">
+        <div style="height:28px;display:flex;gap:8px;align-items:center;flex-shrink:0"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Chuyến bay có LF &lt; 50%</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(71,84,103);white-space:nowrap">4 cặp chuyến · 5 chiều có LF thấp</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+        <div style="border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(228,231,236);font-size:12px;line-height:16px">
+          <div style="display:flex;height:55px;background:rgb(242,244,247);font-weight:600;color:rgb(24,34,48)">
+            <sc-for list="{{ lfHead }}" as="h" hint-placeholder-count="5">
+              <div style="width:{{ h.w }}px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid rgb(228,231,236);box-sizing:border-box">
+                <div style="height:28px;display:flex;align-items:center;justify-content:{{ h.j }};padding:0 12px;border-bottom:1px solid rgb(228,231,236)">{{ h.l }}</div>
+                <div style="flex:1;border-bottom:1px solid rgb(228,231,236)"></div>
+              </div>
+            </sc-for>
+            <sc-for list="{{ lfGroups }}" as="g" hint-placeholder-count="2">
+              <div style="width:{{ g.w }}px;flex-shrink:0;display:flex;flex-direction:column;box-sizing:border-box;border-right:{{ g.br }}">
+                <div style="height:28px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgb(228,231,236)">{{ g.l }}</div>
+                <div style="flex:1;display:flex;border-bottom:1px solid rgb(228,231,236)"><div style="width:231px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;box-sizing:border-box;border-right:1px solid rgb(228,231,236)">BOOKED / PAX</div><div style="flex:1;display:flex;align-items:center;justify-content:flex-end;padding:0 12px">LF</div></div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-for list="{{ lfRows }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex;height:44px;background:#fff;font-weight:500;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+              <div style="width:160px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.f }}</div>
+              <div style="width:200px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.r }}</div>
+              <div style="width:232px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600;white-space:pre">{{ r.t }}</div>
+              <div style="width:160px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.ac }}</div>
+              <div style="width:169px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.cf }}</div>
+              <div style="width:231px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:500;white-space:pre">{{ r.b1 }}</div>
+              <div style="width:230px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);background:{{ r.c1.cell }}"><span style="display:flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;background:{{ r.c1.bg }};box-shadow:inset 0 0 0 0.7px {{ r.c1.bd }};color:{{ r.c1.c }}">{{ r.l1 }}</span></div>
+              <div style="width:231px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:500;white-space:pre">{{ r.b2 }}</div>
+              <div style="flex:1;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236);background:{{ r.c2.cell }}"><span style="display:flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;background:{{ r.c2.bg }};box-shadow:inset 0 0 0 0.7px {{ r.c2.bd }};color:{{ r.c2.c }}">{{ r.l2 }}</span></div>
+            </div>
+          </sc-for>
+<div data-more="1" style="display:none"><sc-for list="{{ lfRowsMore }}" as="r" hint-placeholder-count="0">
+            <div style="display:flex;height:44px;background:#fff;font-weight:500;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+              <div style="width:160px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.f }}</div>
+              <div style="width:200px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.r }}</div>
+              <div style="width:232px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600;white-space:pre">{{ r.t }}</div>
+              <div style="width:160px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.ac }}</div>
+              <div style="width:169px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.cf }}</div>
+              <div style="width:231px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:500;white-space:pre">{{ r.b1 }}</div>
+              <div style="width:230px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);background:{{ r.c1.cell }}"><span style="display:flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;background:{{ r.c1.bg }};box-shadow:inset 0 0 0 0.7px {{ r.c1.bd }};color:{{ r.c1.c }}">{{ r.l1 }}</span></div>
+              <div style="width:231px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:500;white-space:pre">{{ r.b2 }}</div>
+              <div style="flex:1;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236);background:{{ r.c2.cell }}"><span style="display:flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;background:{{ r.c2.bg }};box-shadow:inset 0 0 0 0.7px {{ r.c2.bd }};color:{{ r.c2.c }}">{{ r.l2 }}</span></div>
+            </div>
+          </sc-for></div>
+        </div>
+      </div>
+    </section>
+    <section data-screen-label="Bất thường phát sinh" style="display:flex;flex-direction:column;gap:12px;height:919px;flex-shrink:0">
+      <div style="position:relative;height:32px;display:flex;align-items:center;flex-shrink:0;overflow:hidden">
+        <div style="position:relative;width:302px;height:32px;display:flex;gap:6px;padding:0 8px;align-items:center;box-sizing:border-box;flex-shrink:0">
+          <img data-crop="sec-bt" src="assets/ic/sec-bt.png" alt="" style="width:20px;height:20px;flex-shrink:0">
+          <span style="font-weight:700;font-size:20px;line-height:30px;white-space:nowrap;color:rgb(0,144,179)">Bất thường phát sinh</span>
+          <div style="position:absolute;left:4px;top:22px;width:250px;height:7px;background:linear-gradient(0deg, rgba(48,134,243,0.22) 0%, rgba(48,134,243,0) 100%);filter:blur(1.5px);pointer-events:none"></div><svg width="254" height="3" viewBox="0 0 254 3" preserveAspectRatio="none" style="position:absolute;left:0;top:29px"><path d="M 254 3 L 5 3 L 0 0 L 254 0 Z" fill="rgb(0,144,179)"></path></svg>
+        </div>
+        <div style="position:relative;height:32px;flex:1;overflow:visible"><svg width="1799.349" height="6" viewBox="0 0 1799.349 6" style="position:absolute;left:-48px;top:25px"><path d="M 0 5 L 0 6 L 4.207 6 L 13.207 1 L 18 1 L 1799.349 1.033 L 1799.349 0.033 L 18 0 L 12.793 0 L 3.793 5 L 0 5 Z" fill="rgb(208,213,221)" fill-rule="evenodd"></path></svg></div>
+      </div>
+      <div style="display:flex;gap:12px;height:114px;flex-shrink:0">
+        <sc-for list="{{ kpiBT }}" as="k" hint-placeholder-count="4">
+          <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;height:114px;overflow:hidden;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:4px;padding:8px 12px 4px;box-sizing:border-box">
+            <span style="font-weight:500;font-size:12px;line-height:16px;white-space:nowrap;color:rgb(24,34,48)">{{ k.t }}</span>
+            <div style="height:40px;display:flex;gap:8px;padding:4px 0;align-items:center;box-sizing:border-box;flex-shrink:0"><span data-occ="n" style="font-weight:700;font-size:24px;line-height:32px;white-space:nowrap;color:{{ k.vc }}">{{ k.v }}</span></div>
+            <div style="height:0;border-top:1px dashed rgb(208,213,221);flex-shrink:0"></div>
+            <div style="height:32px;display:flex;align-items:center;padding:6px 0;box-sizing:border-box;flex-shrink:0"><span style="font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;color:rgb(71,84,103)">{{ k.s }}</span></div>
+            <img data-crop="{{ k.ic }}" src="{{ k.src }}" alt="" style="position:absolute;right:18px;top:13px;width:36px;height:36px">
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:14px;height:334px;flex-shrink:0">
+        <div data-occ="card" style="position:relative;width:1122px;flex-shrink:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:11px;padding:12px;box-sizing:border-box">
+          <div style="height:28px;display:flex;gap:8px;align-items:center;flex-shrink:0"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Chuyến bay bất thường chính</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">GTB · ATB · DIVERT · REJ TAKEOFF</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+          <div style="border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(228,231,236);font-size:12px;line-height:16px">
+            <div style="display:flex;height:26px;background:rgb(242,244,247);font-weight:600;color:rgb(24,34,48)">
+              <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Chuyến bay</div>
+              <div style="width:140px;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Loại</div>
+              <div style="width:180px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Chặng</div>
+              <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">AC REG</div>
+              <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Thời điểm</div>
+              <div style="flex:1;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">Ghi chú</div>
+            </div>
+            <sc-for list="{{ btRows }}" as="r" hint-placeholder-count="6">
+              <div style="display:flex;height:33.8px;background:#fff;font-weight:500;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.f }}</div>
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)"><span style="display:flex;align-items:center;height:16px;padding:0 5px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;color:#fff;white-space:nowrap;background:{{ r.bg }}">{{ r.t }}</span></div>
+                <div style="width:180px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.r }}</div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.ac }}</div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.tm }}</div>
+                <div style="flex:1;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236);color:rgb(24,34,48)">{{ r.n }}</div>
+              </div>
+            </sc-for>
+<div data-more="1" style="display:none"><sc-for list="{{ btRowsMore }}" as="r" hint-placeholder-count="0">
+              <div style="display:flex;height:33.8px;background:#fff;font-weight:500;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.f }}</div>
+                <div style="width:140px;padding:0 12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)"><span style="display:flex;align-items:center;height:16px;padding:0 5px;border-radius:4px;box-sizing:border-box;font-weight:500;font-size:10px;line-height:12px;color:#fff;white-space:nowrap;background:{{ r.bg }}">{{ r.t }}</span></div>
+                <div style="width:180px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.r }}</div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.ac }}</div>
+                <div style="width:120px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ r.tm }}</div>
+                <div style="flex:1;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236);color:rgb(24,34,48)">{{ r.n }}</div>
+              </div>
+            </sc-for></div>
+          </div>
+        </div>
+        <div data-occ="card" style="position:relative;flex:1;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);padding:12px;box-sizing:border-box">
+          <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Bất thường khác</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">Số CB theo nhóm</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+          <div style="position:absolute;left:12px;right:12px;top:0;bottom:0">
+            <sc-for list="{{ otherGrid }}" as="g" hint-placeholder-count="5">
+              <div style="position:absolute;left:{{ g.x }}px;top:42px;width:0;height:259px;border-left:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:{{ g.lx }}px;top:309px;width:40px;text-align:center;font-weight:500;font-size:11px;line-height:14px;color:rgb(71,84,103)">{{ g.l }}</span>
+            </sc-for>
+            <div style="position:absolute;left:0;right:0;top:301px;height:0;border-top:1px solid rgb(228,231,236)"></div>
+            <sc-for list="{{ otherRows }}" as="r" hint-placeholder-count="6">
+              <span style="position:absolute;left:0;top:{{ r.ly }}px;width:110px;text-align:right;font-weight:500;font-size:12px;line-height:16px;color:rgb(0,11,23)">{{ r.l }}</span>
+              <div data-tip="{{ r.tip }}" data-occ="h" style="position:absolute;left:122px;top:{{ r.y }}px;width:{{ r.w }}px;height:24px;border-radius:4px;background:linear-gradient(90deg, rgb(0,144,179) 0%, rgb(6,178,220) 100%)"></div>
+              <span data-occ="lbl" style="position:absolute;left:{{ r.vx }}px;top:{{ r.ly }}px;font-weight:700;font-size:12px;line-height:16px">{{ r.v }}</span>
+              <div style="position:absolute;left:0;right:0;top:{{ r.sy }}px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div data-occ="card" style="position:relative;flex:1;min-height:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);padding:12px;box-sizing:border-box;overflow:hidden">
+        <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Cảnh báo thời tiết</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">Hiện tượng thời tiết theo khung giờ tại các sân bay</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+        <sc-for list="{{ wxPanels }}" as="p" hint-placeholder-count="2">
+          <span style="position:absolute;left:{{ p.tx }}px;top:49px;width:200px;text-align:center;font-weight:600;font-size:14px;line-height:20px">{{ p.title }}</span>
+          <sc-for list="{{ p.ticks }}" as="t" hint-placeholder-count="7">
+            <span style="position:absolute;left:{{ t.lx }}px;top:80px;width:40px;text-align:center;font-weight:500;font-size:10px;line-height:12px;color:rgb(71,84,103)">{{ t.l }}</span>
+            <div style="position:absolute;left:{{ t.x }}px;top:96px;width:0;height:292px;border-left:1px dashed rgb(208,213,221)"></div>
+          </sc-for>
+          <div data-wx-vp="1" style="position:absolute;left:0;right:0;top:97px;height:291px;overflow:hidden"><div data-wx-track="{{ p.n }}" style="position:absolute;left:0;right:0;top:-97px;height:2000px;will-change:transform">
+          <sc-for list="{{ p.rows }}" as="r" hint-placeholder-count="9">
+            <span style="position:absolute;left:{{ p.lx }}px;top:{{ r.ly }}px;font-weight:700;font-size:12px;line-height:16px">{{ r.a }}</span>
+            <div style="position:absolute;left:{{ p.lx }}px;top:{{ r.sy }}px;width:880px;height:0;border-top:1px solid rgb(228,231,236)"></div>
+            <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="1">
+              <div data-tip="{{ b.tip }}" data-occ="h" style="position:absolute;left:{{ b.x }}px;top:{{ r.by }}px;width:{{ b.w }}px;height:20px;border-radius:3px;background:{{ b.bg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;line-height:12px;color:#fff">{{ b.t }}</div>
+            </sc-for>
+          </sc-for>
+          </div></div>
+        </sc-for>
+      </div>
+    </section>
+    <section data-screen-label="Lưu ý thời gian khai thác" style="display:flex;flex-direction:column;gap:12px;height:750px;flex-shrink:0">
+      <div style="position:relative;height:32px;display:flex;align-items:center;flex-shrink:0;overflow:hidden">
+        <div style="position:relative;width:340px;height:32px;display:flex;gap:6px;padding:0 8px;align-items:center;box-sizing:border-box;flex-shrink:0">
+          <img data-crop="sec-luuy" src="assets/ic/sec-luuy.png" alt="" style="width:20px;height:20px;flex-shrink:0">
+          <span style="font-weight:700;font-size:20px;line-height:30px;white-space:nowrap;color:rgb(0,144,179)">Lưu ý thời gian khai thác</span>
+          <div style="position:absolute;left:4px;top:22px;width:290px;height:7px;background:linear-gradient(0deg, rgba(48,134,243,0.22) 0%, rgba(48,134,243,0) 100%);filter:blur(1.5px);pointer-events:none"></div><svg width="294" height="3" viewBox="0 0 294 3" preserveAspectRatio="none" style="position:absolute;left:0;top:29px"><path d="M 294 3 L 5 3 L 0 0 L 294 0 Z" fill="rgb(0,144,179)"></path></svg>
+        </div>
+        <div style="position:relative;height:32px;flex:1;overflow:visible"><svg width="1799.349" height="6" viewBox="0 0 1799.349 6" style="position:absolute;left:-46px;top:25px"><path d="M 0 5 L 0 6 L 4.207 6 L 13.207 1 L 18 1 L 1799.349 1.033 L 1799.349 0.033 L 18 0 L 12.793 0 L 3.793 5 L 0 5 Z" fill="rgb(208,213,221)" fill-rule="evenodd"></path></svg></div>
+      </div>
+      <div style="display:flex;gap:12px;height:234px;flex-shrink:0">
+        <sc-for list="{{ bhTables }}" as="tb" hint-placeholder-count="2">
+          <div data-occ="card" style="position:relative;flex:1 1 0;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box">
+            <div style="height:28px;display:flex;gap:8px;align-items:center;flex-shrink:0"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">{{ tb.title }}</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+            <div style="border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(228,231,236);font-size:12px;line-height:16px">
+              <div style="display:flex;height:26px;background:rgb(242,244,247);font-weight:600;color:rgb(24,34,48)">
+                <sc-for list="{{ tb.head }}" as="h" hint-placeholder-count="5"><div style="width:{{ h.w }};flex:{{ h.f }};padding:0 12px;display:flex;align-items:center;justify-content:{{ h.j }};box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">{{ h.l }}</div></sc-for>
+              </div>
+              <sc-for list="{{ tb.rows }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex;height:36px;background:#fff;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                  <div style="width:140px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.f }}</div>
+                  <div style="width:197px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.r }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:400;color:rgb(71,84,103)">{{ r.a }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:600">{{ r.b }}</div>
+                  <div style="flex:1;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:600;color:rgb(250,57,57)">{{ r.d }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:14px;flex:1;min-height:0">
+        <div data-occ="card" style="position:relative;width:1106px;flex-shrink:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);display:flex;flex-direction:column;gap:9px;padding:12px;box-sizing:border-box">
+          <div style="height:28px;display:flex;gap:8px;align-items:center;flex-shrink:0"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">Chuyến bay có taxi time bất thường</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">10 chuyến · Taxi-out / Taxi-in · Đơn vị: phút</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+          <div style="border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(228,231,236);font-size:12px;line-height:16px;position:relative">
+            <div style="width:1150px">
+              <div style="display:flex;height:26px;background:rgb(242,244,247);font-weight:600;color:rgb(24,34,48)">
+                <div style="width:200px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Chuyến bay</div>
+                <div style="width:170px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">DEP – ARR</div>
+                <div style="width:210px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">ETD – ETA</div>
+                <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Taxi tiêu chuẩn</div>
+                <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236)">Taxi thực tế</div>
+                <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236)">Mức chênh lệch</div>
+              </div>
+              <sc-for list="{{ taxiRows }}" as="r" hint-placeholder-count="10">
+                <div style="display:flex;height:36px;background:#fff;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                  <div style="width:200px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.f }}</div>
+                  <div style="width:170px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.r }}</div>
+                  <div style="width:210px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.t }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:400;color:rgb(71,84,103)">{{ r.a }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:600">{{ r.b }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:600;color:rgb(250,57,57)">{{ r.d }}</div>
+                </div>
+              </sc-for>
+<div data-more="1" style="display:none"><sc-for list="{{ taxiRowsMore }}" as="r" hint-placeholder-count="0">
+                <div style="display:flex;height:36px;background:#fff;color:rgb(0,11,23);transition:background .15s ease;cursor:default" style-hover="background:rgb(239,248,255)">
+                  <div style="width:200px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.f }}</div>
+                  <div style="width:170px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.r }}</div>
+                  <div style="width:210px;padding:0 12px;display:flex;align-items:center;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-weight:600">{{ r.t }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:400;color:rgb(71,84,103)">{{ r.a }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-right:1px solid rgb(228,231,236);border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:600">{{ r.b }}</div>
+                  <div style="width:190px;padding:0 12px;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;border-bottom:1px solid rgb(228,231,236);font-family:'Roboto Mono',monospace;font-weight:600;color:rgb(250,57,57)">{{ r.d }}</div>
+                </div>
+              </sc-for></div>
+            </div>
+          </div>
+        </div>
+        <div data-occ="card" style="position:relative;flex:1;min-width:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgb(228,231,236);padding:12px;box-sizing:border-box">
+          <div style="height:44px;display:flex;flex-direction:column">
+            <div style="height:28px;display:flex;gap:8px;align-items:center"><span style="font-weight:600;font-size:14px;line-height:20px;white-space:nowrap">TAT trung bình theo sân bay</span><span style="font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48)">Theo nhóm tàu bay · Đơn vị: phút</span><div style="flex:1"></div><img data-crop="expand" src="assets/ic/expand.png" alt="" style="width:28px;height:28px"></div>
+            <div style="height:16px;display:flex;gap:12px;align-items:center;font-weight:400;font-size:12px;line-height:16px;color:rgb(24,34,48);white-space:nowrap">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:rgb(0,144,179)"></span>A320–A321</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:8px;border-radius:2px;background:linear-gradient(90deg, rgb(249,192,47) 0%, rgb(201,155,38) 100%)"></span>A350–B787</span>
+            </div>
+          </div>
+          <div style="position:absolute;left:12px;right:12px;top:0;bottom:0">
+            <sc-for list="{{ tatGrid }}" as="g" hint-placeholder-count="5">
+              <div style="position:absolute;left:{{ g.x }}px;top:86px;width:0;height:337px;border-left:1px dashed rgb(228,231,236)"></div>
+              <span style="position:absolute;left:{{ g.lx }}px;top:434px;width:40px;text-align:center;font-weight:500;font-size:11px;line-height:14px;color:rgb(71,84,103)">{{ g.l }}</span>
+            </sc-for>
+            <div style="position:absolute;left:0;right:0;top:423px;height:0;border-top:1px solid rgb(228,231,236)"></div>
+            <div style="position:absolute;left:0;right:0;top:184px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+            <div style="position:absolute;left:0;right:0;top:303px;height:0;border-top:1px dashed rgb(228,231,236)"></div>
+            <sc-for list="{{ tatRows }}" as="r" hint-placeholder-count="3">
+              <span style="position:absolute;left:2px;top:{{ r.ly }}px;font-weight:700;font-size:12px;line-height:16px">{{ r.l }}</span>
+              <div style="position:absolute;left:64px;top:{{ r.y1 }}px;width:607px;height:24px;border-radius:4px;background:rgb(228,231,236)"><div data-tip="{{ r.tip1 }}" data-occ="h" style="height:24px;border-radius:4px;width:{{ r.w1 }}px;background:linear-gradient(90deg, rgb(0,144,179) 0%, rgb(6,178,220) 100%)"></div></div>
+              <div style="position:absolute;left:64px;top:{{ r.y2 }}px;width:607px;height:24px;border-radius:4px;background:rgb(228,231,236)"><div data-tip="{{ r.tip2 }}" data-occ="h" style="height:24px;border-radius:4px;width:{{ r.w2 }}px;background:linear-gradient(119.476deg, rgb(249,192,47) 0%, rgb(180,138,32) 100%)"></div></div>
+              <span data-occ="lbl" style="position:absolute;left:711px;top:{{ r.v1y }}px;font-weight:700;font-size:12px;line-height:16px">{{ r.v1 }}</span>
+              <span data-occ="lbl" style="position:absolute;left:711px;top:{{ r.v2y }}px;font-weight:700;font-size:12px;line-height:16px">{{ r.v2 }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div ref="{{ loaderRef }}" style="position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:url('assets/loading-bg-hd.jpg') center / cover no-repeat, url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMEBQYC/8QAIBAAAQQCAwEBAQAAAAAAAAAAAQACAxEEEgUhUXExgf/EABgBAAIDAAAAAAAAAAAAAAAAAAMEAQIF/8QAGREAAgMBAAAAAAAAAAAAAAAAAAECETEy/9oADAMBAAIRAxEAPwDfGMvNkUF2IQB0Exp67FI3F0i2wdIS6IeJMkQpSi8VZPSrM/muNw4i6XLjJDtdWHY38H5/VKbKypaRZ5ZGMdpI5vw0qjmcvJjx4jHkzMJ2steR4hCMtFp4ZybInyH7ZE0krgKBe4uNedpeo8CEJmOIzp9M/9k=') center / cover no-repeat, rgb(232,242,252);font-family:Inter,sans-serif;transition:opacity .6s ease, visibility .6s ease">
+  <div style="position:relative;width:860px;max-width:92vw;height:287px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:4% 9%;box-sizing:border-box">
+    <img src="assets/vna-logo.png" alt="Vietnam Airlines" style="display:block;width:320px;max-width:60%;height:auto">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;font-size:20px;line-height:30px;color:rgb(0,11,23)">Trung tâm Điều hành Khai thác · OCC</span></div>
+      <div style="font-weight:500;font-size:12px;line-height:16px;color:rgb(71,84,103);animation:occPulse 1.4s ease-in-out infinite">Đang tải dữ liệu điều hành…</div>
+    </div>
+    <div style="position:relative;width:220px;height:4px;border-radius:4px;background:rgb(228,231,236);overflow:hidden">
+      <div style="position:absolute;top:0;left:0;height:100%;width:40%;border-radius:4px;background:rgb(6,178,220);animation:occBar 1.1s ease-in-out infinite"></div>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef(); stageRef = React.createRef(); loaderRef = React.createRef(); ddRef = React.createRef(); headRef = React.createRef(); pinRef = React.createRef();
+  state = { ddOpen: false, cur: 'Sản lượng' };
+  secList() { return ['Sản lượng', 'OTP / OSP', 'Nguồn lực', 'Load factor', 'Bất thường phát sinh', 'Lưu ý thời gian khai thác']; }
+  scroller() { let p = this.rootRef.current; while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p; p = p.parentElement; } return null; }
+  goSec(l) {
+    const st = this.stageRef.current; const el = st && st.querySelector('section[data-screen-label="' + l + '"]'); this.setState({ ddOpen: false, cur: l }); if (!el) return;
+    const sc = this.scroller(), top = el.getBoundingClientRect().top - 56;
+    this._lock = Date.now() + 900;
+    if (sc) sc.scrollBy({ top: top - sc.getBoundingClientRect().top, behavior: 'smooth' }); else window.scrollBy({ top, behavior: 'smooth' });
+  }
+  componentDidMount() {
+    this.fit = () => {
+      const st = this.stageRef.current, root = this.rootRef.current; if (!st || !root) return;
+      const s = Math.min(1, root.clientWidth / 1920);
+      st.style.transform = `scale(${s})`;
+      root.style.height = (5756 * s) + 'px';
+      if (this.pinRef.current) this.pinRef.current.style.height = (44 * s) + 'px';
+      if (this.headRef.current) this.headRef.current.style.transform = `scale(${s})`;
+    };
+    this.fit();
+    window.addEventListener('resize', this.fit);
+    this.onDoc = e => { if (this.state.ddOpen && this.ddRef.current && !this.ddRef.current.contains(e.target)) this.setState({ ddOpen: false }); };
+    document.addEventListener('mousedown', this.onDoc);
+    this.spy = () => { if (this._lock && Date.now() < this._lock) return; const st = this.stageRef.current; if (!st) return; let cur = this.state.cur; st.querySelectorAll('section[data-screen-label]').forEach(sec => { if (sec.getBoundingClientRect().top < 160) cur = sec.getAttribute('data-screen-label'); }); if (cur !== this.state.cur) this.setState({ cur }); };
+    window.addEventListener('scroll', this.spy, { passive: true, capture: true });
+    this._unused = () => { const r = this.rootRef.current, h = this.headRef.current, st = this.stageRef.current; if (!r || !h || !st) return; const s = st.getBoundingClientRect().width / 1920 || 1; const top = r.getBoundingClientRect().top; const off = top < 0 ? -top / s : 0; h.style.transform = off ? 'translateY(' + off + 'px)' : ''; h.style.boxShadow = off ? 'inset 0 0 0 1px rgb(228,231,236), 0 4px 12px -4px rgba(16,24,40,0.12)' : 'inset 0 0 0 1px rgb(228,231,236)'; };
+
+    const t0 = performance.now();
+    const imgs = [...this.stageRef.current.querySelectorAll('img')].map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })).filter(Boolean);
+    Promise.all([document.fonts ? document.fonts.ready : null, ...imgs]).then(() => {
+      setTimeout(() => this.reveal(), Math.max(0, 3000 - (performance.now() - t0)));
+    });
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.fit); document.removeEventListener('mousedown', this.onDoc); window.removeEventListener('scroll', this.spy, { capture: true }); window.removeEventListener('scroll', this.pin, { capture: true }); window.removeEventListener('resize', this.pin); }
+  reveal() {
+    this.fit();
+    const ld = this.loaderRef.current; ld.style.opacity = '0'; ld.style.visibility = 'hidden';
+    if (window.OCCAnimate) window.OCCAnimate(this.stageRef.current);
+  }
+  renderVals() {
+    const ic = n => 'assets/ic/' + n + '.png';
+    const up = t => ({ t, up: true, bg: 'rgb(237,252,242)', bd: 'rgb(22,179,100)', c: 'rgb(22,179,100)' });
+    const dn = t => ({ t, down: true, bg: 'rgb(255,241,241)', bd: 'rgb(250,57,57)', c: 'rgb(250,57,57)' });
+    const gy = t => ({ t, bg: 'rgb(242,244,247)', bd: 'rgb(208,213,221)', c: 'rgb(71,84,103)' });
+    const K = (t, v, chips, s, i, vc) => ({ t, v, chips, s, ic: i, src: ic(i), vc: vc || 'rgb(0,11,23)' });
+    const kpiOTP = [
+      K('OTP ĐI', '82.4%', [dn('2.6%'), gy('MT 85%')], '397 / 482 CB đạt OTP trên tổng CB đã khởi hành', 'k-otp1'),
+      K('OTP ĐẾN', '79.2%', [dn('3.8%'), gy('MT 83%')], '365 / 461 CB đạt OTP trên tổng CB đã khai thác', 'k-otp2'),
+      K('CB CHẬM SO VỚI KH', '85', [], '17.6% số CB đã khởi hành', 'k-otp3'),
+      K('TG CHẬM TB (ĐI)', '34 phút', [], 'Trên 85 CB chậm chuyến', 'k-otp4'),
+    ];
+    const otpA = [92,92.5,92,93,95,93.8,92,89,87,85.6,84,82.2,81,80.4,79,80.3,82,83.3,84,82,81,79.7,78,76.5], otpB = [90,91,91,91.2,92,91.3,90,87,85,83.6,82,79.7,78,77.5,76,77.3,79,80.3,81,79,78,76.7,75,73.5];
+    const ox = i => 60 + i * 46.6, oy = v => 7 + (100 - v) * 8;
+    const ptsA = otpA.map((v, i) => ox(i) + ',' + oy(v)).join(' '), ptsB = otpB.map((v, i) => ox(i) + ',' + oy(v)).join(' ');
+    const otpArea = ptsA + ' ' + otpB.map((v, i) => ox(i) + ',' + oy(v)).reverse().join(' ');
+    const otpAreaB = ptsB + ' ' + otpB.map((v, i) => ox(i) + ',' + (oy(v) + 22)).reverse().join(' ');
+    const otpDotsA = otpA.map((v, i) => ({ x: ox(i), y: oy(v) })), otpDotsB = otpB.map((v, i) => ({ x: ox(i), y: oy(v) }));
+    const otpX = otpA.map((v, i) => ({ x: ox(i), l: String(i).padStart(2, '0') + 'h', lx: ox(i) - 20 }));
+    const otpY = [100, 90, 80, 70, 60].map(v => ({ y: oy(v), ly: oy(v) - 6, l: v + '%', solid: v === 60 }));
+    const delay = [['AT', 24, '48 chuyến bay', 1], ['AM', 17, '34 chuyến bay', 1], ['Others caused by Authority', 11, '22 chuyến bay', 2], ['Operations', 15, '30 chuyến bay', 1], ['Tech', 13, '26 chuyến bay', 1], ['Weather', 8, '16 chuyến bay', 1], ['Ground Services', 6, '12 chuyến bay', 1], ['Others', 6, '12 chuyến bay', 1]];
+    const dTops = [0, 38, 79, 120, 158, 196, 234, 271];
+    const delayRows = delay.map(([l, p, c], i) => ({ l, w: p * 8.425, c, p: p + '%', y: dTops[i], sy: dTops[i] + 31 }));
+    const delayGrid = [0, 10, 20, 30, 40].map(v => ({ x: 133 + v * 8.425, lx: 133 + v * 8.425 - 20, l: v + '%' }));
+    const TEAL = 'linear-gradient(119.476deg, rgb(0,144,179) 0%, rgb(6,178,220) 97.19%)';
+    const GOLD = 'linear-gradient(90deg, rgb(249,192,47) 0%, rgb(180,138,32) 100%)';
+    const RED = 'linear-gradient(119.476deg, rgb(250,57,57) 0%, rgb(170,38,38) 100%)';
+    const BLUE = 'linear-gradient(180deg, rgb(33,118,239) 0%, rgb(27,77,178) 100%)';
+    const SKY = 'linear-gradient(180deg, rgb(54,132,215) 0%, rgb(55,130,211) 100%)';
+    const kpiAC = [K('TÀU BAY SẴN SÀNG', '98/106', [], '92.5% đội bay', 'k-ac1'), K('TÀU BAY AOG / LƯU Ý', '5', [], '2 AOG | 3 MEL', 'k-ac2')];
+    const acData = [['A321', [[94, 49, TEAL], [126, 2, GOLD], [160, 3, RED]]], ['A320', [[232, 16, TEAL], [265, 1, GOLD], [299, 1, RED]]], ['A350', [[370, 12, TEAL], [403, 1, GOLD], [437, 1, RED]]], ['B787', [[515, 10, TEAL], [568, 1, RED]]], ['ATR', [[647, 7, TEAL], [680, 1, GOLD], [713, 1, RED]]]];
+    const acBars = [], acX = [];
+    acData.forEach(([l, bs]) => { bs.forEach(([x, v, bg]) => { const h = v * 200 / 60; acBars.push({ x: x - 36, t: 218 - h, h, bg, v, lt: 218 - h - 14, tip: l + ' · ' + (bg === TEAL ? 'Khai thác' : bg === GOLD ? 'Dự bị' : 'Bảo dưỡng/AOG') + ': ' + v + ' tàu' }); }); const c = (bs[0][0] + bs[bs.length - 1][0] + 30) / 2 - 36; acX.push({ x: c - 40, l }); });
+    const acGrid = [60, 45, 30, 15, 0].map(v => ({ y: 218 - v * 200 / 60, ly: 212 - v * 200 / 60, l: v }));
+    const acRows = [
+      ['VN-A633', '14:25', 'APU INOP – cần GPU/ACU tại các sân đến', ['VN213/HAN-SGN', 'VN234/SGN-HAN', 'VN255/HAN-SGN']],
+      ['VN-A876', '11:40', 'Thay bánh số 3, chậm hoàn thành bảo dưỡng', ['VN124/SGN-HAN', 'VN135/HAN-DAD']],
+      ['VN-A325', '09:15', 'MEL 21-31 Pack L hạn chế độ cao', ['VN167/HAN-DAD']],
+      ['VN-A566', '16:05', 'Bird strike tại DAD, chờ kiểm tra', ['BL6020/SGN-DAD', 'BL6021/DAD-SGN']],
+      ['VN-B220', '08:00', 'Thay động cơ – AOG', ['0V8021/SGN-VCA', '0V8022/VCA-SGN', '0V8041/SGN-CON']],
+      ['VN-B220', '08:00', 'Thay động cơ – AOG', ['0V8021/SGN-VCA', '0V8022/VCA-SGN', '0V8041/SGN-CON']],
+      ['VN-B220', '08:00', 'Thay động cơ – AOG', ['0V8021/SGN-VCA', '0V8022/VCA-SGN', '0V8041/SGN-CON']],
+      ['VN-A615', '17:30', 'Cảnh báo cửa hàng hóa sau', ['VN1557/HAN-CXR']],
+    ].map(([reg, t, c, routes]) => ({ reg, t, c, routes }));
+    const acRowsMore = [
+      ['VN-A398', '10:20', 'Cảnh báo áp suất cabin, chờ kỹ thuật kiểm tra', ['VN1189/SGN-HPH', 'VN1190/HPH-SGN']],
+      ['VN-A622', '08:50', 'Kiểm tra sau GTB, thay bộ lọc khí', ['VN245/HAN-SGN']],
+      ['VN-A603', '16:10', 'MEL 34-11 ADIRU 3 INOP', ['VN7213/SGN-HAN', 'VN7214/HAN-SGN']],
+      ['VN-A611', '06:45', 'Thay lốp bánh mũi', ['VN31/HAN-LHR']],
+      ['VN-A647', '12:05', 'Chờ phụ tùng – IDG số 2', ['VN773/SGN-SYD', 'VN772/SYD-SGN']],
+      ['VN-A230', '19:00', 'Bảo dưỡng định kỳ A-check kéo dài', ['BL6105/SGN-HPH', 'BL6106/HPH-SGN']],
+    ].map(([reg, t, c, routes]) => ({ reg, t, c, routes }));
+    const kpiCrew = [
+      K('PHI CÔNG · KHẢ DỤNG CA', '426 / 452', [], '94,2% · 12 dự phòng · 14 nghỉ / vắng', 'k-cr1', 'rgb(10,145,80)'),
+      K('TIẾP VIÊN · KHẢ DỤNG CA', '1.284 / 1.356', [], '94,7% · 38 dự phòng · 34 nghỉ / vắng', 'k-cr2'),
+      K('CHUYẾN CHƯA ĐỦ TỔ BAY', '6', [], '4 chuyến cần bố trí thay thế · 2 đang theo dõi', 'k-cr3', 'rgb(215,118,8)'),
+      K('CẢNH BÁO GIỚI HẠN / NGHỈ', '9', [], '5 phi công · 4 tiếp viên cần xử lý trước phân công', 'k-cr4', 'rgb(232,26,26)'),
+    ];
+    const mkChart = (title, legend, max, ticks, x0, groups) => {
+      const sc = 224 / max, bars = [], xs = [];
+      groups.forEach(([l, bs]) => { bs.forEach(([x, v, bg], j) => { const h = v * sc; bars.push({ x: x - x0, t: 244 - h, h, bg, v, lt: 244 - h - 14, tip: l + (legend[j] ? ' · ' + legend[j].l : '') + ': ' + v.toLocaleString('de-DE') }); }); xs.push({ x: (bs[0][0] + bs[bs.length - 1][0] + 30) / 2 - x0 - 40, l }); });
+      return { title, legend, bars, xs, grid: ticks.map(v => ({ y: 244 - v * sc, ly: 238 - v * sc, l: v })) };
+    };
+    const crewCharts = [
+      mkChart('Phi công theo đội tàu', [{ l: 'CAPT', c: 'rgb(0,144,179)' }, { l: 'FP', c: 'rgb(33,118,239)' }, { l: 'SO', c: 'rgb(54,132,215)' }], 220, [220, 165, 110, 55, 0], 36,
+        [['A321', [[83, 182, TEAL], [119, 204, BLUE], [154, 36, SKY]]], ['A320', [[197, 64, TEAL], [232, 70, BLUE], [267, 12, SKY]]], ['A350', [[310, 78, TEAL], [346, 92, BLUE], [381, 40, SKY]]], ['B787', [[423, 62, TEAL], [459, 74, BLUE], [494, 30, SKY]]], ['ATR', [[543, 28, TEAL], [578, 32, BLUE]]]]),
+      mkChart('Tiếp viên theo hạng', [], 1400, [1400, 1050, 700, 350, 0], 664,
+        [['P', [[761, 186, GOLD]]], ['X', [[902, 342, GOLD]]], ['B', [[1043, 618, GOLD]]], ['Y', [[1184, 1324, GOLD]]]]),
+      mkChart('PC & TV theo mainbase', [{ l: 'PC', c: 'rgb(0,144,179)' }, { l: 'TV', c: 'linear-gradient(90deg, rgb(249,192,47) 0%, rgb(201,155,38) 100%)' }], 1200, [1200, 900, 600, 300, 0], 1292,
+        [['HAN', [[1395, 412, TEAL], [1430, 1180, GOLD]]], ['DAD', [[1583, 96, TEAL], [1618, 268, GOLD]]], ['SGN', [[1771, 360, TEAL], [1806, 1022, GOLD]]]]),
+    ];
+    const lfSeg = [
+      { img: 'assets/lf-dom.png', ix: 409, iy: 129, iw: 56, ih: 79, y: 138, k: 'DOM', sub: 'Nội địa', v: '86', c: '132 chuyến bay', w: 150.5 },
+      { img: 'assets/lf-int.png', ix: 408, iy: 236, iw: 60, ih: 74, y: 250, k: 'INT', sub: 'Quốc tế', v: '82', c: '46 chuyến bay', w: 143.5 },
+    ];
+    const trunkGrid = [0, 20, 40, 60, 80, 100].map((v, k) => ({ x: 176 + k * 168.25, lx: 156 + k * 168.25, l: v + '%' }));
+    const trunkRows = [
+      ['HAN - SGN - HAN', 'CB đi/về: 21/22', 791, '90%', 729, '83%', 936, '86,5%'],
+      ['HAN - DAD - HAN', 'CB đi/về: 22/23', 685, '78%', 729, '83%', 883, '80,5%'],
+      ['SGN - DAD - SGN', 'CB đi/về: 19/18', 773, '88%', 826, '94%', 976, '91,0%'],
+    ].map(([l, s, w1, p1, w2, p2, mx, avg], i) => ({ l, s, w1, p1, w2, p2, mx, avg, ly: 107 + i * 105, y1: 94 + i * 105, y2: 126 + i * 105, my: 88 + i * 105 }));
+    const lfHead = [['Chuyến', 160, 'flex-start'], ['Chặng', 200, 'flex-start'], ['ETD – ETA', 232, 'center'], ['AC TYPE', 160, 'center'], ['CONFIG', 169, 'center']].map(([l, w, j]) => ({ l, w, j }));
+    const lfGroups = [{ l: 'CHIỀU ĐI', w: 461, br: '1px solid rgb(228,231,236)' }, { l: 'CHIỀU VỀ', w: 464, br: 'none' }];
+    const cR = { bg: 'rgb(255,241,241)', bd: 'rgb(250,57,57)', c: 'rgb(250,57,57)', cell: 'transparent' }, cG = { bg: 'rgb(242,244,247)', bd: 'rgb(208,213,221)', c: 'rgb(71,84,103)', cell: 'rgba(52,64,84,0.04)' };
+    const lfRows = [
+      ['VN123 – VN124', 'HAN – SGN – HAN', '08:00 – 10:10  /  11:30 – 13:40', 'A321', 'C8Y170 / C8Y170', '80', '42,1%', cR, '153', '83,7%', cG],
+      ['VN155 – VN156', 'HAN – DAD – HAN', '09:15 – 10:35  /  11:20 – 12:40', 'A321', 'C16Y168 / C16Y168', '146', '76,1%', cG, '78', '39,1%', cR],
+      ['VN237 – VN238', 'SGN – PQC – SGN', '13:00 – 14:00  /  14:45 – 15:45', 'A320', 'C8Y170 / C8Y170', '86', '45,5%', cR, '91', '48,9%', cR],
+      ['0V8051 – 0V8052', 'SGN – VCS – SGN', '15:15 – 16:10  /  17:30 – 18:25', 'ATR72', 'Y68 / Y68', '33', '42,6%', cR, '60', '85,3%', cG],
+    ].map(([f, r, t, ac, cf, b1, l1, c1, b2, l2, c2]) => ({ f, r, t, ac, cf, b1, l1, c1, b2, l2, c2 }));
+    const lfRowsMore = [
+      ['VN1621 – VN1622', 'HAN – VDH – HAN', '06:10 – 07:20  /  08:00 – 09:10', 'A321', 'C8Y170 / C8Y170', '72', '40,4%', cR, '120', '67,6%', cG],
+      ['VN1405 – VN1406', 'SGN – THD – SGN', '09:35 – 11:20  /  12:05 – 13:50', 'A321', 'C16Y187 / C16Y187', '88', '43,3%', cR, '96', '44,9%', cR],
+      ['BL6145 – BL6146', 'DAD – HPH – DAD', '11:50 – 13:05  /  13:45 – 15:00', 'A320', 'Y180 / Y180', '81', '45,0%', cR, '142', '78,9%', cG],
+      ['VN1913 – VN1914', 'HAN – TBB – HAN', '14:00 – 15:40  /  16:20 – 18:00', 'A321', 'C8Y170 / C8Y170', '84', '47,2%', cR, '88', '49,4%', cR],
+      ['VN7329 – VN7330', 'SGN – VKG – SGN', '15:15 – 16:15  /  16:50 – 17:50', 'ATR72', 'Y68 / Y68', '31', '45,6%', cR, '55', '80,9%', cG],
+      ['VN1637 – VN1638', 'DLI – HAN – DLI', '20:10 – 21:55  /  06:30 – 08:15', 'A321', 'C16Y187 / C16Y187', '96', '47,3%', cR, '150', '73,9%', cG],
+    ].map(([f, r, t, ac, cf, b1, l1, c1, b2, l2, c2]) => ({ f, r, t, ac, cf, b1, l1, c1, b2, l2, c2 }));
+    const kpiBT = [K('GTB', '2', [], 'Ground Turn Back', 'k-bt1'), K('ATB', '1', [], 'Air Turn Back', 'k-bt2'), K('DIVERT', '2', [], 'Chuyển hướng hạ cánh', 'k-bt3'), K('REJ TAKEOFF', '1', [], 'Hủy bỏ cất cánh', 'k-bt4')];
+    const tc = { GTB: 'rgb(46,144,250)', ATB: 'rgb(239,104,32)', DIVERT: 'rgb(250,57,57)', 'REJ TAKEOFF': 'rgb(243,156,13)' };
+    const btRows = [
+      ['VN245', 'GTB', 'HAN-SGN', 'VN-A622', '08:42', 'Khách ốm, quay về vị trí đỗ'],
+      ['VN1189', 'ATB', 'SGN-HPH', 'VN-A398', '10:15', 'Cảnh báo áp suất cabin'],
+      ['VN167', 'DIVERT', 'HAN-DAD → HUI', 'VN-A325', '13:20', 'TSRA tại DAD, dưới tiêu chuẩn'],
+      ['BL6020', 'DIVERT', 'SGN-DAD → CXR', 'VN-A566', '13:48', 'TSRA tại DAD, holding hết nhiên liệu dự phòng'],
+      ['VN1557', 'REJ TAKEOFF', 'HAN-CXR', 'VN-A615', '17:31', 'Cảnh báo cửa hàng hóa sau'],
+      ['VN7213', 'GTB', 'SGN-HAN', 'VN-A603', '16:02', 'Hành lý không khách đi cùng'],
+    ].map(([f, t, r, ac, tm, n]) => ({ f, t, bg: tc[t], r, ac, tm, n }));
+    const btRowsMore = [
+      ['VN1265', 'GTB', 'DAD-HAN', 'VN-A632', '09:05', 'Cửa khoang hàng chưa đóng'],
+      ['0V8041', 'ATB', 'SGN-CON', 'VN-B220', '11:22', 'Cảnh báo động cơ số 1'],
+      ['VN1823', 'DIVERT', 'HAN-PQC → SGN', 'VN-A619', '14:35', 'Thời tiết xấu tại PQC'],
+      ['BL6113', 'GTB', 'HPH-SGN', 'VN-A560', '15:10', 'Hành khách gây rối'],
+      ['VN305', 'REJ TAKEOFF', 'SGN-NRT', 'VN-A863', '18:44', 'Cảnh báo cấu hình cất cánh'],
+      ['VN1557', 'DIVERT', 'HAN-CXR → DAD', 'VN-A615', '19:20', 'CB tại CXR, vượt giới hạn'],
+    ].map(([f, t, r, ac, tm, n]) => ({ f, t, bg: tc[t], r, ac, tm, n }));
+    const otherRows = [['Holding', 18], ['Delay trực tiếp', 54], ['Delay dây chuyền', 31], ['Đổi tàu', 9], ['Return gate', 4], ['Missed approach', 3]]
+      .map(([l, v], i) => ({ l, v, w: v * 6.95, vx: 122 + v * 6.95 + 8, y: 50 + i * 42, ly: 54 + i * 42, sy: 83 + i * 42 }));
+    const otherGrid = [0, 20, 40, 60, 80].map((v, k) => ({ x: 122 + k * 139, lx: 102 + k * 139, l: v }));
+    const WX = {
+      BR: 'linear-gradient(180deg, rgb(64,141,230) 0%, rgb(48,124,214) 100%)', SH: 'linear-gradient(180deg, rgb(64,141,230) 0%, rgb(48,124,214) 100%)',
+      RA: 'linear-gradient(180deg, rgb(22,179,100) 0%, rgb(10,145,80) 100%)', CB: 'linear-gradient(180deg, rgb(243,136,68) 0%, rgb(224,79,22) 100%)',
+      TS: 'linear-gradient(180deg, rgb(250,57,57) 0%, rgb(170,38,38) 100%)',
+    };
+    const wxk = t => t.includes('TSRA') ? 'TS' : t.includes('SHRA') ? 'SH' : t.includes('RA') ? 'RA' : t === 'CB' ? 'CB' : 'BR';
+    const mkPanel = (title, x0, lx, rows) => ({
+      title, tx: x0 + 404.5 - 100, lx,
+      ticks: [0, 4, 8, 12, 16, 20, 24].map(h => ({ x: x0 + h * 34.65, lx: x0 + h * 34.65 - 20, l: String(h).padStart(2, '0') + ':00' })),
+      n: rows.length, rows: rows.concat(rows).map(([a, bars], i) => ({ a, ly: 109 + i * 32, by: 107 + i * 32, sy: 132 + i * 32, bars: bars.map(([s, e, t]) => ({ x: x0 + s * 34.65, w: (e - s) * 34.65, t, bg: WX[wxk(t)], tip: a + ' · ' + t + ' · ' + String(s).padStart(2, '0') + ':00–' + String(e).padStart(2, '0') + ':00' })) })),
+    });
+    const wxPanels = [
+      mkPanel('Nội địa', 61.5, 13, [['HAN', [[6, 9, 'BR'], [16, 19, '-RA']]], ['SGN', [[13, 16, 'CB'], [16, 19, 'TSRA']]], ['DAD', [[10, 13, 'SHRA']]], ['CXR', [[16, 21, 'CB']]], ['HPH', [[2, 6, 'BR']]], ['PQC', [[14, 17, 'TSRA']]], ['VCS', [[8, 11, '-SHRA']]], ['VII', [[7, 10, 'RA']]], ['HUI', [[11, 16, '+SHRA']]]]),
+      mkPanel('Quốc tế', 1000, 952, [['BKK', [[4, 7, 'BR']]], ['SIN', [[14, 17, 'RA']]], ['ICN', [[10, 13, 'SHRA']]], ['NRT', [[15, 19, 'CB']]], ['PVG', [[5, 8, 'BR']]], ['CDG', [[9, 12, '-RA']]], ['FRA', [[16, 18, 'TSRA']]], ['LHR', [[5, 8, 'BR']]], ['SYD', [[10, 14, '+SHRA']]]]),
+    ];
+    const bhHead = (a, b, c) => [['Chuyến', '140px', 'none', 'flex-start'], ['Chặng', '197px', 'none', 'flex-start'], [a, '190px', 'none', 'flex-end'], [b, '190px', 'none', 'flex-end'], [c, 'auto', '1', 'flex-end']].map(([l, w, f, j]) => ({ l, w, f, j }));
+    const bhRow = ([f, r, a, b, d]) => ({ f, r, a, b, d });
+    const bhTables = [
+      { title: 'Chuyến bay BH chênh lệch lớn', head: bhHead('BH KH', 'BH thực tế', 'Δ phút'), rows: [['VN211', 'HAN – SGN', '02:10', '02:55', '+45'], ['VN181', 'HAN – DAD', '01:20', '01:55', '+35'], ['VN651', 'SGN – SIN', '02:10', '02:50', '+40'], ['0V8051', 'SGN – VCS', '00:55', '01:30', '+35']].map(bhRow) },
+      { title: 'Chuyến bay holding / FH kéo dài', head: bhHead('FH KH', 'FH TT', 'Δ phút'), rows: [['VN123', 'HAN – SGN', '01:45', '02:15', '+30'], ['VN156', 'DAD – HAN', '01:00', '01:28', '+28'], ['VN651', 'SGN – SIN', '01:45', '02:18', '+33'], ['VN311', 'NRT – HAN', '04:35', '05:08', '+33']].map(bhRow) },
+    ];
+    const taxiRows = [
+      ['VN254 · Taxi-out', 'SGN – HAN', '10:05 – 12:15', '15', '30', '+15'], ['VN184 · Taxi-out', 'SGN – DAD', '10:20 – 11:40', '15', '27', '+12'],
+      ['VN272 · Taxi-out', 'SGN – HAN', '10:30 – 12:40', '15', '30', '+15'], ['VN264 · Taxi-in', 'SGN – HAN', '07:20 – 09:30', '8', '20', '+12'],
+      ['VN158 · Taxi-in', 'DAD – HAN', '08:23 – 09:43', '8', '18', '+10'], ['VN315 · Taxi-in', 'NRT – HAN', '04:51 – 09:56', '8', '16', '+8'],
+      ['VN166 · Taxi-out', 'DAD – HAN', '11:05 – 12:25', '10', '24', '+14'], ['VN185 · Taxi-out', 'DAD – SGN', '11:30 – 12:50', '10', '22', '+12'],
+      ['VN1342 · Taxi-in', 'SGN – CXR', '13:15 – 14:25', '6', '15', '+9'], ['VN1557 · Taxi-in', 'HAN – CXR', '12:57 – 14:47', '6', '17', '+11'],
+    ].map(([f, r, t, a, b, d]) => ({ f, r, t, a, b, d }));
+    const taxiRowsMore = [
+      ['VN1171 · Taxi-out', 'HAN – HUI', '13:40 – 14:50', '15', '28', '+13'], ['VN219 · Taxi-out', 'HAN – SGN', '14:00 – 16:10', '15', '26', '+11'],
+      ['VN1350 · Taxi-in', 'CXR – SGN', '15:05 – 16:05', '6', '14', '+8'], ['VN637 · Taxi-out', 'SGN – KUL', '15:30 – 18:25', '15', '25', '+10'],
+      ['VN176 · Taxi-in', 'DAD – SGN', '16:15 – 17:35', '10', '19', '+9'], ['VN1192 · Taxi-out', 'HPH – SGN', '17:00 – 19:05', '12', '21', '+9'],
+    ].map(([f, r, t, a, b, d]) => ({ f, r, t, a, b, d }));
+    const TS = 607 / 120;
+    const tatGrid = [0, 30, 60, 90, 120].map((v, k) => ({ x: 64 + k * 151.75, lx: 44 + k * 151.75, l: v }));
+    const tatRows = [['HAN', 60, 90], ['SGN', 62, 95], ['DAD', 55, 85]].map(([l, a, b], i) => {
+      const y = 97 + i * 119;
+      return { l, ly: y + 20, y1: y, y2: y + 31, w1: a * TS, w2: b * TS, v1: a, v2: b, v1y: y + 5, v2y: y + 36 };
+    });
+    const HB = 266;
+    const hubBars = [['HAN', 81.2, 71], ['DAD', 88.4, 84], ['SGN', 78.6, 63]].map(([l, a, b], g) => ({ l, ax: 158 + g * 295, bx: 189 + g * 295, at: HB - a * 2.44, ah: a * 2.44, bt: HB - b * 2.44, bh: b * 2.44, al: a + '%', bl: b + '%', alt: HB - a * 2.44 - 14, blt: HB - b * 2.44 - 14, lx: 158 + g * 295 - 9 }));
+    const hubGrid = [100, 75, 50, 25, 0].map(v => ({ y: HB - v * 2.44, ly: HB - 6 - v * 2.44, l: v + '%' }));
+    const ospGrid = [0, 1, 2, 3, 4, 5].map(k => 218 + k * 133.6);
+    const ospRows = [
+      { l: 'OSP đi', s: '116 đạt · 16 không đạt · Tổng 132 CB', ly: 49, y: 52, w: 587, a: '87,9%', b: '12,1%', bg: 'linear-gradient(180deg, rgb(22,179,100) 0%, rgb(10,145,80) 100%)' },
+      { l: 'OSP đến', s: '109 đạt · 23 không đạt · Tổng 132 CB', ly: 120, y: 123, w: 552, a: '82,6%', b: '17,4%', bg: 'linear-gradient(180deg, rgb(33,118,239) 0%, rgb(27,77,178) 100%)' },
+    ];
+    const kpiSL = [
+      ['TỔNG CHUYẾN BAY', '766', '18 vs hôm qua', 'VN: 612 | 0V: 58 | BL: 96', 'k-sl1'],
+      ['ĐÃ KHAI THÁC', '482', '', '62.9% · còn lại 284 chuyến bay', 'k-sl2'],
+      ['GIỜ BAY KẾ HOẠCH', '1.453h', '36h', 'VN: 1.188h | 0V: 72h | BL: 193h', 'k-sl3'],
+      ['VIP/CIP', '4', '', 'Đã phục vụ 2 | Đang phục vụ 1', 'k-sl4'],
+      ['FERRY', '4', '', 'Tổng giờ bay Ferry 9.5 giờ', 'k-sl5'],
+      ['HỦY CHUYẾN', '3', '', '0.4% tổng chuyến bay', 'k-sl6'],
+    ].map(([t, v, chip, s, i]) => ({ t, v, chips: chip ? [up(chip)] : [], s, ic: i, src: ic(i), vc: 'rgb(0,11,23)' }));
+    const S = 196 / 60;
+    const act = [5,4,3,5,8,28,46,52,47,44,40,38,35,34,38,42,43,46,21,0,0,0,0,0];
+    const plan = [6,4,3,5,9,28,46,52,48,44,40,38,36,34,38,42,44,46,48,42,36,30,22,14];
+    const hours = act.map((a, i) => {
+      const x = 34.729 + i * 35.458, p = plan[i], ph = p * S, ah = a * S;
+      const top = 204 - Math.max(ph, ah);
+      const two = i === 18;
+      return { x, pt: 204 - ph, ph, at: 204 - ah, ah, lt: top - 14, lv: a || p, lt2: two ? 204 - ah - 14 : -999, lv2: two ? a : '',
+        xl: x - 5, xlab: i % 2 === 0 ? String(i).padStart(2, '0') + 'h' : '' };
+    }).map((h, i) => i === 18 ? { ...h, lv: 48 } : h);
+    const hourGrid = [0, 15, 30, 45, 60].map((v, i) => ({ y: 204 - v * S, ly: 198 - v * S, l: v }));
+    const mixW = 626 / 600;
+    const mixGrid = [0, 150, 300, 450, 600].map(v => ({ x: 99 + v * mixW, lx: 99 + v * mixW - 20, l: v }));
+    const mixRows = [
+      ['DOM pax', 420, 61, 91, '548 chuyến bay', '71.5%'], ['INT pax', 175, 0, 8, '174 chuyến bay', '22.7%'],
+      ['DOM cargo', 13, 0, 0, '12 chuyến bay', '1.6%'], ['INT cargo', 23, 0, 0, '22 chuyến bay', '2.9%'],
+      ['Ferry', 8, 0, 8, '4 chuyến bay', '0.5%'], ['VIP/CIP', 8, 0, 0, '4 chuyến bay', '0.5%'],
+    ].map(([l, vn, ov, bl, c, p], i) => ({ l, vn, ov, ovx: vn, bl, blx: vn + ov, c, p, y: 1 + i * 38, sy: 32 + i * 38 }));
+    const FS = 174 / 800;
+    const fleet = [['A321', 612, 401], ['A320', 248, 166], ['A350', 236, 142], ['B787', 214, 129], ['ATR', 143, 96]];
+    const fleetBars = [];
+    fleet.forEach(([l, a, b], i) => {
+      const x0 = 66 + i * 130.75;
+      [[a, 'linear-gradient(119.476deg, rgb(48,134,243) 0%, rgb(60,122,188) 100%)'], [b, 'linear-gradient(119.476deg, rgb(0,144,179) 0%, rgb(6,178,220) 97.19%)']].forEach(([v, bg], j) => {
+        const h = v * FS; fleetBars.push({ x: x0 + j * 36, t: 181 - h, h, bg, v, lt: 181 - h - 14, tip: l + ' · ' + (j ? 'Thực hiện' : 'Kế hoạch') + ': ' + v + ' giờ' });
+      });
+    });
+    const fleetX = fleet.map(([l], i) => ({ x: 66 + i * 130.75, l }));
+    const fleetGrid = [0, 200, 400, 600, 800].map(v => ({ y: 181 - v * FS, ly: 175 - v * FS, l: v }));
+    const chipY = { tbg: 'rgb(255,251,235)', tbd: 'rgb(249,192,47)', tc: 'rgb(243,156,13)', crown: true, t: 'VIP' };
+    const chipG = { tbg: 'rgb(249,250,251)', tbd: 'rgb(208,213,221)', tc: 'rgb(71,84,103)', crown: false, t: 'VIP khác' };
+    const stB = s => ({ s, sbg: 'rgb(239,248,255)', sbd: 'rgb(46,144,250)', sc: 'rgb(46,144,250)' });
+    const stG = { s: 'Chuẩn bị khai thác', sbg: 'rgb(249,250,251)', sbd: 'rgb(208,213,221)', sc: 'rgb(71,84,103)' };
+    const vipRows = [
+      ['VN01', chipY, 'HAN', 'SGN', '07:30', '09:40', stB('IN')], ['VN07', chipY, 'SGN', 'HAN', '13:15', '15:25', stB('IN')],
+      ['VN215', chipG, 'HAN', 'DAD', '17:50', '19:10', stB('OFF')], ['VN03', chipY, 'HAN', 'PQC', '19:30', '21:40', stB('OUT')],
+      ['VN287', chipG, 'SGN', 'CXR', '20:05', '21:05', stG], ['VN5', chipY, 'HAN', 'ICN', '23:40', '05:55', stG],
+    ].map(([f, t, d, a, etd, eta, s]) => ({ f, ...t, d, a, etd, eta, ...s }));
+    const vipRowsMore = [
+      ['VN11', chipY, 'SGN', 'DAD', '06:15', '07:35', stB('IN')], ['VN923', chipG, 'HAN', 'VTE', '08:40', '09:55', stB('IN')],
+      ['VN301', chipY, 'HAN', 'NRT', '10:05', '16:20', stB('OFF')], ['VN1263', chipG, 'DAD', 'HAN', '12:30', '13:50', stB('OFF')],
+      ['VN17', chipY, 'SGN', 'HAN', '15:40', '17:50', stB('OUT')], ['VN651', chipG, 'SGN', 'SIN', '18:10', '21:20', stG],
+      ['VN9', chipY, 'HAN', 'BKK', '21:15', '23:05', stG], ['VN1563', chipG, 'HAN', 'CXR', '22:30', '00:25', stG],
+    ].map(([f, t, d, a, etd, eta, s]) => ({ f, ...t, d, a, etd, eta, ...s }));
+    const hh = i => String(i).padStart(2, '0') + 'h';
+    hours.forEach((h, i) => { const k = String(i).padStart(2, '0') + 'h'; h.tipP = k + ' · Kế hoạch: ' + plan[i] + ' chuyến'; h.tipA = k + ' · Đã khai thác: ' + act[i] + ' chuyến'; });
+    mixRows.forEach(r => { r.tip = r.l + ' · ' + r.c + ' · ' + r.p; });
+    otpDotsA.forEach((d, i) => { d.tip = hh(i) + ' · OTP đi: ' + otpA[i] + '%'; });
+    otpDotsB.forEach((d, i) => { d.tip = hh(i) + ' · OTP đến: ' + otpB[i] + '%'; });
+    delayRows.forEach(r => { r.tip = r.l + ': ' + r.c + ' · ' + r.p; });
+    hubBars.forEach(b => { b.tipA = b.l + ' · OTP đi: ' + b.al; b.tipB = b.l + ' · OSP đi: ' + b.bl; });
+    ospRows.forEach(r => { r.tip = r.l + ': ' + r.a + ' đạt · ' + r.b + ' không đạt'; });
+    lfSeg.forEach(x => { x.tip = x.k + ' (' + x.sub + '): ' + x.v + '% · ' + x.c; });
+    trunkRows.forEach(r => { r.tip1 = r.l + ' · LF chiều đi: ' + r.p1; r.tip2 = r.l + ' · LF chiều về: ' + r.p2; });
+    otherRows.forEach(r => { r.tip = r.l + ': ' + r.v + ' chuyến'; });
+    tatRows.forEach(r => { r.tip1 = r.l + ' · A320–A321: ' + r.v1 + ' phút'; r.tip2 = r.l + ' · A350–B787: ' + r.v2 + ' phút'; });
+    const cur = this.state.cur;
+    const secs = this.secList().map(l => ({ l, on: l === cur, fw: l === cur ? 600 : 500, c: l === cur ? 'rgb(0,115,143)' : 'rgb(0,11,23)', bg: l === cur ? 'rgb(239,248,255)' : 'transparent', go: e => { e.stopPropagation(); this.goSec(l); } }));
+    return { rootRef: this.rootRef, stageRef: this.stageRef, loaderRef: this.loaderRef, ddRef: this.ddRef, headRef: this.headRef, pinRef: this.pinRef, ddOpen: this.state.ddOpen, ddRot: this.state.ddOpen ? 180 : 0, curSec: cur, secs, toggleDD: () => this.setState(s => ({ ddOpen: !s.ddOpen })),
+      kpiSL, hours, hourGrid, mixGrid, mixRows, fleetBars, fleetX, fleetGrid, vipRows, vipRowsMore, acRowsMore, lfRowsMore, btRowsMore, taxiRowsMore,
+      kpiOTP, ptsA, ptsB, otpArea, otpAreaB, otpDotsA, otpDotsB, otpX, otpY, delayRows, delayGrid, hubBars, hubGrid, ospGrid, ospRows, kpiAC, acBars, acX, acGrid, acRows, kpiCrew, crewCharts, lfSeg, trunkGrid, trunkRows, lfHead, lfGroups, lfRows, kpiBT, btRows, otherRows, otherGrid, wxPanels, bhTables, taxiRows, tatGrid, tatRows };
+  }
+}
+</script>
+</body>
+</html>
