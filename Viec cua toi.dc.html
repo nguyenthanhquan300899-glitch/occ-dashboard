@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div id="vht-preload" style="position:fixed;inset:0;z-index:2147483000;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:Roboto,Arial,sans-serif"><style>@keyframes vhtPreLoad{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@keyframes vhtPrePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(.97)}}</style><img src="uploads/pasted-1794385138328-0.png" alt="Viettel High Tech" style="height:72px;width:auto;animation:vhtPrePulse 1.6s ease-in-out infinite"><div style="width:180px;height:3px;border-radius:2px;background:#F3EDED;overflow:hidden"><div style="width:40%;height:100%;background:#E3222F;border-radius:2px;animation:vhtPreLoad 1.1s ease-in-out infinite"></div></div><div style="font-size:13px;color:#7A6F6F;letter-spacing:.3px">Đang tải dữ liệu điều hành…</div></div>
+<script>(function(){var p=document.getElementById("vht-preload");function done(){var r=document.getElementById("dc-root");if(r&&r.firstElementChild){if(p&&p.parentNode)p.parentNode.removeChild(p);return true}return false}if(done())return;var o=new MutationObserver(function(){if(done())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})})();</script>
+
+<x-dc>
+<helmet>
+<script src="icons/icon-data.global.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F0F0;font-family:"Roboto",sans-serif;color:#1F1A1A}
+a{color:#D91F2B}a:hover{color:#A8141E}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{overscroll-behavior-y:none}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#D9CFCF;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+@keyframes vhtLoad{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes vhtPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(.97)}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;font-family:'Roboto',sans-serif;background:#F3F0F0">
+  <aside style="width:{{ navW }};flex-shrink:0;background:#FFFFFF;display:flex;flex-direction:column;padding:16px 10px;gap:4px;border-right:1px solid #E2DADA;position:sticky;top:0;height:100vh;transition:width .2s ease;z-index:1600">
+    <div onClick="{{ toggleNav }}" title="{{ toggleLabel }}" style="position:absolute;right:-16px;top:38px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(31,26,26,0.14);border:1px solid #EDE7E7;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1F1A1A;z-index:3" style-hover="color:#C81B26">{{ toggleIcon }}</div>
+    <div style="display:flex;align-items:center;padding:4px 0 20px 0;justify-content:center">
+      <div onClick="{{ goHome }}" title="Về danh sách phân hệ" style="display:flex;flex-direction:column;align-items:center;min-width:0;cursor:pointer">
+        <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><img src="uploads/pasted-1794385138328-0.png" alt="Viettel High Tech" style="height:40px;width:auto;max-width:100%;object-fit:contain;display:block"></sc-if>
+        <sc-if value="{{ collapsed }}"><div style="width:44px;height:40px;display:flex;align-items:center;justify-content:center"><img src="uploads/pasted-1794385138328-0.png" alt="Viettel High Tech" style="width:44px;height:auto;display:block"></div></sc-if>
+      </div>
+    </div>
+    <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;margin:0 -4px;padding:0 4px">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+      <div style="position:relative;flex-shrink:0">
+        <sc-for list="{{ n.lines }}" as="ln"><span style="position:absolute;left:{{ ln.x }};top:-2px;bottom:{{ ln.b }};width:1px;background:#EADFDF"></span></sc-for>
+        <sc-if value="{{ n.tree }}"><span style="position:absolute;left:{{ n.cx }};top:calc(50% - 12px);width:{{ n.cw }};height:12px;border-left:1px solid #EADFDF;border-bottom:1px solid #EADFDF;border-bottom-left-radius:8px"></span></sc-if>
+        <div onClick="{{ n.onClick }}" title="{{ n.label }}" style="display:flex;align-items:center;gap:12px;margin-left:{{ n.ml }};padding:{{ n.pad }};border-radius:12px;font-size:14px;font-weight:{{ n.fw }};cursor:pointer;background:{{ n.bg }};color:{{ n.fg }};justify-content:{{ n.jc }};position:relative;transition:background .15s" style-hover="background:{{ n.hv }}">
+          <sc-if value="{{ n.hasIcon }}"><span style="display:flex;color:{{ n.ic }}">{{ n.icon }}</span></sc-if>
+          <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.label }}</span></sc-if>
+          <sc-if value="{{ n.showBadge }}"><span style="background:#FFE1E3;color:#C81B26;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;min-width:24px;text-align:center;flex-shrink:0">{{ n.badge }}</span></sc-if>
+          <sc-if value="{{ n.showDot }}"><span style="position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#E3222F;border:2px solid #fff"></span></sc-if>
+          <sc-if value="{{ n.showChevron }}"><span style="display:flex;width:20px;justify-content:center;flex-shrink:0;color:{{ n.chC }}">{{ n.chev }}</span></sc-if>
+        </div>
+      </div>
+    </sc-for>
+    </div>
+    <sc-if value="{{ modOpen }}"><div style="display:contents"><div onClick="{{ closeMod }}" style="position:fixed;inset:0;z-index:1500"></div>
+      <div style="position:fixed;left:{{ modX }};bottom:96px;z-index:1501;width:300px;background:#fff;border-radius:12px;border:1px solid #EDE7E7;box-shadow:0 16px 40px rgba(31,26,26,0.16);padding:8px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:12px;font-weight:600;color:#8A7F7F;padding:8px 10px 6px">Chuyển phân hệ</div>
+        <sc-for list="{{ mods }}" as="m" hint-placeholder-count="5">
+          <div onClick="{{ m.pick }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;background:{{ m.pickBg }}" style-hover="background:#FDF7F7">
+            <div style="width:32px;height:32px;border-radius:8px;background:#FDECEC;color:#C81B26;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ m.iconXs }}</div>
+            <span style="flex:1;min-width:0;font-size:13px;font-weight:{{ m.pickFw }};color:#1F1A1A">{{ m.name }}</span>
+            
+          </div>
+        </sc-for>
+        <div style="height:1px;background:#EDE7E7;margin:6px 4px"></div>
+        <div onClick="{{ goHome }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:10px;cursor:pointer;background:#E3222F;color:#fff;font-size:13px;font-weight:600" style-hover="background:#C81B26">{{ I.category }}Về trang chủ</div>
+      </div>
+    </div></sc-if>
+    <div onClick="{{ toggleMod }}" title="Danh sách phân hệ" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:600;color:#C81B26;cursor:pointer;background:#FDECEC;justify-content:{{ toggleJc }}" style-hover="filter:brightness(0.97)">
+      <span style="display:flex">{{ I.category }}</span>
+      <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="white-space:nowrap">Danh sách phân hệ</span></sc-if>
+    </div>
+    
+    <div style="height:1px;background:#EDE7E7;margin:8px 2px 4px"></div>
+    <div style="display:flex;flex-direction:{{ userDir }};align-items:center;gap:10px;padding:6px 4px">
+      <span title="Nguyễn Văn A · NV001234" style="display:flex"><img src="assets/avatar-nva.jpg" alt="Nguyễn Văn A" style="width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex-shrink:0;display:block"></span>
+      <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25">
+        <span style="font-size:13px;font-weight:600;color:#1F1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Nguyễn Văn A</span>
+        <span style="font-size:12px;color:#7A6F6F">NV001234</span>
+      </div></sc-if>
+      <div onClick="{{ goHome }}" title="Đăng xuất" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5E5454;flex-shrink:0" style-hover="background:#FDECEC;color:#C81B26"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.9 7.56c.31-3.6 2.16-5.07 6.21-5.07h.13c4.47 0 6.26 1.79 6.26 6.26v6.52c0 4.47-1.79 6.26-6.26 6.26h-.13c-4.02 0-5.87-1.45-6.2-4.99"></path><path d="M15 12H3.62"></path><path d="M5.85 8.65 2.5 12l3.35 3.35"></path></svg></div>
+    </div>
+  </aside>
+
+  <sc-if value="{{ showQueue }}"><main data-screen-label="02 Việc của tôi" style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <section style="background:#5C0A0E url(assets/hero-bg.png) center/cover no-repeat;color:#fff;padding:28px 32px 110px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+        <div><div style="font-size:15px;opacity:0.85">{{ role.name }} · {{ role.user }}</div><h1 style="margin:4px 0 0;font-size:44px;font-weight:600;letter-spacing:-0.5px;line-height:1.05">Việc của tôi</h1></div>
+        <div title="Thông báo" style="position:relative;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;flex-shrink:0" style-hover="background:rgba(255,255,255,0.26)">{{ I_bell }}<span style="position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:#E3222F;border:2px solid #fff"></span></div>
+      </div>
+    </section>
+    <div style="padding:0 32px 40px;margin-top:-80px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+        <sc-for list="{{ qKpis }}" as="k" hint-placeholder-count="5">
+          <div style="background:#fff;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;border:1px solid #EDE7E7">
+            <span style="font-size:13px;color:#5E5454;line-height:1.3;text-wrap:pretty">{{ k.l }}</span>
+            <span style="font-size:32px;font-weight:600;color:{{ k.c }};line-height:1.1">{{ k.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:22px;border:1px solid #EDE7E7;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <h2 style="margin:0;font-size:20px;font-weight:600">Danh sách việc của tôi</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:nowrap;min-width:0;flex:0 1 auto"><div style="display:flex;align-items:center;gap:8px;border:1px solid #E2DADA;border-radius:22px;padding:8px 14px;min-width:160px;width:340px;flex:0 1 340px;background:#fff"><span style="color:#8A7F7F;font-size:15px">⌕</span><input value="{{ qq }}" onChange="{{ onQq }}" placeholder="Tìm kiếm theo mã, tên nhiệm vụ" style="border:none;outline:none;font-family:inherit;font-size:13px;flex:1;min-width:0;background:transparent"></div><button style="background:transparent;border:1px solid #E2DADA;border-radius:22px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;color:#1F1A1A;cursor:pointer;white-space:nowrap;flex-shrink:0">Tìm kiếm nâng cao</button><span style="width:1px;height:26px;background:#E2DADA;margin:0 2px;flex-shrink:0"></span><button onClick="{{ qC.openPanel }}" title="Tùy chỉnh cột" style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #E2DADA;color:#1F1A1A;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0" style-hover="border-color:#E3222F;color:#C81B26">{{ qC.ic }}</button></div>
+        </div>
+        <div style="display:flex;gap:4px;border-bottom:1px solid #EDE7E7">
+          <sc-for list="{{ qTabs }}" as="t" hint-placeholder-count="3">
+            <div onClick="{{ t.onClick }}" style="padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;color:{{ t.fg }};border-bottom:2px solid {{ t.bd }};margin-bottom:-1px">{{ t.label }}</div>
+          </sc-for>
+        </div>
+        <div style="overflow-x:auto">
+          <div style="min-width:{{ qC.minW }};display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:{{ qC.grid }};gap:14px;padding:10px 12px;font-size:12px;font-weight:600;color:#8A7F7F;background:#FAF7F7;border-radius:12px;align-items:center">
+              <span style="display:{{ qC.no.d }};order:{{ qC.no.o }}">STT</span><span style="display:{{ qC.st.d }};order:{{ qC.st.o }}">Trạng thái</span><span style="display:{{ qC.code.d }};order:{{ qC.code.o }}">Mã nhiệm vụ</span><span style="display:{{ qC.title.d }};order:{{ qC.title.o }}">Tên việc</span><span style="display:{{ qC.step.d }};order:{{ qC.step.o }}">Bước cần xử lý</span><span style="display:{{ qC.den.d }};order:{{ qC.den.o }}">Ngày đến</span><span style="display:{{ qC.giao.d }};order:{{ qC.giao.o }}">Ngày giao việc</span><span style="display:{{ qC.nhan.d }};order:{{ qC.nhan.o }}">Ngày nhận việc</span><span style="display:{{ qC.han.d }};order:{{ qC.han.o }}">Hạn xử lý</span><span style="display:{{ qC.xl.d }};order:{{ qC.xl.o }}">Ngày xử lý</span><span style="text-align:right;display:{{ qC.tp.d }};order:{{ qC.tp.o }}">Thời gian (ngày)</span>
+            </div>
+            <sc-for list="{{ qRows }}" as="r" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:{{ qC.grid }};gap:14px;padding:14px 12px;align-items:center;border-bottom:1px solid #F3EEEE;font-size:13px;cursor:pointer" style-hover="background:#FDF7F7" onClick="{{ r.open }}">
+                <span style="color:#8A7F7F;display:{{ qC.no.d }};order:{{ qC.no.o }}">{{ r.no }}</span><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:{{ r.pBg }};color:{{ r.pFg }};white-space:nowrap;justify-self:start;display:{{ qC.st.d }};order:{{ qC.st.o }}">{{ r.pill }}</span>
+                <a style="color:#C81B26;font-weight:600;font-size:12px;word-break:break-all;display:{{ qC.code.d }};order:{{ qC.code.o }}">{{ r.code }}</a>
+                <span style="display:{{ qC.title.df }};flex-direction:column;gap:4px;order:{{ qC.title.o }}"><span style="font-weight:600;text-wrap:pretty">{{ r.title }}</span><sc-if value="{{ r.hasTags }}"><span style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{ r.tags }}" as="g"><span style="font-size:11px;font-weight:600;border-radius:8px;padding:2px 7px;background:{{ g.bg }};color:{{ g.fg }};white-space:nowrap">{{ g.t }}</span></sc-for></span></sc-if></span>
+                <span style="color:#5E5454;text-wrap:pretty;display:{{ qC.step.df }};flex-direction:column;align-items:flex-start;gap:4px;order:{{ qC.step.o }}"><span style="font-size:11px;font-weight:600;color:#1446B0;background:#E9F0FE;border-radius:10px;padding:2px 8px;white-space:nowrap">{{ r.step }}</span><span>{{ r.sub }}</span></span>
+                <span style="display:{{ qC.den.d }};order:{{ qC.den.o }}">{{ r.den }}</span>
+                <span style="display:{{ qC.giao.df }};flex-direction:column;gap:1px;color:#1F1A1A;order:{{ qC.giao.o }}"><span>{{ r.giaoD }}</span><span style="font-size:11px;color:#8A7F7F">{{ r.giaoT }}</span></span>
+                <span style="display:{{ qC.nhan.d }};order:{{ qC.nhan.o }}">{{ r.nhan }}</span>
+                <span style="display:{{ qC.han.df }};flex-direction:column;gap:1px;color:#1F1A1A;order:{{ qC.han.o }}"><span>{{ r.hanD }}</span><span style="font-size:11px;color:#8A7F7F">{{ r.hanT }}</span></span>
+                <span style="display:{{ qC.xl.df }};flex-direction:column;gap:1px;color:#1F1A1A;order:{{ qC.xl.o }}"><span>{{ r.xlD }}</span><span style="font-size:11px;color:#8A7F7F">{{ r.xlT }}</span></span>
+                <span style="font-weight:600;color:{{ r.tpC }};display:{{ qC.tp.df }};align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums;order:{{ qC.tp.o }}"><sc-if value="{{ r.warn }}"><span style="display:flex">{{ r.wIc }}</span></sc-if>{{ r.tp }}</span>
+              </div>
+            </sc-for>
+            <div style="padding:12px 4px 0;font-size:12px;color:#8A7F7F;display:flex;gap:6px 18px;flex-wrap:wrap"><span>Giờ hệ thống GMT+7</span><span>Giờ làm việc 8:00–12:00, 13:30–17:00 · bỏ qua T7, CN, ngày lễ</span><span>Hạn xử lý = Ngày giao việc + SLA (ngày làm việc)</span><span>Việc thuộc nhánh BPMN bị hủy không tính vào thống kê</span></div>
+            <sc-if value="{{ qEmpty }}"><div style="padding:40px;text-align:center;color:#8A7F7F;font-size:14px"><b style="display:block;color:#1F1A1A;margin-bottom:4px">{{ qEmptyT }}</b>{{ qEmptyD }}</div></sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main></sc-if>
+  <sc-if value="{{ showDetail }}"><main data-screen-label="04 Xem chi tiết hồ sơ" style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <section style="background:#5C0A0E url(assets/hero-bg.png) center/cover no-repeat;color:#fff;padding:24px 32px 104px">
+      <div onClick="{{ dBack }}" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;opacity:0.85;cursor:pointer" style-hover="opacity:1"><span style="display:flex">{{ I.left }}</span>Việc của tôi</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:14px">
+        <div style="min-width:0"><div style="font-size:15px;opacity:0.85">{{ dCode }}</div><h1 style="margin:4px 0 0;font-size:40px;font-weight:600;letter-spacing:-0.5px;line-height:1.1">Xem chi tiết hồ sơ</h1></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button style="background:#fff;color:#C81B26;border:none;border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">Gửi duyệt</button>
+          <button style="background:rgba(255,255,255,0.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">Đồng ý duyệt</button>
+          <button style="background:rgba(255,255,255,0.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">Từ chối duyệt</button>
+          <button style="background:rgba(255,255,255,0.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">Yêu cầu điều chỉnh</button>
+          <button style="background:rgba(255,255,255,0.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">Xem BPMN</button>
+          <button style="background:rgba(255,255,255,0.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">Thao tác khác<span style="display:flex">{{ I.downSm }}</span></button>
+        </div>
+      </div>
+    </section>
+    <div style="padding:0 32px 40px;margin-top:-72px;display:grid;grid-template-columns:{{ dCols }};gap:18px;align-items:start">
+      <div style="background:#fff;border-radius:12px;padding:22px;border:1px solid #EDE7E7;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px"><span style="display:flex;color:#D91F2B">{{ I.clock }}</span>Lịch sử hồ sơ</h2>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ dSteps }}" as="s" hint-placeholder-count="9">
+            <div style="display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px">
+              <div style="display:flex;flex-direction:column;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid {{ s.dotBd }};margin-top:3px;flex-shrink:0"></span><sc-if value="{{ s.lineOn }}"><span style="flex:1;width:2px;background:{{ s.lineC }};margin:2px 0"></span></sc-if></div>
+              <div style="display:flex;flex-direction:column;gap:4px;padding-bottom:16px;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><span style="font-size:13px;font-weight:600;line-height:1.35;text-wrap:pretty">{{ s.label }}</span><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:{{ s.sBg }};color:{{ s.sFg }};white-space:nowrap;flex-shrink:0">{{ s.st }}</span></div>
+                <sc-if value="{{ s.hasBy }}"><span style="font-size:12px;color:#7A6F6F">{{ s.by }}</span></sc-if>
+                <sc-if value="{{ s.note }}"><span style="font-size:12px;font-weight:600;color:#C81B26;cursor:pointer">Xem nhận xét</span></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+        <div style="background:#fff;border-radius:12px;padding:22px;border:1px solid #EDE7E7;display:flex;flex-direction:column;gap:14px">
+          <h2 style="margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px"><span style="display:flex;color:#D91F2B">{{ I.doc }}</span>Thông tin chung</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 24px">
+            <sc-for list="{{ dInfo }}" as="x" hint-placeholder-count="12"><div style="display:flex;flex-direction:column;gap:4px;padding-bottom:10px;border-bottom:1px solid #F3EDED"><span style="font-size:12px;color:#7A6F6F">{{ x.l }}</span><span style="font-size:14px;font-weight:500;line-height:1.4;text-wrap:pretty">{{ x.v }}</span></div></sc-for>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:22px;border:1px solid #EDE7E7;display:flex;flex-direction:column;gap:14px">
+          <h2 style="margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px"><span style="display:flex;color:#D91F2B">{{ I.chart }}</span>Quy trình</h2>
+          <div style="overflow-x:auto"><div style="display:flex;align-items:center;gap:10px;min-width:max-content;padding:4px 2px">
+            <div style="display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-radius:12px;border:1px solid #E3222F;background:#FDECEC;min-width:140px;max-width:200px"><span style="font-size:11px;font-weight:700;color:#C81B26">1</span><span style="font-size:13px;font-weight:600;line-height:1.3;text-wrap:pretty">Khởi tạo hồ sơ</span><span style="font-size:11px;color:#7A6F6F">HS</span></div><span style="display:flex;color:#B8ADAD;flex-shrink:0">{{ I.right }}</span><div style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:12px;border:1px dashed #D9CFCF;color:#5E5454"><b style="font-size:14px">+8</b><span style="font-size:11px">Bước 2-9</span></div><span style="display:flex;color:#B8ADAD;flex-shrink:0">{{ I.right }}</span>
+            <div style="display:flex;flex-direction:column;gap:8px;padding:10px;border:1px dashed #D9CFCF;border-radius:14px">
+              <div style="display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-radius:12px;border:1px solid #E2DADA;background:#fff;min-width:140px;max-width:200px"><span style="font-size:13px;font-weight:600;line-height:1.3;text-wrap:pretty">Thẩm định dự toán PL1–PL6</span><span style="font-size:11px;color:#7A6F6F">CQ_T2</span></div><div style="display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-radius:12px;border:1px solid #E2DADA;background:#fff;min-width:140px;max-width:200px"><span style="font-size:13px;font-weight:600;line-height:1.3;text-wrap:pretty">Rà soát pháp lý và định mức</span><span style="font-size:11px;color:#7A6F6F">CQ_PC</span></div><div style="display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-radius:12px;border:1px solid #E2DADA;background:#fff;min-width:140px;max-width:200px"><span style="font-size:11px;font-weight:700;color:#C81B26">12</span><span style="font-size:13px;font-weight:600;line-height:1.3;text-wrap:pretty">Thẩm định chuyên môn và hoàn chỉnh HSXD dự thảo 2</span><span style="font-size:11px;color:#7A6F6F">CQ_NS</span></div>
+            </div><span style="display:flex;color:#B8ADAD;flex-shrink:0">{{ I.right }}</span>
+            <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid #E2DADA;font-size:13px;font-weight:700;color:#C81B26">13</div><span style="display:flex;color:#B8ADAD;flex-shrink:0">{{ I.right }}</span><div style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:12px;border:1px dashed #D9CFCF;color:#5E5454"><b style="font-size:14px">+8</b><span style="font-size:11px">Bước 2-9</span></div><span style="display:flex;color:#B8ADAD;flex-shrink:0">{{ I.right }}</span>
+            <div style="display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-radius:12px;border:1px solid #E2DADA;background:#fff;min-width:140px;max-width:200px"><span style="font-size:11px;font-weight:700;color:#C81B26">22</span><span style="font-size:13px;font-weight:600;line-height:1.3;text-wrap:pretty">Kết thúc</span></div>
+          </div></div>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:22px;border:1px solid #EDE7E7;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px"><span style="display:flex;color:#D91F2B">{{ I.doc }}</span>Tài liệu đính kèm</h2>
+            <div style="display:flex;gap:8px"><button style="background:#fff;color:#1F1A1A;border:1px solid #E2DADA;border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">Chọn mẫu tài liệu</button><button style="background:#E3222F;color:#fff;border:none;border-radius:22px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px">{{ I.export }}Tải file lên</button></div></div>
+          <div style="border:1px solid #F0E9E9;border-radius:12px;overflow-x:auto;font-size:13px"><div style="min-width:560px">
+            <div style="display:grid;grid-template-columns:88px 56px minmax(0,1fr) 170px;background:#FAF6F6;color:#5E5454;font-weight:600"><div style="padding:11px 12px">Thao tác</div><div style="padding:11px 10px">STT</div><div style="padding:11px 10px">Tên tài liệu</div><div style="padding:11px 12px">Ngày tạo</div></div>
+            <sc-for list="{{ dDocs }}" as="d" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:88px 56px minmax(0,1fr) 170px;align-items:center;border-top:1px solid #F3EDED" style-hover="background:#FFF8F8">
+              <div style="padding:9px 12px;display:flex;gap:4px"><span title="Xem" style="width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#5E5454;cursor:pointer" style-hover="background:#FDECEC;color:#C81B26">{{ I.doc }}</span><span title="Tải xuống" style="width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#5E5454;cursor:pointer" style-hover="background:#FDECEC;color:#C81B26">{{ I.export }}</span></div>
+              <div style="padding:9px 10px;color:#7A6F6F">{{ d.no }}</div>
+              <div style="padding:9px 10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.name }}</div>
+              <div style="padding:9px 12px;color:#5E5454;font-variant-numeric:tabular-nums">{{ d.date }}</div>
+            </div></sc-for>
+          </div></div>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:22px;border:1px solid #EDE7E7;display:flex;flex-direction:column;gap:14px">
+          <h2 style="margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px"><span style="display:flex;color:#D91F2B">{{ I.doc }}</span>Văn bản đầu ra</h2>
+          <div style="border:1px solid #F0E9E9;border-radius:12px;overflow-x:auto;font-size:13px"><div style="min-width:560px">
+            <div style="display:grid;grid-template-columns:88px 56px minmax(0,1fr) 170px;background:#FAF6F6;color:#5E5454;font-weight:600"><div style="padding:11px 12px">Thao tác</div><div style="padding:11px 10px">STT</div><div style="padding:11px 10px">Tên tài liệu</div><div style="padding:11px 12px">Ngày tạo</div></div>
+            <sc-for list="{{ dOut }}" as="d" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:88px 56px minmax(0,1fr) 170px;align-items:center;border-top:1px solid #F3EDED" style-hover="background:#FFF8F8">
+              <div style="padding:9px 12px;display:flex;gap:4px"><span title="Xem" style="width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#5E5454;cursor:pointer" style-hover="background:#FDECEC;color:#C81B26">{{ I.doc }}</span><span title="Tải xuống" style="width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#5E5454;cursor:pointer" style-hover="background:#FDECEC;color:#C81B26">{{ I.export }}</span></div>
+              <div style="padding:9px 10px;color:#7A6F6F">{{ d.no }}</div>
+              <div style="padding:9px 10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.name }}</div>
+              <div style="padding:9px 12px;color:#5E5454;font-variant-numeric:tabular-nums">{{ d.date }}</div>
+            </div></sc-for>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </main></sc-if>
+
+<sc-if value="{{ qCP.open }}"><div style="display:contents"><div onClick="{{ qCP.close }}" style="position:fixed;inset:0;z-index:2050;background:rgba(31,26,26,0.32)"></div>
+  <aside style="position:fixed;top:0;right:0;bottom:0;z-index:2051;width:380px;max-width:100vw;background:#fff;box-shadow:-16px 0 40px rgba(31,26,26,0.18);display:flex;flex-direction:column;font-family:inherit;color:#1F1A1A">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 16px 16px 20px;border-bottom:1px solid #EDE7E7"><div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1"><h2 style="margin:0;font-size:18px;font-weight:600;line-height:1.3">Tùy chỉnh cột</h2><span style="font-size:12px;color:#7A6F6F;line-height:1.4">Kéo thả để đổi vị trí, bấm vào cột để ẩn hoặc hiện.</span></div><span onClick="{{ qCP.close }}" title="Đóng" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5E5454;flex-shrink:0" style-hover="background:#F3EDED">{{ qCP.xIc }}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px;font-size:13px"><span style="color:#5E5454">{{ qCP.count }}</span><span onClick="{{ qCP.showAll }}" style="color:#C81B26;font-weight:600;cursor:pointer" style-hover="text-decoration:underline">Hiện tất cả</span></div>
+    <div style="flex:1;min-height:0;overflow:auto;padding:0 20px 16px;display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{ qCP.items }}" as="c" hint-placeholder-count="8"><div draggable="{{ c.drag }}" onDragStart="{{ c.ds }}" onDragOver="{{ c.dov }}" onDrop="{{ c.drop }}" onDragEnd="{{ c.dend }}" onClick="{{ c.tog }}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid {{ c.bd }};border-radius:10px;background:{{ c.bg }};opacity:{{ c.op }};cursor:{{ c.cur }};user-select:none;font-size:14px" style-hover="border-color:#E3B9BC"><span style="display:flex;color:{{ c.gc }}">{{ c.grip }}</span><span style="width:18px;height:18px;border-radius:5px;border:1.5px solid {{ c.ckBd }};background:{{ c.ckBg }};display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;opacity:{{ c.ckOp }}">{{ c.tk }}</span><span style="flex:1;min-width:0;color:{{ c.fg }}">{{ c.l }}</span><sc-if value="{{ c.lock }}"><span style="font-size:11px;font-weight:600;color:#8A7F7F;background:#F3EDED;border-radius:8px;padding:2px 8px">Cố định</span></sc-if></div></sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid #EDE7E7;background:#FCFAFA"><button onClick="{{ qCP.reset }}" style="background:#fff;color:#1F1A1A;border:1px solid #E2DADA;border-radius:22px;padding:9px 18px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap">Khôi phục mặc định</button><button onClick="{{ qCP.close }}" style="background:#E3222F;color:#fff;border:none;border-radius:22px;padding:9px 22px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap">Xong</button></div>
+  </aside></div></sc-if>
+  <sc-if value="{{ menuOn }}"><div style="display:contents"><div onClick="{{ closeMenu }}" style="position:fixed;inset:0;z-index:1500"></div><div data-menu="1" style="position:fixed;left:{{ menuX }};top:{{ menuY }};z-index:1501;background:#fff;color:#1F1A1A;border-radius:12px;box-shadow:0 16px 40px rgba(60,10,14,0.22);padding:6px;min-width:280px;max-height:min(520px, calc(100vh - {{ menuY }} - 16px));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px"><div style="font-size:11px;font-weight:600;color:#8A7F7F;letter-spacing:.4px;text-transform:uppercase;padding:8px 12px 6px">{{ menuTitle }}</div><sc-for list="{{ menuItems }}" as="o"><sc-if value="{{ o.head }}"><div style="display:flex;flex-direction:column;gap:1px;padding:10px 12px 4px;border-top:1px solid {{ o.bt }};margin-top:{{ o.mt }}"><span style="font-size:11px;font-weight:700;color:#C81B26;letter-spacing:.4px;text-transform:uppercase">{{ o.label }}</span><span style="font-size:11px;color:#8A7F7F">{{ o.sub }}</span></div></sc-if><sc-if value="{{ o.item }}"><div onClick="{{ o.pick }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }};font-weight:{{ o.fw }}" style-hover="background:#FFF1F2"><span style="display:flex;flex-direction:column;gap:1px"><span>{{ o.label }}</span><sc-if value="{{ o.hasSub }}"><span style="font-size:11px;color:#8A7F7F;font-weight:400">{{ o.sub }}</span></sc-if></span><sc-if value="{{ o.on }}"><span style="display:flex;color:#E3222F">{{ I.tick }}</span></sc-if></div></sc-if></sc-for></div></div></sc-if>
+  <sc-if value="{{ pickOn }}"><div style="display:contents"><div onClick="{{ closeMenu }}" style="position:fixed;inset:0;z-index:1500"></div><div style="position:fixed;left:{{ menuX }};top:{{ menuY }};z-index:1501;width:420px;background:#fff;color:#1F1A1A;border-radius:12px;box-shadow:0 16px 40px rgba(60,10,14,0.22);padding:14px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#F3EDED;border-radius:10px;padding:3px;gap:2px">
+      <sc-for list="{{ pkTabs }}" as="t" hint-placeholder-count="6"><div onClick="{{ t.onClick }}" style="padding:6px 0;text-align:center;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</div></sc-for>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div onClick="{{ pkPrev }}" style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5E5454" style-hover="background:#F3EDED">{{ I.left }}</div>
+      <b style="font-size:14px;font-weight:600">{{ pkTitle }}</b>
+      <div onClick="{{ pkNext }}" style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5E5454" style-hover="background:#F3EDED">{{ I.right }}</div>
+    </div>
+    <sc-if value="{{ pkIsDay }}"><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px">
+      <sc-for list="{{ pkWd }}" as="w"><div style="text-align:center;font-size:11px;font-weight:600;color:#8A7F7F;padding:4px 0">{{ w }}</div></sc-for>
+      <sc-for list="{{ pkDays }}" as="c"><div onClick="{{ c.pick }}" style="height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;cursor:{{ c.cur }};background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.fw }}" style-hover="background:{{ c.hv }}">{{ c.label }}</div></sc-for>
+    </div></sc-if>
+    <sc-if value="{{ pkIsGrid }}"><div style="display:grid;grid-template-columns:{{ pkCols }};gap:6px">
+      <sc-for list="{{ pkCells }}" as="c"><div onClick="{{ c.pick }}" style="height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;border:1px solid #EDE7E7;cursor:{{ c.cur }};background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.fw }}" style-hover="background:{{ c.hv }}">{{ c.label }}</div></sc-for>
+    </div></sc-if>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid #F0E9E9">
+      <span style="font-size:12px;color:#7A6F6F">Đang chọn: <b style="color:#1F1A1A;font-weight:600">{{ pkSel }}</b></span>
+      <div onClick="{{ pkToday }}" style="font-size:12px;font-weight:600;color:#C81B26;cursor:pointer;padding:4px 8px;border-radius:8px" style-hover="background:#FFF1F2">Hiện tại</div>
+    </div>
+  </div></div></sc-if>
+  <sc-if value="{{ timeOn }}"><div style="display:contents"><div onClick="{{ closeMenu }}" style="position:fixed;inset:0;z-index:1500"></div><div style="position:fixed;left:{{ menuX }};top:{{ menuY }};z-index:1501;width:380px;background:#fff;color:#1F1A1A;border-radius:12px;box-shadow:0 16px 40px rgba(60,10,14,0.22);padding:14px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:11px;font-weight:600;color:#8A7F7F;letter-spacing:.4px;text-transform:uppercase">Tùy chọn khoảng thời gian</div>
+    <sc-if value="{{ tCustom }}"><div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <sc-for list="{{ tQuick }}" as="q"><div onClick="{{ q.pick }}" style="padding:6px 12px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #E2DADA;color:#5E5454" style-hover="border-color:#E3222F;color:#C81B26">{{ q.label }}</div></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#7A6F6F">Từ ngày<input type="date" value="{{ rf }}" max="{{ rt }}" onChange="{{ onRf }}" style="font-family:inherit;font-size:13px;color:#1F1A1A;padding:8px 10px;border:1px solid #E2DADA;border-radius:8px;outline:none"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#7A6F6F">Đến ngày<input type="date" value="{{ rt }}" min="{{ rf }}" onChange="{{ onRt }}" style="font-family:inherit;font-size:13px;color:#1F1A1A;padding:8px 10px;border:1px solid #E2DADA;border-radius:8px;outline:none"></label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:4px;border-top:1px solid #F0E9E9">
+        <span style="font-size:12px;color:#7A6F6F">{{ rDays }}</span>
+        <div onClick="{{ applyRange }}" style="background:#E3222F;color:#fff;border-radius:18px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;opacity:{{ rOp }}">Chọn khoảng</div>
+      </div>
+    </div></sc-if>
+  </div></div></sc-if>
+  <sc-if value="{{ showLoader }}" hint-placeholder-val="{{ true }}"><div style="position:fixed;inset:0;z-index:2000;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:{{ loaderOp }};transition:opacity .45s ease"><img src="uploads/pasted-1794385138328-0.png" alt="Viettel High Tech" style="height:72px;width:auto;animation:vhtPulse 1.6s ease-in-out infinite"><div style="width:180px;height:3px;border-radius:2px;background:#F3EDED;overflow:hidden"><div style="width:40%;height:100%;background:#E3222F;border-radius:2px;animation:vhtLoad 1.1s ease-in-out infinite"></div></div><div style="font-size:13px;color:#7A6F6F;letter-spacing:.3px">Đang tải dữ liệu điều hành…</div></div></sc-if>
+  <sc-if value="{{ tipOn }}"><div ref="{{ tipRef }}" style="position:fixed;left:{{ tipX }};top:{{ tipY }};will-change:left,top;z-index:1000;pointer-events:none;background:#1F1A1A;color:#fff;border-radius:10px;padding:10px 12px;font-size:12px;min-width:190px;box-shadow:0 12px 28px rgba(0,0,0,0.25);transform:{{ tipT }}"><div style="font-weight:600;font-size:13px;margin-bottom:6px;white-space:nowrap">{{ tipTitle }}</div><sc-for list="{{ tipRows }}" as="x"><div style="display:flex;justify-content:space-between;gap:18px;line-height:1.7;white-space:nowrap"><span style="display:flex;align-items:center;gap:6px;color:#CFC5C5"><span style="width:8px;height:8px;border-radius:2px;background:{{ x.c }}"></span>{{ x.k }}</span><b style="font-weight:600;color:{{ x.vc }}">{{ x.v }}</b></div></sc-for></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TODAY=new Date(2026,10,11);
+const pd=s=>{const [d,m,y]=s.split('/').map(Number);return new Date(y,m-1,d);};
+const dn=s=>Math.round((pd(s)-TODAY)/864e5);
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const NV={
+ '014':{n:'Nghiên cứu, thiết kế và chế tạo module thu phát VHF băng thông rộng cho hệ thống thông tin chiến thuật',pm:'Nguyễn Huy An',ph:'Thực hiện',pr:28,tm:67,db:8,due:'08/11/2026',st:'late',unit:'Trung tâm nghiên cứu'},
+ '016':{n:'Nghiên cứu phát triển anten mảng pha điện tử quét búp sóng băng X cho radar cảnh giới tầm trung',pm:'Trần Văn Khoa',ph:'Thực hiện',pr:31,tm:65,db:18,due:'07/11/2026',st:'late',unit:'Trung tâm nghiên cứu'},
+ '013':{n:'Nghiên cứu thuật toán xử lý tín hiệu radar thế hệ mới trên nền tảng FPGA và SoC tốc độ cao',pm:'Trần Minh Đức',ph:'Thực hiện',pr:47,tm:58,db:49,due:'17/11/2026',st:'ok',unit:'Trung tâm Radar'},
+ '021':{n:'Xây dựng hệ thống giám sát, cảnh báo sớm sự cố hạ tầng mạng viễn thông theo thời gian thực',pm:'Vũ Đức Anh',ph:'Thực hiện',pr:39,tm:55,db:40,due:'15/11/2026',st:'ok',unit:'Trung tâm Thông tin'},
+ '025':{n:'Phát triển nền tảng phân tích dữ liệu lớn phục vụ điều hành sản xuất và quản trị doanh nghiệp',pm:'Đỗ Thu Trang',ph:'Xét duyệt',pr:0,tm:0,db:0,due:'18/11/2026',st:'pend',unit:'Trung tâm PMVT'},
+ '018':{n:'Thiết kế bộ thu thập và lưu trữ dữ liệu thử nghiệm đa kênh cho phòng đo kiểm thiết bị vô tuyến',pm:'Nguyễn Huy An',ph:'Nghiệm thu',pr:92,tm:88,db:81,due:'17/11/2026',st:'pend',unit:'Trung tâm nghiên cứu'},
+ '019':{n:'Nghiên cứu chế tạo mô-đun tạo dạng sóng số băng rộng ứng dụng trong thiết bị tác chiến điện tử',pm:'Lê Văn Cường',ph:'Thực hiện',pr:44,tm:52,db:41,due:'30/11/2026',st:'ok',unit:'Trung tâm nghiên cứu'},
+ '023':{n:'Nghiên cứu vật liệu và giải pháp tản nhiệt cho khuếch đại công suất GaN mật độ năng lượng cao',pm:'Đinh Công Thành',ph:'Thực hiện',pr:58,tm:61,db:55,due:'15/01/2027',st:'ok',unit:'Trung tâm nghiên cứu'},
+ '031':{n:'Xây dựng hệ thống mô phỏng tác chiến hiệp đồng phục vụ huấn luyện và đánh giá khí tài',pm:'Nguyễn Văn Sơn',ph:'Thực hiện',pr:36,tm:49,db:31,due:'28/11/2026',st:'ok',unit:'Khối khác'},
+ '022':{n:'Phát triển phần mềm mô phỏng đặc tính kênh truyền và thiết bị thu phát vô tuyến số',pm:'Phạm Thanh Hải',ph:'Quyết toán',pr:100,tm:100,db:96,due:'20/11/2026',st:'pend',unit:'Trung tâm nghiên cứu'},
+ '024':{n:'Nghiên cứu chế tạo bộ tạo tín hiệu chuẩn băng X có độ ổn định tần số cao cho đo lường hiệu chuẩn',pm:'Vũ Thị Lan',ph:'Thực hiện',pr:51,tm:54,db:50,due:'05/12/2026',st:'ok',unit:'Trung tâm nghiên cứu'},
+ '026':{n:'Xây dựng hệ thống đo thử nghiệm đặc tính anten tự động trong buồng đo không phản xạ',pm:'Đỗ Văn Minh',ph:'Thực hiện',pr:33,tm:40,db:35,due:'10/12/2026',st:'ok',unit:'Trung tâm nghiên cứu'},
+ '027':{n:'Thiết kế chip thu phát RF thế hệ 2 tích hợp tiền khuếch đại tạp âm thấp cho thiết bị đầu cuối',pm:'Trần Quang Vinh',ph:'Thực hiện',pr:62,tm:66,db:60,due:'20/12/2026',st:'ok',unit:'Trung tâm nghiên cứu'}
+};
+const EXT={'014':[21,'02/2026','03/2027','Quân sự'],'016':[18,'03/2026','01/2027','Quân sự'],'013':[64,'01/2026','12/2027','Quân sự'],'021':[35,'03/2026','06/2027','Dân sự'],'025':[28,'01/2027','12/2028','Dân sự'],'018':[12,'06/2025','11/2026','Dân sự'],'019':[16,'05/2026','06/2027','Quân sự'],'023':[22,'02/2026','09/2027','Dân sự'],'031':[48,'04/2026','10/2027','Quân sự'],'022':[9,'01/2025','06/2026','Dân sự'],'024':[14,'04/2026','05/2027','Quân sự'],'026':[11,'06/2026','08/2027','Dân sự'],'027':[26,'03/2026','03/2027','Quân sự']};
+const FIDX={'014':1,'016':0,'013':0,'021':3,'025':3,'018':2,'019':2,'023':4,'031':3,'022':3,'024':0,'026':0,'027':2};
+const CMX={'021':93,'031':104,'013':91};
+const SLAX={'016':112,'025':86,'021':74,'013':94};
+Object.keys(NV).forEach(c=>{const e=EXT[c],v=NV[c];Object.assign(v,{c,dt:e[0],tu:e[1],den:e[2],lv:e[3],f:FIDX[c],cm:CMX[c]||Math.min(88,v.db+12),sla:SLAX[c]||0,hs:false});});
+const endD=v=>{const [m,y]=v.den.split('/').map(Number);return new Date(y,m,0);};
+const LVL=(r,y)=>r?2:y?1:0;
+const ALR=v=>{const run=v.ph==='Thực hiện',spi=run&&v.tm?v.pr/v.tm:null,late=run?-dn(v.due):0,left=Math.round((endD(v)-TODAY)/864e5),gap=Math.abs(v.db-v.pr);
+ return {spi,cham:run?LVL(spi<0.85||late>30,spi>=0.85&&spi<=0.95):0,vuot:run&&spi>1.05?1:0,cho:v.sla||v.ph==='Xét duyệt'?1:0,
+  dt:v.ph!=='Xét duyệt'?LVL(v.cm>100,v.cm>=90):0,het:run||v.ph==='Nghiệm thu'?LVL(left>=0&&left<=30&&!v.hs,left>=0&&left<=90&&v.pr<80):0,
+  gn:run?LVL(gap>25,gap>15):0,sla:v.sla?LVL(v.sla>100,v.sla>80):0};};
+const ALK=[['cham','Chậm tiến độ'],['vuot','Vượt tiến độ'],['dt','Vượt dự toán'],['het','Sắp hết hạn'],['gn','Lệch giải ngân'],['sla','Chậm xử lý']];
+const ACH=al=>ALK.filter(([k])=>al[k]>0).map(([k,t])=>({t,bg:k==='vuot'?'#E6F5EC':al[k]===2?'#FFE8EA':'#FFF4D6',fg:k==='vuot'?'#0E7A43':al[k]===2?'#C81B26':'#8A5A00'}));
+const ATT=[['cham','Chậm tiến độ','clock','SPI 0,85–0,95','SPI < 0,85 hoặc có mốc trễ > 30 ngày'],['dt','Dự báo vượt dự toán','money','Khoản mục đã chi + cam kết ≥ 90%','> 100% khoản mục hoặc tổng'],['het','Sắp hết hạn','calendar','≤ 90 ngày, % hoàn thành < 80%','≤ 30 ngày, chưa đủ hồ sơ nghiệm thu'],['gn','Giải ngân lệch tiến độ','chart','Lệch > ±15 điểm %','Lệch > ±25 điểm %'],['sla','Chậm xử lý luồng nghiệp vụ','task','Quá 80% SLA bước','Quá SLA'],['vuot','Vượt tiến độ','up'],['cho','Đang chờ phê duyệt','doc']];
+const STG=[['Đăng ký mới','Đang thực hiện xét duyệt','#7FA8F5'],['Đang thực hiện','Đã hoàn thành xét duyệt, bắt đầu triển khai','#1F65EE'],['Đã hoàn thành','Hết thời gian thực hiện, chưa hoàn thành nghiệm thu','#F9C02F'],['Đã nghiệm thu','Đã hoàn thành nghiệm thu','#119251'],['Đã quyết toán','Đã hoàn thành quyết toán','#0B5E35'],['Tạm dừng','Tạm dừng thực hiện','#E38B2F'],['Dừng','Dừng thực hiện','#E3222F'],['Không thực hiện','Hội đồng không đồng ý mở mới sau xét duyệt','#A69C9C']];
+const CODE=c=>{const v=NV[c];if(!v) return 'TKT-'+c;const k=v.unit==='Trung tâm PMVT'?'K2':v.unit==='Khối khác'?'K3':'K1';return 'TKT-'+c+'-26-'+k+'-QDT-'+(v.lv==='Dân sự'?'DS':'QS')+'-RD';};
+const warn=v=>v.tm>=50&&v.db<v.tm/2;
+const KHOI=u=>u==='Trung tâm Radar'||u==='Trung tâm Thông tin'||u==='Trung tâm nghiên cứu'?'Khối 1 - '+u.replace('Trung tâm','TT'):u==='Trung tâm PMVT'?'Khối 2 - TT PMVT':'Khối 3';
+const TTH={'Thực hiện':'Đang thực hiện','Xét duyệt':'Đang xét duyệt','Nghiệm thu':'Đang nghiệm thu','Quyết toán':'Đang quyết toán'};
+const PHS={'Xét duyệt':['Đăng ký mới','#EEF3FE','#1446B0'],'Thực hiện':['Đang thực hiện','#E6EEFD','#1F65EE'],'Nghiệm thu':['Đã hoàn thành','#FFF4D6','#8A5A00'],'Quyết toán':['Đã nghiệm thu','#E6F5EC','#0E7A43']};
+const stat=v=>PHS[v.ph]||[v.ph,'#F3EDED','#5E5454'];
+const FIELDS=['Radar và cảnh giới','Viễn thông và thông tin','Điện tử, vi mạch','Phần mềm và dữ liệu','Vật liệu, cơ khí chính xác'];
+const FCOL=['#1F65EE','#E3222F','#F9C02F','#119251','#8A7F7F'];
+const SCOPES={
+ org:{stg:[6,42,9,22,31,3,2,3],ok:31,nw:6,tot:118,run:42,pipeS:[6,3,2],ns:364,pb:'72%',kp:1245,duyet:'83%',chi:'49%',sp:86,ip:11,revt:410,eff:'0,67',
+  fund:[150,205,260,300,330],years:[16,21,24,27,30],de:[34,28,24,20,12],nsn:[118,92,70,52,32],kpn:[420,310,245,170,100],prod:[41,27,18],
+  rev:{dong:[190,120,70,30],nganh:[220,110,50,30],sp:[120,95,70,45,80]},total:53,rows:['014','016','013','021','025','018','019','023','031','022']},
+ kh:{stg:[2,18,4,9,10,1,1,1],ok:13,nw:3,tot:46,run:18,pipeS:[2,1,1],ns:142,pb:'74%',kp:520,duyet:'85%',chi:'52%',sp:34,ip:5,revt:168,eff:'0,62',
+  years:[5,7,9,11,14],fund:[60,85,110,125,140],de:[20,10,8,5,3],nsn:[58,32,26,16,10],kpn:[215,120,95,60,30],prod:[16,11,7],
+  rev:{dong:[90,48,22,8],nganh:[96,44,20,8],sp:[60,40,30,20,18]},total:22,rows:['014','016','013','021','018','019','023','024','026','027']},
+ tt:{stg:[1,7,2,4,3,1,0,1],ok:5,nw:1,tot:19,run:7,pipeS:[1,1,0],ns:12,pb:'78%',kp:96,duyet:'88%',chi:'47%',sp:12,ip:2,revt:31,eff:'0,69',
+  years:[2,3,4,5,5],fund:[10,15,20,24,27],de:[8,4,3,3,1],nsn:[5,3,2,1,1],kpn:[40,22,16,11,7],prod:[6,4,2],
+  rev:{dong:[16,9,4,2],nganh:[17,8,4,2],sp:[12,8,5,3,3]},total:9,rows:['014','016','018','019','022','023','024','026','027']}
+};
+const YEARS=['2022','2023','2024','2025','2026'];
+const REVL={dong:['Dòng radar','Dòng thông tin','Dòng điện tử','Dòng phần mềm'],nganh:['Quốc phòng, an ninh','Viễn thông','Dân dụng','Hạ tầng số'],sp:['Bộ thu phát VHF','Radar cảnh giới băng X','Module GaN','Phần mềm mô phỏng','Sản phẩm khác']};
+const PRODN=[['Dạng 1','Sản phẩm cụ thể','#1F65EE'],['Dạng 2','Thiết kế, bộ mẫu thử, tiêu chuẩn','#E3222F'],['Dạng 3','Bài báo KHCN cốt lõi và sở hữu trí tuệ','#F9C02F']];
+const SPX=[['Bộ thu phát VHF','Dạng 1','Dòng thông tin','014','2025','1 sáng chế'],['Radar cảnh giới băng X','Dạng 1','Dòng radar','016','2025','2 sáng chế'],['Module GaN','Dạng 1','Dòng điện tử','023','2026','Đơn chờ cấp'],['Phần mềm mô phỏng','Dạng 1','Dòng phần mềm','022','2026','Bản quyền phần mềm']];
+const PER={ngay:['Ngày',.04,['11/11/2026','10/11/2026','09/11/2026','08/11/2026','07/11/2026']],tuan:['Tuần',.24,['Tuần 46/2026','Tuần 45/2026','Tuần 44/2026','Tuần 43/2026']],thang:['Tháng',1,['11/2026','10/2026','09/2026','08/2026','07/2026','06/2026']],quy:['Quý',2.8,['Q4/2026','Q3/2026','Q2/2026','Q1/2026']],nam:['Năm',10.5,['2026','2025','2024','2023']],tuy:['Tùy chọn',1,[]]};
+const isoVN=s=>s?s.split('-').reverse().join('/'):'';
+const rDaysN=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
+const isoAdd=(s,d)=>{const t=new Date(s+'T00:00:00');t.setDate(t.getDate()+d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
+const TODAY_ISO='2026-11-11';
+const PERK=['ngay','tuan','thang','quy','nam'];
+const Q_ALL=[['pend','Gia hạn TKT-016-26-K1-QDT-QS-RD thêm 2 tháng','Anten mảng pha băng X · Đề xuất gia hạn','14/11/2026'],['pend','Điều chỉnh dự toán TKT-021-26-K1-QDT-DS-RD','Hệ thống giám sát hạ tầng · Điều chỉnh dự toán','15/11/2026'],['pend','Chuyển giai đoạn TKT-013-26-K1-QDT-QS-RD','Xử lý tín hiệu radar thế hệ mới · Chuyển giai đoạn','17/11/2026'],['pend','Đề xuất nhiệm vụ mới TKT-025-26-K2-QDT-DS-RD','Nền tảng phân tích dữ liệu · Đề xuất mới','18/11/2026']];
+const Q_MORE=[['pend','Phê duyệt nghiệm thu TKT-018-26-K1-QDT-DS-RD','Bộ thu thập dữ liệu thử nghiệm · Hồ sơ nghiệm thu','13/11/2026'],['pend','Duyệt quyết toán TKT-022-26-K1-QDT-DS-RD','Phần mềm mô phỏng thu phát · Quyết toán','20/11/2026'],['pend','Duyệt kế hoạch giải ngân TKT-024-26-K1-QDT-QS-RD','Bộ tạo tín hiệu chuẩn băng X · Giải ngân lệch tiến độ','16/11/2026']];
+const ROLES=[
+ {name:'Tổng giám đốc',user:'Lê Minh Tuấn',top:true,cta:'Xem việc chờ quyết định',qt:'Việc chờ quyết định',
+  scopes:[['Toàn công ty','org',1,'Toàn bộ Khối, Trung tâm'],['Khối Công nghệ cao','kh',1,'Khối 1'],['Khối Phần mềm viễn thông','kh',.6,'Khối 2'],['Khối Sản xuất','kh',.45,'Khối 3']],
+  banners:[['late','9 nhiệm vụ cần chú ý','6 nhiệm vụ trễ hạn và 3 nhiệm vụ bị chặn trong toàn tổ chức.',9]],
+  kst:[['','Nhiệm vụ đang chạy','42','Toàn tổ chức'],['late','Trễ hạn','6','Tăng 2 so với tuần trước'],['blocked','Bị chặn','3','Cần gỡ vướng mắc'],['pend','Chờ quyết định','4','Đến hạn trong 5 ngày']],sb:[29,6,3,4],q:Q_ALL},
+ {name:'Phó Tổng giám đốc',user:'Trần Quốc Hưng',top:true,cta:'Xem việc chờ xử lý',qt:'Việc chờ xử lý',
+  scopes:[['Toàn công ty','org',1,'Toàn bộ Khối, Trung tâm'],['Khối Công nghệ cao','kh',1,'Khối 1'],['Khối Phần mềm viễn thông','kh',.6,'Khối 2'],['Khối Sản xuất','kh',.45,'Khối 3']],
+  banners:[['late','9 nhiệm vụ cần chú ý','6 nhiệm vụ trễ hạn và 3 nhiệm vụ bị chặn trong toàn tổ chức.',9]],
+  kst:[['','Nhiệm vụ đang chạy','42','Toàn tổ chức'],['late','Trễ hạn','6','Tăng 2 so với tuần trước'],['blocked','Bị chặn','3','Cần gỡ vướng mắc'],['pend','Chờ xử lý','3','Đến hạn trong 5 ngày']],sb:[29,6,3,4],q:Q_ALL.slice(0,3)},
+ {name:'Giám đốc Khối',user:'Phạm Anh Dũng',cta:'Xem việc chờ xử lý của Khối',qt:'Việc chờ xử lý của Khối',
+  scopes:[['Khối Công nghệ cao','kh',1,'Toàn Khối'],['Trung tâm nghiên cứu','tt',1,'Thuộc Khối Công nghệ cao'],['Trung tâm Radar','tt',.4,'Thuộc Khối Công nghệ cao','Trung tâm Radar'],['Trung tâm Thông tin','tt',.35,'Thuộc Khối Công nghệ cao','Trung tâm Thông tin']],
+  banners:[['late','4 nhiệm vụ trễ hạn trong Khối','Trung tâm nghiên cứu 2, Trung tâm Radar 1, Trung tâm Thông tin 1.',4]],
+  kst:[['','Nhiệm vụ trong Khối','18','3 Trung tâm'],['late','Trễ hạn','4','Trong 3 Trung tâm'],['blocked','Bị chặn','1','Trung tâm Radar'],['pend','Chờ xử lý của Khối','3','Đến hạn trong 5 ngày']],sb:[10,4,1,3],q:Q_ALL.slice(0,3)},
+ {name:'Giám đốc Trung tâm',user:'Nguyễn Hoàng Nam',cta:'Xem nhiệm vụ cần xử lý',qt:'Việc cần xử lý của Trung tâm',
+  scopes:[['Trung tâm nghiên cứu','tt',1,'Toàn Trung tâm'],['Phòng Thiết kế RF','tt',.45,'Thuộc Trung tâm nghiên cứu'],['Phòng Anten và siêu cao tần','tt',.35,'Thuộc Trung tâm nghiên cứu'],['Phòng Phần mềm nhúng','tt',.3,'Thuộc Trung tâm nghiên cứu']],
+  banners:[['late','2 nhiệm vụ có cờ trễ','TKT-014-26-K1-QDT-QS-RD và TKT-016-26-K1-QDT-QS-RD giải ngân chưa tương xứng tiến độ.',2]],
+  kst:[['','Nhiệm vụ của Trung tâm','7','12 nhân sự tham gia'],['late','Trễ hạn','2','TKT-014-26-K1-QDT-QS-RD, TKT-016-26-K1-QDT-QS-RD'],['blocked','Bị chặn','0','Không có'],['pend','Chờ xử lý','1','Gia hạn TKT-016-26-K1-QDT-QS-RD']],sb:[4,2,0,1],
+  q:[['pend','Gia hạn TKT-016-26-K1-QDT-QS-RD thêm 2 tháng','Anten mảng pha băng X · Đề xuất gia hạn','14/11/2026'],['late','Mô phỏng bộ lọc băng X','Cần đôn đốc · WBS 1.2.1 · TKT-014-26-K1-QDT-QS-RD','08/11/2026'],['late','Hiệu chuẩn thiết bị đo RF','Cần đôn đốc · WBS 3.2 · TKT-016-26-K1-QDT-QS-RD','07/11/2026']]}
+];
+const PG=1; const PAGES=["Dashboard Dieu Hanh.dc.html#dash","Viec cua toi.dc.html","Quan ly nhiem vu.dc.html","Quan ly ho so.dc.html"]; const goPg=i=>{location.href=encodeURI(PAGES[i]);}; const DASH0=PG===0&&typeof location!=='undefined'&&location.hash==='#dash';
+const NAVT=R=>[{k:'dash',l:'Dashboard',i:'chart',s:0},{k:'viec',l:'Việc của tôi',i:'task',s:1,b:String(R.q.length)},
+ {k:'khcn',l:'Quản lý Nhiệm vụ KHCN',i:'buildings',c:[{k:'nv',l:'Quản lý Nhiệm vụ',s:2},{k:'hs',l:'Quản lý Hồ sơ',s:3},{k:'hd',l:'Quản trị Hội đồng'},
+  {k:'qt',l:'Quản trị quy trình',c:[{k:'qlqt',l:'Quản lý quy trình'},{k:'mt',l:'Ma trận hành động'},{k:'gs',l:'Giám sát tiến trình'}]},
+  {k:'sp',l:'Quản lý Sản phẩm nghiên cứu'},
+  {k:'shtt',l:'Quản lý Sở hữu trí tuệ',c:[{k:'sh',l:'Sở hữu trí tuệ'},{k:'cb',l:'Công bố khoa học'},{k:'cnl',l:'Công nghệ lõi'}]}]},
+ {k:'tb',l:'Quản lý thông báo',i:'bell',c:[{k:'mau',l:'Mẫu thông báo'},{k:'kenh',l:'Kênh'}]}];
+ROLES[0].name='Tổng giám đốc VHT'; ROLES[1].name='Phó Tổng giám đốc VHT';
+const RG=[['Lãnh đạo','Ký duyệt, cho ý kiến, ký VOffice'],['Chủ nhiệm & nhóm đề tài','Khai báo, xây dựng bộ hồ sơ đề tài; thực hiện đề tài'],['Trưởng phòng','Thẩm định, rà soát, góp ý'],['Chuyên quản','Thẩm định, rà soát, góp ý'],['Peer Review','Phản biện độc lập']];
+ROLES.forEach(r=>r.g=0);
+const mkR=(name,user,qt,g,sub)=>({...ROLES[3],name,user,sub,top:false,cta:'Xem việc cần xử lý',qt,g});
+ROLES.push(mkR('Chủ nhiệm đề tài','Nguyễn Huy An','Việc của chủ nhiệm đề tài',1,'Có đăng ký nhiệm vụ'),mkR('Trợ lý đề tài','Lê Thu Hà','Việc của trợ lý đề tài',1,'Có đăng ký nhiệm vụ'),mkR('Người nghiên cứu','Phạm Văn Bình','Việc của người nghiên cứu',1,'Có đăng ký nhiệm vụ'),
+ mkR('Trưởng phòng CL KHCN','Đặng Thu Trang','Hồ sơ chờ thẩm định',2),mkR('Trưởng phòng TCKT','Hoàng Minh Quân','Hồ sơ chờ thẩm định',2),mkR('Giám đốc TTMS','Bùi Đức Long','Hồ sơ chờ thẩm định',2),mkR('Trưởng phòng Nhân sự','Ngô Thị Mai','Hồ sơ chờ thẩm định',2),
+ mkR('Chuyên quản CL KHCN','Trần Thảo Vy','Hồ sơ chờ rà soát',3),mkR('Chuyên quản TCKT','Vũ Hải Nam','Hồ sơ chờ rà soát',3),mkR('Chuyên quản Nhân sự','Lý Thu Hằng','Hồ sơ chờ rà soát',3),mkR('Chuyên quản Mua sắm','Đỗ Quang Huy','Hồ sơ chờ rà soát',3),
+ mkR('Peer Review','Chuyên gia phản biện','Hồ sơ chờ phản biện',4));
+const LOAI=['Tất cả','Quân sự','Dân sự'];
+const STF=[['Tất cả',null],['Đăng ký mới','Xét duyệt'],['Đang thực hiện','Thực hiện'],['Đã hoàn thành','Nghiệm thu'],['Đã nghiệm thu','Quyết toán']];
+const DEF={per:'thang',time:0,scope:0,loai:0,lv:0,st:0};
+const DZS={late:['#D91F2B','#FFE8EA','clock'],blocked:['#D91F2B','#FFE8EA','danger'],ok:['#119251','#E6F5EC','tick'],pend:['#C98500','#FFF3D9','doc'],'':['#1F1A1A','#F3EDED','statusUp']};
+function ticks(val, ref, color){
+  const out=[];const N=40;
+  for(let i=0;i<N;i++){const p=(i+0.5)/N*100;const on=p<=val;const isRef=Math.abs(p-ref)<1.3;
+    out.push({h:isRef?"100%":on?(60+((i*37)%40))+"%":"45%",c:isRef?"#1F1A1A":on?color:"#EFE6E6",p,on,isRef});}
+  return out;
+}
+const ICON_MAP={category:"CategoryStyleLinear",task:"TaskSquareStyleLinear",buildings:"BuildingsStyleLinear",bell:"NotificationBingStyleLinear",down:"ChevronDownStyleLinear",arrowDown:"LineArrowDownStyleLinear",chev:"ChevronDownStyleLinear",up:"LineArrowUpStyleLinear",left:"LineArrowLeftStyleLinear",right:"LineArrowRightStyleLinear",export:"ExportStyleLinear",filter:"FilterStyleLinear",refresh:"RefreshStyleLinear",doc:"DocumentTextStyleLinear",calendar:"CalendarStyleLinear",money:"MoneyReciveStyleLinear",clock:"ClockStyleLinear",statusUp:"StatusUpStyleLinear",danger:"DangerStyleLinear",warning:"Warning2StyleLinear",tick:"TickCircleStyleLinear",chart:"ChartStyleLinear",people:"PeopleStyleLinear",arrowCircle:"ArrowCircleRightStyleLinear"};
+const TARGET_IC={viewBox:'0 0 24 24',body:'<circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5.25" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'};
+const CUST_IC={columns:{viewBox:'0 0 24 24',body:'<rect x="3.75" y="4.75" width="16.5" height="14.5" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.25 4.75v14.5M14.75 4.75v14.5" stroke="currentColor" stroke-width="1.5"/>'},grip:{viewBox:'0 0 24 24',body:'<circle cx="9" cy="6" r="1.5" fill="currentColor"/><circle cx="15" cy="6" r="1.5" fill="currentColor"/><circle cx="9" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/><circle cx="9" cy="18" r="1.5" fill="currentColor"/><circle cx="15" cy="18" r="1.5" fill="currentColor"/>'},target:TARGET_IC,
+ edit:{viewBox:'0 0 24 24',body:'<path d="M13.26 3.6 5.05 12.29c-.31.33-.61.98-.67 1.43l-.37 3.24c-.13 1.17.71 1.97 1.87 1.77l3.22-.55c.45-.08 1.08-.41 1.39-.75l8.21-8.69c1.42-1.5 2.06-3.21-.15-5.3-2.2-2.07-3.87-1.34-5.29.16Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.89 5.05A6.126 6.126 0 0 0 17.34 10.2M3 22h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'},
+ trash:{viewBox:'0 0 24 24',body:'<path d="M21 5.98c-3.33-.33-6.68-.5-10.02-.5-1.98 0-3.96.1-5.94.3L3 5.98M8.5 4.97l.22-1.31C8.88 2.71 9 2 10.69 2h2.62c1.69 0 1.82.75 1.97 1.67l.22 1.3M18.85 9.14l-.65 10.07C18.09 20.78 18 22 15.21 22H8.79C6 22 5.91 20.78 5.8 19.21L5.15 9.14M10.33 16.5h3.33M9.5 12.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'},
+ search:{viewBox:'0 0 24 24',body:'<circle cx="11" cy="11" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="m21.5 21.5-3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'},
+ plus:{viewBox:'0 0 24 24',body:'<path d="M6 12h12M12 18V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'}};
+const nf=n=>typeof n==="number"?n.toLocaleString("vi-VN"):n;
+function niceMax(m){ if(m<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(m))); const k=[1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(x=>x*p>=m); return k*p; }
+function yTicks(max){ return [1,.75,.5,.25,0].map(f=>nf(+(max*f).toFixed(max<10?1:0))); }
+class Component extends DCLogic {
+  tipRef = React.createRef();
+  navRef = React.createRef();
+  state = { loading:false, fading:false, ready:true, icons:null, collapsed:false, nav:1, nk:'viec', tip:null, hs:null, role:0, f:{...DEF}, af:{...DEF}, menu:null, sel:null, rv:'dong', screen:'dash', hv:'grid' };
+  tipTf(x,y){ const vw=window.innerWidth; return x>vw-240?"translate(calc(-100% - 14px), -50%)":y<160?"translate(14px, 14px)":"translate(-50%, calc(-100% - 14px))"; }
+  showTip(e,title,rows){ const x=e.clientX,y=e.clientY; const key=title+"|"+rows.map(r=>r[1]).join("|"); this._tp={x,y};
+    if(this.state.tip&&this.state.tip.key===key){ const el=this.tipRef.current; if(el){ el.style.left=x+"px"; el.style.top=y+"px"; el.style.transform=this.tipTf(x,y); } return; }
+    this.setState({tip:{key,x,y,title,rows:rows.map(([k,v,c,vc])=>({k,v,c:c||"transparent",vc:vc||"#fff"}))}}); }
+  componentWillUnmount(){ if(this._wheel) window.removeEventListener("wheel",this._wheel); cancelAnimationFrame(this._raf); }
+  setupSmoothScroll(){
+    const se=document.scrollingElement||document.documentElement; let target=se.scrollTop, cur=target, running=false;
+    const canInner=(el,dy)=>{ while(el&&el!==document.body){ const cs=getComputedStyle(el); if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1){ if(dy>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0) return true; } el=el.parentElement; } return false; };
+    const step=()=>{ cur+=(target-cur)*0.14; if(Math.abs(target-cur)<0.5){ cur=target; running=false; } se.scrollTop=cur; if(running) this._raf=requestAnimationFrame(step); };
+    this._wheel=e=>{ const inMenu=e.target&&e.target.closest&&e.target.closest('[data-menu]'); if(inMenu){ return; } if(this.state.menu){ this.setState({menu:null}); } if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)) return; if(canInner(e.target,e.deltaY)) return;
+      e.preventDefault(); if(!running){ cur=se.scrollTop; target=cur; }
+      const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
+      target=Math.max(0,Math.min(se.scrollHeight-window.innerHeight,target+d));
+      if(!running){ running=true; this._raf=requestAnimationFrame(step); } };
+    window.addEventListener("wheel",this._wheel,{passive:false});
+    window.addEventListener("scroll",()=>{ if(!running){ cur=target=se.scrollTop; } },{passive:true});
+  }
+  navUpd=()=>{ const el=this.navRef.current; if(!el) return; const L=el.scrollLeft>2, R=el.scrollLeft+el.clientWidth<el.scrollWidth-2; if(L!==this.state.navL||R!==this.state.navR) this.setState({navL:L,navR:R}); };
+  componentDidUpdate(){ this.navUpd(); }
+  enterDash=()=>{ if(PG!==0){goPg(0);return;} clearTimeout(this._t1); clearTimeout(this._t2); this.setState({screen:'dash',modOpen:false,nav:0,loading:true,fading:false,ready:false}); this._t1=setTimeout(()=>this.setState({fading:true,ready:true}),1200); this._t2=setTimeout(()=>this.setState({loading:false}),1700); };
+  componentDidMount(){ if(DASH0) this.enterDash(); this.setupSmoothScroll(); window.addEventListener("resize",this.navUpd); setTimeout(this.navUpd,300); this._rs=()=>this.setState({vw:window.innerWidth,menu:null}); window.addEventListener("resize",this._rs); this._rs(); this._t1=setTimeout(()=>this.setState({fading:true,ready:true}),1500); this._t2=setTimeout(()=>this.setState({loading:false}),2000); if(window.ICON_DATA){ this.setState({icons:window.ICON_DATA}); return; } fetch("icons/icon-data.js").then(r=>r.text()).then(t=>{ const src=t.replace(/^[\s\S]*?export default/,"return "); this.setState({icons:new Function(src)()}); }).catch(()=>{}); }
+  ic(key,size,rot){ size=size||20; const d=CUST_IC[key]||this.state.icons&&this.state.icons[ICON_MAP[key]];
+    return React.createElement("span",{key:key+size,style:{display:"inline-flex",width:size,height:size,flexShrink:0,transform:rot?"rotate("+rot+"deg)":undefined},dangerouslySetInnerHTML:{__html:d?'<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="'+d.viewBox+'" fill="none">'+d.body+'</svg>':""}}); }
+  openMenu(key,e){ const r=e.currentTarget.getBoundingClientRect(); const x=Math.max(8,Math.min(r.left,window.innerWidth-(key==='range'?392:key==='time'?432:240))); this.setState({menu:{key,x,y:r.bottom+6},tpv:null,rf:null,rt:null}); }
+  pickVals(m,D,I){
+    const st=this.state, mode=st.pkm||'thang', Y=st.pky||2026, Mo=st.pkmo??10, p2=n=>String(n).padStart(2,'0');
+    const cur=D.pv||(D.per==='tuy'?'':PER[D.per][0]+' '+PER[D.per][2][D.time]);
+    const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return [Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7),y];};
+    const pick=(lbl,dis)=>dis?()=>{}:()=>this.setState(s=>({menu:null,f:{...s.f,per:mode,time:0,pv:lbl},af:{...s.af,per:mode,time:0,pv:lbl}}));
+    const cell=(label,lbl,dis,dim)=>{const on=lbl===cur;return {label,on,pick:pick(lbl,dis),bg:on?'#E3222F':'transparent',fg:on?'#fff':dis||dim?'#C2B8B8':'#1F1A1A',fw:on?600:500,cur:dis?'default':'pointer',hv:dis||on?'':'#FFF1F2'};};
+    let days=[],cells=[],cols='repeat(3,minmax(0,1fr))',title='';
+    if(mode==='ngay'||mode==='tuan'){
+      title='Tháng '+(Mo+1)+', '+Y; const f=new Date(Y,Mo,1), off=(f.getDay()+6)%7;
+      for(let i=0;i<42;i++){const d=new Date(Y,Mo,1-off+i), dis=d>TODAY, [w,wy]=isoWeek(d);
+        const lbl=mode==='ngay'?'Ngày '+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear():'Tuần '+w+'/'+wy;
+        days.push(cell(String(d.getDate()),lbl,dis,d.getMonth()!==Mo));}
+      if(mode==='tuan') days=days.map(c=>c.on?{...c,bg:'#FFE8EA',fg:'#C81B26'}:c);
+    } else if(mode==='thang'){ title='Năm '+Y; cells=Array.from({length:12},(_,i)=>cell('Tháng '+(i+1),'Tháng '+p2(i+1)+'/'+Y,Y>2026||(Y===2026&&i>10)));
+    } else if(mode==='quy'){ title='Năm '+Y; cols='repeat(2,minmax(0,1fr))'; cells=[1,2,3,4].map(q=>cell('Quý '+q,'Quý '+q+'/'+Y,Y>2026));
+    } else { const s0=Y-((Y-2015)%12); title=s0+' – '+(s0+11); cells=Array.from({length:12},(_,i)=>cell(String(s0+i),'Năm '+(s0+i),s0+i>2026)); }
+    const step=d=>()=>this.setState(s=>{const y=s.pky||2026,mo=s.pkmo??10; if(mode==='ngay'||mode==='tuan'){const t=new Date(y,mo+d,1);return {pky:t.getFullYear(),pkmo:t.getMonth()};} return {pky:y+(mode==='nam'?12*d:d)};});
+    return {pickOn:!!m&&m.key==='time', pkTitle:title, pkIsDay:mode==='ngay'||mode==='tuan', pkIsGrid:!(mode==='ngay'||mode==='tuan'), pkDays:days, pkCells:cells, pkCols:cols, pkPrev:step(-1), pkNext:step(1), pkSel:cur||'Chưa chọn',
+      pkWd:['T2','T3','T4','T5','T6','T7','CN'],
+      pkTabs:PERK.concat('tuy').map(k=>({label:PER[k][0],bg:mode===k?'#fff':'transparent',fg:mode===k?'#C81B26':'#5E5454',onClick:k==='tuy'?()=>this.setState(s=>({menu:{...s.menu,key:'range'}})):()=>this.setState({pkm:k,pky:2026,pkmo:10})})),
+      pkToday:()=>{const lbl=mode==='ngay'?'Ngày 11/11/2026':mode==='tuan'?'Tuần 46/2026':mode==='thang'?'Tháng 11/2026':mode==='quy'?'Quý 4/2026':'Năm 2026'; pick(lbl)();}};
+  }
+  nvVals(ic){
+    const st=this.state, set=o=>this.setState(o), view=st.nvView||'list', tab=st.nvTab||'tq', md=st.nvModal||'';
+    const PLC={'Đăng ký mới':['#FFF6DD','#9A6B00'],'Đang thực hiện':['#E8EEFC','#2F5BD3'],'Đã hoàn thành':['#E8F6EE','#119251'],'Đã nghiệm thu':['#F1EAFE','#6B3FC9'],'Đã quyết toán':['#E3F4F6','#0E7C8A'],'Tạm dừng':['#FDECEC','#C81B26'],'Dừng':['#F3EDED','#5E5454'],'Không thực hiện':['#F3EDED','#7A6F6F'],'Hoàn thành':['#E8F6EE','#119251'],'Đang xử lý':['#E8EEFC','#2F5BD3'],'Dự thảo':['#F3EDED','#5E5454'],'Lưu trữ':['#F3EDED','#5E5454'],'Quá hạn':['#FDECEC','#C81B26'],'Chưa bắt đầu':['#F3EDED','#5E5454'],'Chưa xử lý':['#FDECEC','#C81B26'],'Đã giải quyết':['#E8F6EE','#119251'],'Đồng ý, đạt':['#E8F6EE','#119251'],'Trả lại, yêu cầu sửa':['#FDECEC','#C81B26'],'Mật':['#FDECEC','#C81B26'],'Công khai':['#F3EDED','#5E5454']};
+    const pc=s=>PLC[s]||['#F3EDED','#5E5454'];
+    const close=()=>set({nvModal:null,nvExp:null,nvWMenu:null,nvHsMenu:null});
+    const alertM=(t,d,ok,okL)=>set({nvModal:'alert',nvWMenu:null,nvHsMenu:null,nvAlert:{t,d,ok:ok||null,okL:okL||'Đồng ý'}});
+    const pager=(cur,key)=>['1','2','3','4','...','99'].map(p=>{const on=String(cur)===p;return {p,bg:on?'#FDECEC':'transparent',fg:on?'#C81B26':'#5E5454',bd:on?'#F5C7CB':'transparent',go:p==='...'?()=>{}:()=>set({[key]:+p})};});
+    const ini=n=>{const w=n.trim().split(/\s+/);return ((w[w.length-2]||'')[0]||'')+((w[w.length-1]||'')[0]||'');};
+    const pd=s=>{if(!s)return null;let m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null;};
+    const vn=s=>{const m=(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:s;};
+    const fx2=n=>n.toFixed(2).replace('.',',').replace(/,00$/,'');
+    // ---------- list ----------
+    const ST=['Đăng ký mới','Đang thực hiện','Đã hoàn thành','Đã nghiệm thu','Đã quyết toán','Tạm dừng','Dừng','Không thực hiện','Đang thực hiện','Đăng ký mới'];
+    const GD=['Xét duyệt','Thực hiện','Thực hiện','Nghiệm thu','Quyết toán','Thực hiện','Dừng','Xét duyệt','Thực hiện','Xét duyệt'];
+    const q=(st.nvq||'').trim().toLowerCase(), goDet=()=>{set({nvView:'detail',nvTab:'tq'});window.scrollTo(0,0);};
+    const rows=ST.map((s,i)=>({no:i+1,st:s,stBg:pc(s)[0],stFg:pc(s)[1],code:'TKT-001-26',name:'Nghiên cứu, chế tạo module thu phát VHF băng thông rộng',pm:'Nguyễn Văn A',unit:'Khối 1 - TT Radar',lv:i?'Dân sự':'Quân sự',budget:'210,000,000,000',gd:GD[i],time:'09/2027 - 09/2028',end:'10/2028',yReg:'2026',yAcc:'2028',qd:'1125/QĐ-TĐ',open:goDet}))
+      .filter(r=>!q||(r.code+' '+r.name+' '+r.st+' '+r.gd).toLowerCase().includes(q));
+    const SZ=[10,20,50], size=st.nvSz||10, ek=st.nvEk||0, adv=!!st.nvAdv;
+    // ---------- add form ----------
+    const AN={name:'Nguyễn Văn An',title:'Nhân viên',code:'MS1234',unit:'Trung tâm PMVT',email:'an123@viettel.com.vn',phone:'0238123456'};
+    const NS1=['PM','Chuyên quản KHCN','Chuyên quản MS','Chuyên quản NS','Chuyên quản TCKT'];
+    const NS2=['Ban giám đốc Khối','Trưởng phòng KHCN','Trưởng phòng MS','Trưởng phòng NS','Trưởng phòng TCKT','Phó Tổng Giám đốc','Tổng giám đốc VHT','Ban CNCNC Tập đoàn','Tổng giám đốc Tập đoàn','TB TCKT Tập đoàn','TB CNCNC Tập đoàn','TB TCNL Tập đoàn'];
+    const mk=rs=>rs.map((r,i)=>({role:r,fixed:true,m:i===0?AN:null})).concat([{role:'',fixed:false,m:null}]);
+    const NS=st.nvNs||{ns1:mk(NS1),ns2:mk(NS2)};
+    const nsRows=k=>NS[k].map((r,i)=>({no:i+1,fixed:r.fixed,custom:!r.fixed,role:r.role,name:r.m?r.m.name:'',title:r.m?r.m.title:'-',code:r.m?r.m.code:'-',unit:r.m?r.m.unit:'-',email:r.m?r.m.email:'-',phone:r.m?r.m.phone:'-',mBg:(!r.fixed&&!r.role)?'#F3EDED':'#fff',
+      pick:()=>set({nvModal:'member',nvPick:{k,i},nvMs:1,nvMq:''}),
+      del:()=>set({nvNs:{...NS,[k]:NS[k].filter((_,j)=>j!==i)}}),
+      onRole:e=>{const a=NS[k].slice();a[i]={...a[i],role:e.target.value};set({nvNs:{...NS,[k]:a}});}}));
+    const sec=st.nvSec||{}, secO={}, secR={}, secT={};
+    ['info','sum','hs','ns1','ns2'].forEach(k=>{secO[k]=!sec[k];secR[k]=sec[k]?'rotate(-90deg)':'none';secT[k]=()=>set({nvSec:{...sec,[k]:!sec[k]}});});
+    const miss=k=>NS[k].filter(r=>r.role&&!r.m).map(r=>r.role), m1=miss('ns1'), m2=miss('ns2');
+    const cTxt=(m1.length||m2.length)?[m1.length?'Vai trò nhân sự khởi tạo, xây dựng đề tài: '+m1.join(', '):'',m2.length?'vai trò nhân sự thẩm định, ký duyệt đề tài: '+m2.join(', '):''].filter(Boolean).join(' và ')+' chưa được bổ sung.':'Thông tin nhiệm vụ đã đầy đủ. Xác nhận lưu đăng ký nhiệm vụ.';
+    // ---------- pickers ----------
+    const TREE=[['Tập đoàn CN - Viễn thông Quân đội',0],['Công ty mẹ - Tập đoàn',1],['Tổng công ty Viễn thông Viettel',2],['Tổng công ty Mạng lưới Viettel',2],['Tổng công ty Giải pháp CNTT Viettel',2],['Tổng công ty CN Công nghệ cao Viettel',1],['Khối cơ quan - TCT CNC',2],['Ban Giám đốc',2],['Phòng Tài chính Kế toán',0],['Phòng Công nghệ thông tin',0]];
+    const tsel=st.nvTs==null?2:st.nvTs;
+    const MEM=[['003966','Nguyễn Văn An','giavinh@viettel.com.vn','0983298820','Ban giám đốc'],['045113','Trần Thị Bích','thapnk@viettel.com.vn','0983063945','Phòng sản xuất'],['088317','Lê Hoàng Dũng','thudta@viettel.com.vn','0983782000','Phòng TVGP'],['056955','Phạm Minh Tuấn','yenlth@viettel.com.vn','0987768084','Phòng chính sách'],['205153','Hoàng Thị Mai','hungvt9@viettel.com.vn','0960479981','Phòng nhân sự'],['205225','Vũ Đức Thắng','quangmm2@viettel.com.vn','0362655866','Phòng kỹ thuật'],['249101','Đặng Thanh Hà','ngocbtm2@viettel.com.vn','0974787526','Phòng kỹ thuật'],['047483','Bùi Quang Huy','chivk@viettel.com.vn','0975904796','Pháp chế'],['485188','Đỗ Thị Lan','anink4@viettel.com.vn','0962855825','Phòng sản xuất'],['057995','Ngô Văn Phong','thangnm@viettel.com.vn','0989994500','Phòng chính sách']];
+    const ms=st.nvMs==null?1:st.nvMs, mq=(st.nvMq||'').toLowerCase();
+    const UN=['Phòng Kỹ thuật Hạ tầng','Ban Quản lý Dự án','Trung tâm Vận hành Mạng','Phòng Kinh doanh Doanh nghiệp','Ban Công nghệ Thông tin','Trung tâm Dịch vụ Khách hàng','Phòng Nhân sự & Đào tạo','Ban Tài chính Kế toán','Phòng Phát triển Sản phẩm','Trung tâm An ninh Mạng'];
+    const us=st.nvUs==null?1:st.nvUs, uq=(st.nvUq||'').toLowerCase();
+    const radio=on=>({bg:on?'#FFF4F4':'transparent',rb:on?'2px solid #E3222F':'1.5px solid #CFC5C5',rd:on?'#E3222F':'transparent'});
+    const wide=(st.vw||1600)-(st.collapsed?64:284)>=1100;
+    // ---------- detail data ----------
+    const TABS=[['tq','Tổng quan'],['ttc','Thông tin chung'],['ns','Nhân sự'],['hs','Hồ sơ'],['wbs','Công việc (WBS)'],['sp','Sản phẩm'],['cp','Thống kê chi phí phân bổ'],['nx','Nhận xét'],['td','Trao đổi, góp ý'],['tl','Tài liệu pháp lý']];
+    const S=(l,v,c,sub)=>({l,v,c:c||'#1F1A1A',sub:sub||'',hasSub:!!sub});
+    const X=(l,v,full)=>({l,v,span:full?'1 / -1':'auto'});
+    const hsP=[['HS-2026-032','Xét duyệt','RD02.02 – Xét duyệt nhiệm vụ KHCN cấp Tập đoàn','B1 · Khởi tạo luồng xét duyệt cấp TĐ','11/12/2026','Đang xử lý'],['HS-2026-031','Chủ trương','RD01.02 – Xét duyệt chủ trương NV KHCN cấp TĐ','Kết thúc','06/11/2026','Hoàn thành']];
+    const hsDone=t=>hsP.some(h=>h[1]===t&&h[5]==='Hoàn thành'), hsOpen=t=>hsP.find(h=>h[1]===t&&(h[5]==='Đang xử lý'||h[5]==='Dự thảo'));
+    // WBS: [id,lvl,parent,num,name,who,start,due,status,ontime]
+    const WB0=[['1',0,null,'1','Thiết kế hệ thống','Đỗ Thu Trang','01/10/2026','15/11/2026','Đang thực hiện',''],['1.1',1,'1','1.1','Phân tích yêu cầu kỹ thuật khối thu phát','Nguyễn Hữu Hòa','01/10/2026','05/11/2026','Hoàn thành','Sớm 2 ngày'],['1.2',1,'1','1.2','Thiết kế sơ đồ khối RF','Lê Minh Châu','20/10/2026','10/11/2026','Đang thực hiện',''],['1.2.1',2,'1.2','1.2.1','Mô phỏng bộ lọc băng X','Lê Minh Châu','25/10/2026','08/11/2026','Quá hạn','Trễ 1 ngày'],['2',0,null,'2','Chế tạo mẫu thử','Phạm Quốc Bảo','01/11/2026','30/12/2026','Chưa bắt đầu',''],['2.1',1,'2','2.1','Đặt mua linh kiện GaN','Phạm Quốc Bảo','05/11/2026','20/11/2026','Chưa bắt đầu',''],['3',0,null,'3','Đo kiểm và đánh giá','Trần Hải Yến','01/01/2027','28/02/2027','Chưa bắt đầu','']];
+    const wdel=st.nvWDel||{}, WBa=WB0.concat(st.nvWAdd||[]).filter(w=>!wdel[w[0]]);
+    const ord=[]; const walk=p=>WBa.filter(w=>w[2]===p).forEach(w=>{ord.push(w);walk(w[0]);}); walk(null);
+    const wc=st.nvWc||{}, wq=(st.nvWq||'').toLowerCase();
+    const hidden=w=>{let p=w[2];while(p){if(wc[p])return true;const pp=WBa.find(x=>x[0]===p);p=pp?pp[2]:null;}return false;};
+    const wTot=WBa.length, wDone=WBa.filter(w=>w[8]==='Hoàn thành').length, prog=wTot?wDone/wTot*100:0;
+    const progS=wTot?fx2(prog)+'%':'Chưa có công việc';
+    const openW=id=>{const par=id?WBa.find(x=>x[0]===id):null, kids=WBa.filter(x=>x[2]===(id||null)).length;
+      set({nvModal:'wtask',nvWMenu:null,nvWT:{parent:id||null,code:par?par[3]+'.'+(kids+1):String(kids+1),pname:par?par[3]+' '+par[4]:'— (công việc cấp gốc)',title:par?'Thêm công việc con — '+par[3]+' '+par[4]:'Thêm công việc'},nvWF:{name:'',who:'',start:'',due:'',desc:'',note:''},nvWE:{},nvWWarn:''});};
+    const wbs=ord.filter(w=>wq?(w[4]+' '+w[5]).toLowerCase().includes(wq):!hidden(w)).map(w=>{const kids=WBa.some(x=>x[2]===w[0]), s=pc(w[8]), early=w[9].indexOf('Sớm')===0;
+      return {num:w[3],name:w[4],who:w[5],ini:ini(w[5]),due:w[7],st:w[8],stBg:s[0],stFg:s[1],hasOt:!!w[9],ot:w[9],otBg:early?'#E8F6EE':'#FDECEC',otFg:early?'#119251':'#C81B26',
+        pl:(14+w[1]*22)+'px',fw:kids?600:400,bg:w[1]===0?'#FCF9F9':'#fff',cv:kids?'visible':'hidden',caret:wc[w[0]]?'rotate(-90deg)':'none',tog:()=>set({nvWc:{...wc,[w[0]]:!wc[w[0]]}}),
+        menu:e=>{const r=e.currentTarget.getBoundingClientRect();set({nvWMenu:{id:w[0],x:Math.min(r.right-220,window.innerWidth-228),y:r.bottom+6}});}};});
+    const WT=st.nvWT||{}, WF=st.nvWF||{}, WE=st.nvWE||{};
+    const wOn={}; ['name','who','start','due','desc','note'].forEach(k=>wOn[k]=e=>set({nvWF:{...(this.state.nvWF||{}),[k]:e.target.value},nvWWarn:''}));
+    const wSave=force=>{const F=this.state.nvWF||{}, E={}, par=WT.parent?WBa.find(x=>x[0]===WT.parent):null, s=pd(F.start), d=pd(F.due);
+      if(!F.name.trim()) E.name='Vui lòng nhập Tên công việc.';
+      if(!F.who) E.who='Vui lòng chọn Người nhận.';
+      if(!d) E.due='Vui lòng nhập Hạn hoàn thành.';
+      if(s&&d&&s>d) E.start='Ngày bắt đầu phải nhỏ hơn hoặc bằng Hạn hoàn thành.';
+      if(par&&d&&d>pd(par[7])) E.due='Hạn hoàn thành không được vượt hạn công việc cha ('+par[7]+').';
+      if(par&&s&&s<pd(par[6])) E.start='Ngày bắt đầu không được trước ngày bắt đầu công việc cha ('+par[6]+').';
+      if(Object.keys(E).length){set({nvWE:E,nvWWarn:''});return;}
+      if(!force){const s2=s||d, hit=WBa.find(x=>x[5]===F.who&&x[8]!=='Hoàn thành'&&pd(x[6])<=d&&pd(x[7])>=s2);
+        if(hit){set({nvWE:{},nvWWarn:'Người nhận đã có công việc trùng thời gian từ '+hit[6]+' đến '+hit[7]+'. Bạn có muốn tiếp tục giao việc?'});return;}}
+      const lvl=par?par[1]+1:0, item=[WT.code,lvl,WT.parent,WT.code,F.name.trim(),F.who,s?vn(F.start):vn(F.due),vn(F.due),'Chưa bắt đầu',''];
+      set({nvWAdd:(this.state.nvWAdd||[]).concat([item]),nvModal:null,nvWWarn:'',nvWc:{...wc,[WT.parent]:false}});};
+    // people
+    const PPL=st.nvPpl||[['Đỗ Thu Trang','Chủ nhiệm đề tài (PM)','Phòng NC&PT'],['Lê Thị Hồng Nhung','Trợ lý đề tài (PA)','Phòng NC&PT'],['Phạm Quốc Bảo','Kỹ sư – thành viên','Phòng NC&PT'],['Trần Văn Khoa','Nghiên cứu viên','Phòng Thiết kế RF']];
+    // products
+    const BOM1=[['VT-001','MMIC GaN 10 W','cái',4,18.5],['VT-002','Bo mạch PCB Rogers 6 lớp','cái',4,6.2],['VT-003','Bộ lọc thông dải băng X','cái',4,3.1],['VT-004','Nguồn DC-DC 28 V','cái',2,2.4],['VT-005','Vỏ nhôm gia công CNC','cái',2,4.5],['VT-006','Đầu nối SMA','cái',16,0.35],['VT-007','Tản nhiệt','cái',2,1.2],['VT-008','Vật tư phụ (cáp, ốc vít, keo)','lô',1,2.0]];
+    const BOM2=[['VT-101','Bo mạch thử nghiệm FR4','cái',6,1.5],['VT-102','Linh kiện thụ động (R, L, C)','lô',1,4.5],['VT-103','Đầu nối và cáp RF','bộ',4,6.0]];
+    const KD=[['Hình thức 1','Product','#E8EEFC','#2F5BD3','Sản phẩm cụ thể do nhiệm vụ tạo ra.','Ví dụ: Module, thiết bị, mẫu sản phẩm'],['Hình thức 2','Designs, prototypes, and standards','#F1EAFE','#6B3FC9','Thiết kế, bộ mẫu thử, tiêu chuẩn và các kết quả kỹ thuật tương tự.','Ví dụ: Bộ thiết kế mạch, bộ mẫu thử, tiêu chuẩn cơ sở'],['Hình thức 3','Core papers and intellectual property','#FFF1E0','#B25E00','Bài báo khoa học công nghệ cốt lõi và sở hữu trí tuệ.','Ví dụ: Bài báo cốt lõi, sáng chế, bản quyền, bí mật kinh doanh']];
+    const pdel=st.nvPDel||{};
+    const PR=[{code:'SP-014-01',trl:'TRL 5',k:0,name:'Module thu phát băng X (mẫu thử)',qty:'2 mẫu',owner:'Đỗ Thu Trang',spec:'Công suất ra ≥ 10 W, dải 8–12 GHz',bom:BOM1},{code:'SP-014-02',trl:'TRL 4',k:1,name:'Bộ thiết kế mạch và bộ mẫu thử khối RF',qty:'1 bộ',owner:'Đỗ Thu Trang',spec:'Bộ thiết kế mạch RF và bộ mẫu thử khối RF, phiên bản 1.0',bom:BOM2},{code:'SP-014-03',trl:'',k:2,name:'Bài báo khoa học và hồ sơ sở hữu trí tuệ về bộ lọc băng X',qty:'1 bộ',owner:'Đỗ Thu Trang',spec:'01 bài báo khoa học; 01 hồ sơ đăng ký sáng chế',bom:[]}].concat(st.nvPAdd||[]).filter(p=>!pdel[p.code]);
+    const psel=Math.min(st.nvPs||0,Math.max(0,PR.length-1)), P0=PR[psel]||PR[0], tot=P0?P0.bom.reduce((s,b)=>s+b[3]*b[4],0):0, bomAll=PR.reduce((s,p)=>s+p.bom.reduce((a,b)=>a+b[3]*b[4],0),0);
+    const fx=n=>(Math.round(n*100)/100).toString();
+    const pdStep=st.nvPdStep||1, pdK=st.nvPdK==null?null:st.nvPdK, PDF=st.nvPd||{}, PDE=st.nvPdE||{};
+    const pdOn={}; ['code','name','task','owner','qty','unit','kind2','ver','sec'].forEach(k=>pdOn[k]=e=>set({nvPd:{...(this.state.nvPd||{}),[k]:e.target.value}}));
+    const pdInit={code:'',name:'',task:'NV-2026-014',owner:'Đỗ Thu Trang',qty:'1',unit:'',kind2:'',ver:'',sec:'Không'};
+    const pdSave=()=>{const F=this.state.nvPd||{}, E={}, code=(F.code||'').trim().toUpperCase();
+      if(!code) E.code='Vui lòng nhập Mã sản phẩm.'; else if(!/^[A-Z0-9_-]{1,50}$/.test(code)) E.code='Mã chỉ gồm chữ không dấu, số, "_" hoặc "-", tối đa 50 ký tự.'; else if(PR.some(p=>p.code.toUpperCase()===code)) E.code='Mã sản phẩm đã tồn tại. Vui lòng kiểm tra lại.';
+      if(!(F.name||'').trim()) E.name='Vui lòng nhập Tên sản phẩm.';
+      if(!(+F.qty>0)) E.qty='Số lượng phải lớn hơn 0.';
+      if(Object.keys(E).length){set({nvPdE:E});return;}
+      const np={code,trl:'',k:pdK,name:F.name.trim(),qty:F.qty+(F.unit?' '+F.unit:''),owner:F.owner,spec:F.kind2||'—',bom:[],task:F.task,sec:F.sec,ver:F.ver||'—',kind2:F.kind2||'—'};
+      set({nvPAdd:(this.state.nvPAdd||[]).concat([np]),nvPdStep:3,nvPdE:{},nvPdLast:np});};
+    const last=st.nvPdLast;
+    // comments
+    const REV=[['Trần Thu Hà','Chuyên quản KHCN',28,0,'06/02/2027'],['Lê Minh Tuấn','Tổng Giám đốc',5,0,'02/02/2027'],['Đinh Quang Huy','GĐ TT Mua sắm',5,0,'01/02/2027'],['Nguyễn Huy An','Chủ nhiệm đề tài',13,0,'23/01/2027'],['Lê Văn Bình','Chuyên quản Mua sắm',7,0,'26/01/2027']];
+    const CM=[['HS-2026-032','','Trần Thu Hà','Đồng ý, đạt','Số QĐ: 1420/QĐ-TĐ','06/02/2027'],['HS-2026-032','Phê duyệt thông qua HSXD','Trần Thu Hà','Đồng ý, đạt','Không ghi chú','05/02/2027'],['HS-2026-032','Phê duyệt HSXD','Lê Minh Tuấn','Đồng ý, đạt','Không ghi chú','02/02/2027'],['HS-2026-032','Ký duyệt HSXD – Giám đốc TT Mua sắm','Đinh Quang Huy','Đồng ý, đạt','Ý kiến mẫu của Giám đốc TT Mua sắm.','01/02/2027'],['HS-2026-032','Ký thẩm định HSXD – Mua sắm','Lê Văn Bình','Đồng ý, đạt','Ý kiến mẫu của Chuyên quản Mua sắm.','26/01/2027'],['HS-2026-031','Phê duyệt chủ trương','Lê Minh Tuấn','Trả lại, yêu cầu sửa','Bổ sung căn cứ đơn giá thuê khoán.','20/11/2026']];
+    const cP=st.nvCfP||{}, cH=st.nvCfH||{}, cq=(st.nvCq||'').toLowerCase(), cFrom=pd(st.nvCFrom), cTo=pd(st.nvCTo);
+    const anyP=Object.keys(cP).some(k=>cP[k]), anyH=Object.keys(cH).some(k=>cH[k]);
+    const togP=n=>()=>set({nvCfP:{...cP,[n]:!cP[n]}}), togH=n=>()=>set({nvCfH:{...cH,[n]:!cH[n]}});
+    const chip=(l,on,pick)=>({l,pick,bg:on?'#FDECEC':'#F3EDED',fg:on?'#C81B26':'#3A3131',bd:on?'#F5C7CB':'transparent'});
+    const cms=CM.filter(c=>(!anyP||cP[c[2]])&&(!anyH||cH[c[0]])&&(!cq||(c[1]+' '+c[4]).toLowerCase().includes(cq))&&(!cFrom||pd(c[5])>=cFrom)&&(!cTo||pd(c[5])<=cTo));
+    // threads
+    const TH0=[['Đơn giá thuê khoán chưa có căn cứ','Đang xử lý','Khái toán kinh phí','TD-1','9 ngày',[['Đỗ Minh Quân · Chuyên quản Tài chính','Đơn giá thuê khoán chuyên gia chưa có căn cứ định mức, đề nghị bổ sung.'],['Đỗ Thu Trang · Chủ nhiệm đề tài','Em sẽ bổ sung quyết định định mức số 124/QĐ-VHT, chờ Phòng Mua sắm xác nhận.',1]]],
+      ['Sự cần thiết chưa nêu rõ nhu cầu thị trường','Chưa xử lý','Tờ trình','TD-2','5 ngày',[['Trần Thu Hà · Chuyên quản KHCN','Phần sự cần thiết của tờ trình chưa nêu rõ nhu cầu thị trường, đề nghị bổ sung số liệu khảo sát.']]],
+      ['Phương án đo kiểm dải 400–512 MHz','Đang xử lý','Thuyết minh','TD-3','12 ngày',[['Trần Thu Hà · Chuyên quản KHCN','Phương án đo kiểm dải 400–512 MHz chưa nêu rõ thiết bị đo và đơn vị thực hiện.'],['Đỗ Thu Trang · Chủ nhiệm đề tài','Dự kiến thuê đo kiểm tại phòng đo của Trung tâm Đo lường, em sẽ bổ sung vào thuyết minh.',1],['Trần Thu Hà · Chuyên quản KHCN','Đề nghị gửi kèm báo giá thuê đo kiểm.']]],
+      ['Xác nhận đơn vị chủ trì và thời gian','Đã giải quyết','Thông tin chung','TD-4','14 ngày',[['Trần Thu Hà · Chuyên quản KHCN','Đề nghị xác nhận đơn vị chủ trì và thời gian thực hiện nhiệm vụ.'],['Đỗ Thu Trang · Chủ nhiệm đề tài','Đơn vị chủ trì là Phòng NC&PT, thời gian thực hiện 02/2026 – 03/2027.',1]]]];
+    const tex=st.nvTx||{}, tst=st.nvTst||{}, tlk=st.nvTl||{}, tf=st.nvTf||'Tất cả mục';
+    const thrAll=TH0.map((t,i)=>{const s=tst[i]||t[1], msgs=t[5].concat(tex[i]||[]);return {i,title:t[0],st:s,sBg:pc(s)[0],sFg:pc(s)[1],sec:t[2],locked:!!tlk[i],meta:t[2]+' · '+msgs.length+' tin · '+t[4],head:t[2]+' · '+t[3]+' · tồn tại '+t[4],msgs:msgs.map(m=>({who:m[0],ini:ini(m[0].split(' · ')[0]),txt:m[1],bg:m[2]?'#FDECEC':'#F8F4F4',bd:m[2]?'#F8D3D6':'#EFE8E8'})),ph:'Nhập nội dung trao đổi gắn với mục “'+t[2]+'”…'};});
+    const thr=thrAll.filter(t=>tf==='Tất cả mục'||t.sec===tf);
+    const tsl=thr.some(t=>t.i===st.nvTsel)?st.nvTsel:(thr[0]?thr[0].i:0), T0=thrAll[tsl];
+    // docs
+    const DOCS=[['Quy chế quản lý nhiệm vụ KHCN (bản hiệu lực)','HS-2026-031','26/06/2026']].concat(st.nvDocsAdd||[]);
+    const IR=[['Lỗi','Trường "Mã nhân sự" bắt buộc nhập nhưng để trống.',1,'','01/11/2024','31/11/2026'],['Lỗi','Mã nhân sự không tồn tại trên hệ thống.',3,'NV001','01/11/2024','31/11/2026'],['Lỗi','Mã nhân sự không tồn tại trên hệ thống.',56,'NV001','01/11/2024','31/11/2026'],['Lỗi','Mã nhân sự không tồn tại trên hệ thống.',234,'NV001','01/11/2024','31/11/2025'],['Lỗi','Mã nhân sự không tồn tại trên hệ thống.',235,'NV001','01/01/2025','31/12/2025'],['Lỗi','Mã nhân sự không tồn tại trên hệ thống.',456,'NV001','01/01/2026','31/11/2026'],['Lỗi','Mã nhân sự không tồn tại trên hệ thống.',457,'NV001','05/07/2026','05/07/2026'],['Lỗi','Công việc được gán không nằm trong danh sách khả dụng',458,'NV001','27/06/2026','27/06/2026'],['Lỗi','Công việc được gán không nằm trong danh sách khả dụng',500,'NV001','18/06/2026','18/06/2026'],['Hợp lệ','Dữ liệu hợp lệ',2,'NV001','03/06/2026','03/06/2026']];
+    const irErr=IR.filter(r=>r[0]==='Lỗi').length;
+    const nvM={}; ['member','unit','confirm','import','importRes','product','wtask','upload','alert'].forEach(k=>nvM[k]=md===k);
+    const AL=st.nvAlert||{};
+    const openThreads=thrAll.filter(t=>t.st!=='Đã giải quyết').length;
+    const HT=['Chủ trương','Xét duyệt','Báo cáo định kỳ','Điều chỉnh','Tạm dừng','Dừng','Nghiệm thu','Quyết toán'];
+    const hsTypes=HT.map(t=>{let why='';const o=hsOpen(t);
+      if(o) why='Đang có hồ sơ '+o[0]+' cùng loại chưa hoàn thành (BR-05).';
+      else if(t==='Chủ trương'&&hsDone(t)) why='Đã có hồ sơ Chủ trương hoàn thành.';
+      else if(t==='Xét duyệt'&&!hsDone('Chủ trương')) why='Chỉ tạo sau khi hồ sơ Chủ trương Hoàn thành (BR-06).';
+      else if(t!=='Chủ trương'&&t!=='Xét duyệt'&&!(hsDone('Chủ trương')&&hsDone('Xét duyệt'))) why='Chỉ tạo sau khi hồ sơ Chủ trương và Xét duyệt Hoàn thành (BR-07'+(t==='Nghiệm thu'||t==='Quyết toán'?', BR-01':'')+').';
+      else if(t==='Quyết toán') why='Cần có quyết định nghiệm thu được phê duyệt.';
+      return {l:'Hồ sơ '+t,why,hasWhy:!!why,op:why?0.55:1,cur:why?'not-allowed':'pointer',pick:why?()=>{}:()=>close()};});
+    return {
+      nvList:view==='list', nvAddV:view==='add', nvDetV:view==='detail', I_x:ic('plus',20,45),
+      nvGoList:()=>{set({nvView:'list',nvModal:null});window.scrollTo(0,0);}, nvGoAdd:()=>{set({nvView:'add'});window.scrollTo(0,0);},
+      nvq:st.nvq||'', onNvq:e=>set({nvq:e.target.value}), nvAdv:adv, nvSimple:!adv, nvAdvLabel:adv?'Ẩn tìm kiếm nâng cao':'Tìm kiếm nâng cao', nvAdvT:()=>set({nvAdv:!adv}), nvAdvReset:()=>set({nvq:''}),
+      nvAdvF:['Trạng thái thực hiện','Chủ nhiệm đề tài','Đơn vị chủ trì','Lĩnh vực','Giai đoạn','Năm đăng ký','Năm nghiệm thu'],
+      nvKpis:[{l:'Tổng số nhiệm vụ',v:'124',c:'#1F1A1A',d:'↑ 8.2%',dc:'#119251'},{l:'Nhiệm vụ đã hoàn thành',v:'34',c:'#119251',d:'↑ 8.2%',dc:'#119251'},{l:'Nhiệm vụ đã hoàn thành',v:'34',c:'#119251',d:'↑ 8.2%',dc:'#119251'},{l:'Nhiệm vụ đã xét duyệt',v:'18 ngày',c:'#1F1A1A',d:'↓ 8.2%',dc:'#C81B26'},{l:'Nhiệm vụ đã quyết toán',v:'92',c:'#1F1A1A',d:'↑ 8.2%',dc:'#119251'}],
+      nvRows:rows, nvEmpty:!rows.length, nvCount:rows.length, nvSize:size, nvSizeT:()=>set({nvSz:SZ[(SZ.indexOf(size)+1)%SZ.length]}), nvPages:pager(st.nvp||1,'nvp'),
+      nvExpOn:!!st.nvExp, nvExpX:st.nvExp?st.nvExp.x+'px':'0px', nvExpY:st.nvExp?st.nvExp.y+'px':'0px',
+      nvExpOpen:e=>{const r=e.currentTarget.getBoundingClientRect();set({nvExp:{x:Math.max(8,Math.min(r.right-300,window.innerWidth-308)),y:r.bottom+8}});},
+      nvExpKinds:['Xuất danh sách nhiệm vụ','Xuất danh sách cho SAP Tài chính'].map((l,i)=>({l,...radio(ek===i),pick:()=>set({nvEk:i})})),
+      nvClose:close, nvNoop:()=>{},
+      nvSecO:secO, nvSecR:secR, nvSecT:secT, nvUnit:st.nvUnit||'Phòng Nghiên cứu & Phát triển', nvUnitOpen:()=>set({nvModal:'unit',nvUq:''}),
+      nvAddHs:[['HS-2026-031','Chủ trương','RD01.02','Kết thúc','Hoàn thành'],['HS-2026-032','Xét duyệt','RD02.02','Kết thúc','Hoàn thành'],['HS-2026-033','Báo cáo định kỳ','RD03.06','B4 · Đối soát số liệu','Đang xử lý']].map(h=>({code:h[0],type:h[1],qt:h[2],step:h[3],st:h[4],bg:pc(h[4])[0],fg:pc(h[4])[1]})),
+      nvNs:{ns1:nsRows('ns1'),ns2:nsRows('ns2')}, nvNsAdd:{ns1:()=>set({nvNs:{...NS,ns1:NS.ns1.concat([{role:'',fixed:false,m:null}])}}),ns2:()=>set({nvNs:{...NS,ns2:NS.ns2.concat([{role:'',fixed:false,m:null}])}})},
+      nvSave:()=>set({nvModal:'confirm'}), nvConfirmTxt:cTxt, nvSaveOk:()=>{set({nvModal:null,nvView:'list'});window.scrollTo(0,0);},
+      nvM, nvPkCols:(st.vw||1600)>=1100?'300px minmax(0,1fr)':'minmax(0,1fr)', nvTreeName:TREE[tsel][0],
+      nvTree:TREE.map((n,i)=>({l:n[0],ml:(n[1]*20)+'px',bg:i===tsel?'#E3222F':'transparent',fg:i===tsel?'#fff':'#1F1A1A',hv:i===tsel?'#E3222F':'#F6F0F0',pick:()=>set({nvTs:i})})),
+      nvMq:st.nvMq||'', onNvMq:e=>set({nvMq:e.target.value}), nvMSize:20, nvMPages:pager(1,'nvMp'),
+      nvMems:MEM.map((m,i)=>({i,no:i+1,code:m[0],name:m[1],ini:ini(m[1]),email:m[2],phone:m[3],unit:m[4],...radio(ms===i),pick:()=>set({nvMs:i})})).filter(m=>!mq||(m.code+' '+m.name).toLowerCase().includes(mq)),
+      nvMemLogin:MEM[ms][2].split('@')[0],
+      nvMemOk:()=>{const pk=st.nvPick, m=MEM[ms]; if(pk&&pk.k==='ppl'){ if(PPL.some(p=>p[0]===m[1])){alertM('Nhân sự đã có trong nhiệm vụ',m[1]+' đã thuộc danh sách nhân sự tham gia nhiệm vụ.');return;} set({nvPpl:PPL.concat([[m[1],'Nghiên cứu viên',m[4]]]),nvModal:null}); }
+        else if(pk){const a=NS[pk.k].slice(); a[pk.i]={...a[pk.i],m:{name:m[1],title:'Nhân viên',code:m[0],unit:m[4],email:m[2],phone:m[3]}}; set({nvNs:{...NS,[pk.k]:a},nvModal:null});} else close();},
+      nvUq:st.nvUq||'', onNvUq:e=>set({nvUq:e.target.value}),
+      nvUnits:UN.map((n,i)=>({no:i+1,name:n,code:'TTCNM',parent:'Tập đoàn CN - Viễn thông Quân đội',...radio(us===i),pick:()=>set({nvUs:i})})).filter(u=>!uq||u.name.toLowerCase().includes(uq)),
+      nvUnitPick:UN[us], nvUnitOk:()=>set({nvUnit:UN[us],nvModal:null}),
+      nvTabs:TABS.map(t=>({label:t[1],badge:'',hasBadge:false,fg:tab===t[0]?'#C81B26':'#5E5454',bd:tab===t[0]?'#E3222F':'transparent',fw:tab===t[0]?600:500,onClick:()=>set({nvTab:t[0]})})),
+      tTq:tab==='tq', tTtc:tab==='ttc', tNs:tab==='ns', tHs:tab==='hs', tWbs:tab==='wbs', tSp:tab==='sp', tCp:tab==='cp', tNx:tab==='nx', tTd:tab==='td', tTl:tab==='tl',
+      nvOv:[S('Tiến độ công việc',progS,0,wDone+'/'+wTot+' công việc hoàn thành'),S('Quá hạn',String(WBa.filter(w=>w[8]==='Quá hạn').length),'#C81B26','công việc'),S('Giải ngân','8%',0,'17.0/210.0 tỷ · SAP kỳ 10/2026'),S('Sản phẩm',String(PR.length),0,'BOM '+bomAll.toFixed(1)+' triệu'),S('Hồ sơ',hsP.filter(h=>h[5]==='Hoàn thành').length+'/'+hsP.length,0,'đã hoàn thành'),S('Vấn đề mở',String(openThreads),'#2F5BD3','chủ đề trao đổi chưa giải quyết')],
+      nvMain:[X('Chủ nhiệm','Đỗ Thu Trang'),X('Đơn vị chủ trì','Phòng NC&PT'),X('Giai đoạn','Thực hiện · Đang thực hiện'),X('Thời gian','02/2026 – 03/2027'),X('Tổng dự toán','210.0 tỷ đồng'),X('Công nghệ mới','Có'),X('Đầu ra','02 mẫu module thu phát băng X; bộ tài liệu thiết kế; 01 sáng chế',1)],
+      nvSum:[X('Công nghệ mới','Có'),X('Thời gian thực hiện','02/2026 – 03/2027'),X('Kế thừa','NV-2024-07 · Module thu phát UHF'),X('Tổng dự toán','210 tỷ đồng'),X('Đầu ra','02 mẫu module thu phát băng X; bộ tài liệu thiết kế; 01 sáng chế',1)],
+      nvGen:[X('Mã tiền khả thi','TKT-007-26-K1-PTN2'),X('Mã nhiệm vụ','NV-2026-014'),X('Chủ nhiệm đề tài','Đỗ Thu Trang'),X('Đơn vị chủ trì','Phòng Nghiên cứu & Phát triển'),X('Cấp nhiệm vụ','Tập đoàn'),X('Lĩnh vực','Viễn thông'),X('Số QĐ phê duyệt chủ trương','1125/QĐ-TĐ'),X('Số QĐ phê duyệt','—')],
+      nvPeople:PPL.map((p,i)=>({no:i+1,name:p[0],ini:ini(p[0]),role:p[1],unit:p[2],canDel:i>0,edit:()=>set({nvModal:'member',nvPick:{k:'ppl'},nvMs:1,nvMq:p[0]}),del:()=>alertM('Xóa nhân sự?','Xóa '+p[0]+' khỏi danh sách nhân sự tham gia nhiệm vụ. Công việc chưa hoàn thành của người này cần được chuyển người nhận trước.',()=>set({nvPpl:PPL.filter((_,j)=>j!==i),nvModal:null}),'Xóa')})),
+      nvPplAdd:()=>set({nvModal:'member',nvPick:{k:'ppl'},nvMs:1,nvMq:''}),
+      nvPGrid:(st.nvPv||'grid')==='grid', nvPList:st.nvPv==='list', nvPvG:()=>set({nvPv:'grid'}), nvPvL:()=>set({nvPv:'list'}), nvIcGrid:ic('category',16), nvIcList:ic('task',16), nvPgBg:st.nvPv!=='list'?'#fff':'transparent', nvPgFg:st.nvPv!=='list'?'#C81B26':'#8A7F7F', nvPlBg:st.nvPv==='list'?'#fff':'transparent', nvPlFg:st.nvPv==='list'?'#C81B26':'#8A7F7F',
+      nvMgr:[{l:'Trợ lý đề tài (PA)',v:'Lê Thị Hồng Nhung',h:'Chọn người, không nhập tay · giới hạn: Người thuộc Phòng NC&PT'},{l:'Thư ký dự án',v:'Phạm Quốc Bảo',h:'Chọn người, không nhập tay · giới hạn: Người thuộc đơn vị chủ trì'},{l:'Chuyên quản KHCN',v:'Trần Thu Hà',h:'Chọn người, không nhập tay · giới hạn: Chuyên quản phụ trách Khối 1'}],
+      nvHsList:hsP.map((h,i)=>({no:i+1,code:h[0],type:h[1],qt:h[2],step:h[3],date:h[4],st:h[5],bg:pc(h[5])[0],fg:pc(h[5])[1]})),
+      nvHsMenuOn:!!st.nvHsMenu, nvHsMenuX:st.nvHsMenu?st.nvHsMenu.x+'px':'0px', nvHsMenuY:st.nvHsMenu?st.nvHsMenu.y+'px':'0px',
+      nvHsMenuOpen:e=>{const r=e.currentTarget.getBoundingClientRect();set({nvHsMenu:{x:Math.max(8,Math.min(r.right-340,window.innerWidth-348)),y:r.bottom+8}});}, nvHsTypes:hsTypes,
+      nvWbs:wbs, nvWEmpty:!wbs.length, nvWq:st.nvWq||'', onNvWq:e=>set({nvWq:e.target.value}), nvProg:progS, nvProgW:prog+'%', nvProgTip:wDone+' / '+wTot+' công việc Hoàn thành',
+      nvWAddRoot:()=>openW(null), nvWMenuOn:!!st.nvWMenu, nvWMenuX:st.nvWMenu?st.nvWMenu.x+'px':'0px', nvWMenuY:st.nvWMenu?st.nvWMenu.y+'px':'0px',
+      nvWMenuAdd:()=>openW(st.nvWMenu&&st.nvWMenu.id),
+      nvWMenuDel:()=>{const id=st.nvWMenu&&st.nvWMenu.id, w=WBa.find(x=>x[0]===id); if(!w) return close();
+        if(WBa.some(x=>x[2]===id)) alertM('Không thể xóa công việc','Công việc "'+w[3]+' '+w[4]+'" đang có công việc con. Xóa hoặc chuyển các công việc con trước.');
+        else alertM('Xóa công việc?','Xóa công việc "'+w[3]+' '+w[4]+'". Công việc sẽ được thu hồi khỏi "Việc của tôi" của người nhận.',()=>set({nvWDel:{...wdel,[id]:true},nvModal:null}),'Xóa');},
+      nvWT:{title:WT.title||'',code:WT.code||'',parent:WT.pname||''}, nvWF:WF, nvWE:WE, nvWOn:wOn, nvWWarn:st.nvWWarn||'', nvWNoWarn:!st.nvWWarn, nvWSave:()=>wSave(false), nvWForce:()=>wSave(true),
+      nvImportOpen:()=>set({nvModal:'import',nvImpK:'wbs'}), nvBomImport:()=>set({nvModal:'import',nvImpK:'bom'}), nvImpTpl:st.nvImpK==='bom'?'File mẫu import BOM':'File mẫu import công việc',
+      nvImportRun:()=>set({nvModal:'importRes'}),
+      nvIr:IR.map((r,i)=>({no:i+1,res:r[0],err:r[1],line:r[2],code:r[3],from:r[4],to:r[5],bg:r[0]==='Lỗi'?'#FDECEC':'#E8F6EE',fg:r[0]==='Lỗi'?'#C81B26':'#119251'})),
+      nvIrTotal:IR.length, nvIrOk:IR.length-irErr, nvIrErr:irErr, nvIrMsg:irErr?'Còn '+irErr+' dòng lỗi. Sửa file và nhập lại; hệ thống chỉ ghi khi toàn bộ dữ liệu hợp lệ.':'', nvIrOp:irErr?0.45:1, nvIrOkFn:irErr?()=>{}:close,
+      nvSpCols:wide?'340px minmax(0,1fr)':'minmax(0,1fr)',
+      nvProds:PR.map((p,i)=>({name:p.name,type:KD[p.k][1],tBg:KD[p.k][2],tFg:KD[p.k][3],meta:p.code+' · '+p.qty+' · '+p.bom.length+' dòng BOM',bg:i===psel?'#FDECEC':'#fff',bl:i===psel?'#E3222F':'transparent',pick:()=>set({nvPs:i})})),
+      nvP:P0?{codeTrl:P0.code+(P0.trl?' · '+P0.trl:''),name:P0.name,info:[X('Số lượng',P0.qty),X('Người phụ trách',P0.owner),X('Trạng thái','Đang thực hiện'),X('Chỉ tiêu kỹ thuật chính',P0.spec,1)],bomSum:P0.bom.length+' dòng · tổng chi phí vật tư '+tot.toFixed(1)+' triệu đồng',bom:P0.bom.map((b,i)=>({no:i+1,code:b[0],name:b[1],u:b[2],q:b[3],p:fx(b[4]),t:(b[3]*b[4]).toFixed(1)})),noBom:!P0.bom.length,
+        edit:()=>P0.bom.length?alertM('Sản phẩm đã khai báo BOM','Sản phẩm "'+P0.name+'" đã có '+P0.bom.length+' dòng BOM. Thay đổi thông tin có thể ảnh hưởng dữ liệu BOM liên quan. Bạn có muốn tiếp tục chỉnh sửa?',close,'Tiếp tục'):null,
+        del:()=>P0.bom.length?alertM('Không thể xóa sản phẩm','Không thể xóa sản phẩm vì đang có BOM hoặc dữ liệu liên quan.'):alertM('Xóa sản phẩm?','Xóa sản phẩm "'+P0.name+'" khỏi nhiệm vụ.',()=>set({nvPDel:{...pdel,[P0.code]:true},nvPs:0,nvModal:null}),'Xóa')}:{info:[],bom:[],noBom:true},
+      nvProdOpen:()=>set({nvModal:'product',nvPdStep:1,nvPdK:null,nvPd:pdInit,nvPdE:{}}),
+      nvPdSteps:[['1','Xem 3 hình thức'],['2','Chọn và nhập sản phẩm'],['3','Khai báo đã lưu']].map((s,i)=>{const n=i+1, on=n<=pdStep;return {n:s[0],l:s[1],bg:on?'#E3222F':'#F3EDED',fg:on?'#fff':'#7A6F6F',fw:n===pdStep?600:400,tc:n===pdStep?'#1F1A1A':'#7A6F6F',arrow:i<2};}),
+      nvPd1:pdStep===1, nvPd2:pdStep===2, nvPd3:pdStep===3,
+      nvPdKinds:KD.map((k,i)=>{const on=pdK===i, n=PR.filter(p=>p.k===i).length;return {no:k[0],name:k[1],desc:k[4],ex:k[5],tBg:k[2],tFg:k[3],cnt:n+' sản phẩm trong nhiệm vụ',bd:on?'2px solid #E3222F':'1px solid #EDE7E7',bg:on?'#FDECEC':'#fff',pick:()=>set({nvPdK:i})};}),
+      nvPdNextOp:pdK==null?0.45:1, nvPdNext:()=>{if(pdK!=null) set({nvPdStep:2});},
+      nvPdK:pdK==null?{name:'',tBg:'#fff',tFg:'#fff'}:{name:KD[pdK][1],tBg:KD[pdK][2],tFg:KD[pdK][3]},
+      nvPd:{...pdInit,...PDF}, nvPdOn:pdOn, nvPdE:PDE, nvPdBack:()=>set({nvPdStep:1}), nvPdSave:pdSave,
+      nvPdSaved:last?{name:last.name,code:last.code,info:[X('Hình thức sản phẩm',KD[last.k][1]),X('Nhiệm vụ',last.task),X('Người phụ trách',last.owner),X('Số lượng',last.qty),X('Trạng thái','Đang thực hiện'),X('Hồ sơ Mật',last.sec),X('Loại kết quả',last.kind2),X('Phiên bản, tình trạng ban hành',last.ver)]}:{info:[]},
+      nvPdAgain:()=>set({nvPdStep:1,nvPdK:null,nvPd:pdInit,nvPdE:{}}), nvPdOpenTab:()=>set({nvModal:null,nvTab:'sp',nvPs:PR.length-1}), nvPdList:close,
+      nvCpS:[S('Dự toán (tỷ)','210.0'),S('Đã phân bổ (tỷ)','210.0'),S('Đã chi (tỷ)','17.0'),S('Còn lại (tỷ)','193.0'),S('Tỷ lệ chi','8%')],
+      nvCpBars:[['Nhân công',48.5,12.4],['Mua sắm',62,0],['Thuê khoán',35,3.5],['Thiết bị',38,0],['Khác',26.5,1.1]].map(c=>({l:c[0]+' · phân bổ '+c[1]+' · chi '+c[2],a:(c[1]/62*100)+'%',s:(c[2]/62*100)+'%'})),
+      nvCpRows:[['Nhân công nghiên cứu','Nhân công',48.5,12.4],['Linh kiện GaN và bo mạch','Mua sắm',62,0],['Thuê đo kiểm 400–512 MHz','Thuê khoán',14,0],['Thuê khoán chuyên gia','Thuê khoán',21,3.5],['Thiết bị đo kiểm','Thiết bị',38,0],['Chi phí khác','Khác',6.5,1.1],['Dự phòng','Khác',20,0]].map(c=>({n:c[0],t:c[1],a:c[2],s:c[3]})),
+      nvNxS:[S('Tổng lượt nhận xét','95'),S('Đồng ý, đạt','94','#119251'),S('Trả lại, yêu cầu sửa','1','#C81B26'),S('Người tham gia','12'),S('Có nội dung ghi chú','53')],
+      nvRev:REV.map(r=>({name:r[0],ini:ini(r[0]),role:r[1],n:r[2],back:r[3],last:r[4],bg:cP[r[0]]?'#FFF4F4':'transparent',pick:togP(r[0])})),
+      nvHsr:[['HS-2026-032','Xét duyệt',58,0],['HS-2026-031','Chủ trương',37,1]].map(r=>({code:r[0],type:r[1],n:r[2],back:r[3],bg:cH[r[0]]?'#FFF4F4':'transparent',pick:togH(r[0])})),
+      nvChipP:[chip('Tất cả',!anyP,()=>set({nvCfP:{}}))].concat(REV.map(r=>chip(r[0],!!cP[r[0]],togP(r[0])))),
+      nvChipH:[chip('Tất cả',!anyH,()=>set({nvCfH:{}}))].concat(['HS-2026-032','HS-2026-031'].map(h=>chip(h,!!cH[h],togH(h)))),
+      nvCFrom:st.nvCFrom||'', nvCTo:st.nvCTo||'', nvCq:st.nvCq||'', onNvCFrom:e=>set({nvCFrom:e.target.value}), onNvCTo:e=>set({nvCTo:e.target.value}), onNvCq:e=>set({nvCq:e.target.value}),
+      nvCReset:()=>set({nvCfP:{},nvCfH:{},nvCFrom:'',nvCTo:'',nvCq:''}),
+      nvCmts:cms.map((c,i)=>({no:i+1,hs:c[0],topic:c[1]||'—',who:c[2],ini:ini(c[2]),res:c[3],bg:pc(c[3])[0],fg:pc(c[3])[1],txt:c[4],date:c[5]})), nvCmtEmpty:!cms.length,
+      nvTChips:['Tất cả mục','Thông tin chung','Tờ trình','Khái toán kinh phí','Thuyết minh'].map(l=>chip(l,tf===l,()=>set({nvTf:l}))),
+      nvThreads:thr.map(t=>({...t,bg:t.i===tsl?'#FDECEC':'#fff',bl:t.i===tsl?'#E3222F':'transparent',pick:()=>set({nvTsel:t.i,nvMsg:''})})), nvTEmpty:!thr.length,
+      nvT:T0, nvMsg:st.nvMsg||'', onNvMsg:e=>set({nvMsg:e.target.value}), nvTLocked:!!tlk[tsl], nvTOpen:!tlk[tsl],
+      nvLockLabel:tlk[tsl]?'Mở khóa':'Khóa', nvLock:()=>set({nvTl:{...tlk,[tsl]:!tlk[tsl]}}),
+      nvResolveLabel:T0.st==='Đã giải quyết'?'Mở lại':'Đã giải quyết', nvResolve:()=>set({nvTst:{...tst,[tsl]:T0.st==='Đã giải quyết'?'Đang xử lý':'Đã giải quyết'}}),
+      nvFwd:st.nvFwd||'Nguyễn Huy An – PM', onNvFwd:e=>set({nvFwd:e.target.value}),
+      nvSend:()=>{const t=(st.nvMsg||'').trim(); if(!t||tlk[tsl]) return; set({nvTx:{...tex,[tsl]:(tex[tsl]||[]).concat([['Đỗ Thu Trang · Chủ nhiệm đề tài',t,1]])},nvMsg:'',nvTst:T0.st==='Chưa xử lý'?{...tst,[tsl]:'Đang xử lý'}:tst});},
+      nvDocs:DOCS.map((d,i)=>({no:i+1,name:d[0],hs:d[1],date:d[2],dl:()=>{}})),
+      nvOut:[['QĐ phê duyệt chủ trương – Số 1125/QĐ-TĐ','Mật','HS-2026-031','10/12/2026']].map((d,i)=>({no:i+1,name:d[0],sec:d[1],bg:pc(d[1])[0],fg:pc(d[1])[1],hs:d[2],date:d[3],dl:()=>{}})),
+      nvUpOpen:()=>set({nvModal:'upload',nvUpName:'',nvUpErr:''}), nvUpName:st.nvUpName||'', onNvUpName:e=>set({nvUpName:e.target.value,nvUpErr:''}), nvUpErr:st.nvUpErr||'',
+      nvUpOk:()=>{const n=(st.nvUpName||'').trim(); if(!n){set({nvUpErr:'Vui lòng nhập tên văn bản và chọn tệp.'});return;} if(!/\.(pdf|xlsx|xls|docx)$/i.test(n)){set({nvUpErr:'Định dạng tệp không được hỗ trợ. Vui lòng chọn tệp thuộc các định dạng: .pdf, .xlsx, .xls, .docx.'});return;}
+        set({nvDocsAdd:(st.nvDocsAdd||[]).concat([[n,'HS-2026-032','17/11/2026']]),nvModal:null});},
+      nvAl:{t:AL.t||'',d:AL.d||'',hasOk:!!AL.ok,noOk:!AL.ok,ok:AL.ok||close,okL:AL.okL||'Đồng ý'}
+    };
+  }
+  colsCfg(key,defs,extra){
+    const st=this.state, LS='qtkhcn_cols_'+key, keys=defs.map(d=>d.k), D=k=>defs.find(x=>x.k===k);
+    let cfg=st['cols_'+key]; if(!cfg){try{cfg=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){cfg=null;}}
+    const order=((cfg&&cfg.order)||[]).filter(k=>keys.includes(k)); keys.forEach(k=>{if(!order.includes(k))order.push(k);});
+    const lk=keys.filter(k=>D(k).lock); const ord=lk.concat(order.filter(k=>!D(k).lock)), hid=(cfg&&cfg.hid)||{};
+    const save=c=>{this.setState({['cols_'+key]:c});try{localStorage.setItem(LS,JSON.stringify(c));}catch(e){}};
+    const out={}, grid=[]; let mw=0;
+    ord.forEach((k,i)=>{const d=D(k), hd=!d.lock&&!!hid[k]; out[k]={o:i,d:hd?'none':'block',df:hd?'none':'flex',dif:hd?'none':'inline-flex',dg:hd?'none':'grid'}; if(!hd){grid.push(d.w);mw+=d.mw||parseInt(d.w,10)||120;}});
+    out.grid=grid.join(' '); out.minW=(mw+(extra?extra(grid.length):0))+'px'; out.ic=this.ic('columns',20); out.openPanel=()=>this.setState({colPanel:key,colDrag:null,colOver:null});
+    const drag=st.colDrag, over=st.colOver, vis=ord.filter(k=>D(k).lock||!hid[k]).length;
+    const items=ord.map((k,i)=>{const d=D(k), on=d.lock||!hid[k], tgt=drag!=null&&over===i&&drag!==i&&!d.lock;
+      return {l:d.l,lock:!!d.lock,fg:on?'#1F1A1A':'#8A7F7F',tk:on?this.ic('tick',14):null,ckBg:on?(d.lock?'#B8ADAD':'#E3222F'):'#fff',ckBd:on?(d.lock?'#B8ADAD':'#E3222F'):'#CFC5C5',ckOp:1,
+        bg:tgt?'#FDECEC':'#fff',bd:tgt?'#E3222F':'#EDE7E7',op:drag===i?0.45:1,cur:d.lock?'default':'grab',drag:d.lock?'false':'true',grip:this.ic('grip',16),gc:d.lock?'#E2DADA':'#9A8F8F',
+        tog:()=>{if(d.lock)return; const nh={...hid}; if(on)nh[k]=true; else delete nh[k]; save({order:ord,hid:nh});},
+        ds:e=>{if(d.lock){e.preventDefault();return;} e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',k);}catch(_){} this.setState({colDrag:i});},
+        dov:e=>{e.preventDefault(); if(this.state.colOver!==i)this.setState({colOver:i});},
+        drop:e=>{e.preventDefault(); const f=this.state.colDrag; this.setState({colDrag:null,colOver:null}); if(f==null||f===i||d.lock)return; const o=ord.slice(); const [x]=o.splice(f,1); o.splice(i,0,x); save({order:o,hid});},
+        dend:()=>this.setState({colDrag:null,colOver:null})};});
+    const panel={open:st.colPanel===key,items,count:'Hiển thị '+vis+'/'+ord.length+' cột',xIc:this.ic('plus',20,45),
+      showAll:()=>save({order:ord,hid:{}}), reset:()=>save({order:keys,hid:{}}), close:()=>this.setState({colPanel:null,colDrag:null,colOver:null})};
+    return {cfg:out,panel};
+  }
+  hsVals(ic){
+    const st=this.state, q=(st.hsq||'').trim().toLowerCase(), adv=!!st.hsAdv;
+    const D=[['Dự thảo','Nghiên cứu, chế tạo module thu phát VHF băng thông rộng','Chủ trương'],['Hoàn thành','Thiết kế mạch điều khiển nguồn công suất cao tần','Chủ trương'],['Hoàn thành','Phân tích yêu cầu kỹ thuật hệ thống radar giám sát','Chủ trương'],['Dự thảo','Xây dựng phần mềm nhúng điều khiển cảm biến IoT','Chủ trương'],['Hoàn thành','Thử nghiệm và đánh giá hiệu năng anten đa phân cực','Chủ trương'],['Hoàn thành','Tối ưu hóa thuật toán xử lý tín hiệu số DSP','Chủ trương'],['Đang xử lý','Lập báo cáo kết quả thử nghiệm mô hình mô phỏng','Xét duyệt'],['Đang xử lý','Nghiệm thu sản phẩm module truyền thông quân sự','Xét duyệt'],['Hoàn thành','Khảo sát thực địa và đo đạc phổ tần số vô tuyến','Xét duyệt'],['Đang xử lý','Biên soạn tài liệu hướng dẫn vận hành thiết bị','Xét duyệt'],['Đang xử lý','Phát triển giao diện giám sát hệ thống SCADA','Xét duyệt'],['Đang xử lý','Đào tạo chuyển giao công nghệ cho đơn vị sử dụng','Xét duyệt']];
+    const SP={'Dự thảo':['#F1EDED','#5E5454','#9A8F8F'],'Hoàn thành':['#E6F5EC','#0E7A43','#119251'],'Đang xử lý':['#E9F0FE','#1446B0','#1F65EE']};
+    const ks=Object.keys(NV);
+    let rows=D.map((x,i)=>({no:i+1,st:x[0],stBg:SP[x[0]][0],stFg:SP[x[0]][1],stDot:SP[x[0]][2],hs:'HS-2026-'+String(18+i).padStart(3,'0'),nv:CODE(ks[i%ks.length]),name:x[1],type:x[2],canDel:x[0]==='Dự thảo',noDel:x[0]!=='Dự thảo'}));
+    if(q) rows=rows.filter(o=>(o.hs+' '+o.nv+' '+o.name).toLowerCase().includes(q));
+    const fs='Tất cả', base=rows; if(fs!=='Tất cả') rows=rows.filter(o=>o.st===fs);
+    const hsChips=['Tất cả','Dự thảo','Đang xử lý','Hoàn thành'].map(l=>{const on=fs===l;return {l,n:l==='Tất cả'?base.length:base.filter(o=>o.st===l).length,...(()=>{const c=l==='Tất cả'?['#FDECEC','#C81B26','#E3222F']:SP[l];return {dot:c[2],bg:c[0],fg:c[1],bd:on?c[2]:c[0],nBg:'#fff',nFg:c[1]};})(),pick:()=>this.setState({hsf:l})};});
+    const pg=st.hsp||1;
+    return {hsChips, hsRows:rows, hsEmpty:!rows.length, hsq:st.hsq||'', onHsq:e=>this.setState({hsq:e.target.value}), hsAdv:adv, hsSimple:!adv, hsAdvLabel:adv?'Ẩn tìm kiếm nâng cao':'Tìm kiếm nâng cao', hsToggle:()=>this.setState(s=>({hsAdv:!s.hsAdv})),
+      hsReset:()=>this.setState({hsq:''}), I_edit:ic('edit',18), I_trash:ic('trash',18), I_search:ic('search',18), I_plus:ic('plus',18),
+      hsFields:[['Mã hồ sơ',0],['Mã nhiệm vụ',0],['Tên hồ sơ',0],['Loại hồ sơ',1],['Cấp nhiệm vụ',1],['Quy trình',1],['Trạng thái',1]].map(([l,s])=>({l,isSel:!!s,isInp:!s})),
+      hsPages:['1','2','3','4','...','99'].map(p=>({p,bg:String(pg)===p?'#FDECEC':'transparent',fg:String(pg)===p?'#C81B26':'#5E5454',bd:String(pg)===p?'#F5C7CB':'transparent',go:p==='...'?()=>{}:()=>this.setState({hsp:+p})}))};
+  }
+  workVals(R,codes){
+    const st=this.state, tab=st.qtab||'open', qq=st.qq||'', tq=st.tq||'';
+    const PILL={ok:['Đúng hạn','#E8F6EE','#119251'],late:['Quá hạn','#FDECEC','#C81B26']};
+    const p2=n=>String(n).padStart(2,'0'), NOW=new Date(2026,10,11,10,30,0), HOL=['2026-01-01','2026-04-30','2026-05-01','2026-09-01','2026-09-02'];
+    const isoD=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()), isWD=d=>d.getDay()%6!==0&&!HOL.includes(isoD(d));
+    const norm=d=>{const t=new Date(d);for(let g=0;g<30;g++){ if(!isWD(t)){t.setDate(t.getDate()+1);t.setHours(8,0,0,0);continue;} const mm=t.getHours()*60+t.getMinutes(); if(mm<480) t.setHours(8,0,0,0); else if(mm>=720&&mm<810) t.setHours(13,30,0,0); else if(mm>=1020){t.setDate(t.getDate()+1);t.setHours(8,0,0,0);continue;} break;} return t;};
+    const addWD=(d,n)=>{const t=new Date(d);let k=0;while(k<n){t.setDate(t.getDate()+1);if(isWD(t))k++;}return t;};
+    const P=s=>{if(!s) return null;const [dd,tt]=s.split(' ');const [D,M,Y]=dd.split('/').map(Number);const [hh,mi,ss]=(tt||'0:0:0').split(':').map(Number);return new Date(Y,M-1,D,hh,mi,ss||0);};
+    const fD=d=>d?p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear():'-', fT=d=>d?p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds()):'';
+    const r3=x=>Math.round(x*1000)/1000;
+    // [nv, tên việc, bước, bướcSố, đến, giao, nhận, SLA, xử lý, loại(''|'huy'|'arch'), tạm dừng (ngày), nhóm]
+    const T=[['016','Gia hạn nhiệm vụ thêm 2 tháng','Phê duyệt đề xuất gia hạn',4,'06/11/2026','06/11/2026 14:00:00','07/11/2026',3,null,'',0,0],
+      ['021','Điều chỉnh dự toán','Thẩm định tài chính',3,'04/11/2026','04/11/2026 09:15:20','04/11/2026',2,null,'',0,0],
+      ['013','Chuyển giai đoạn thực hiện','Phê duyệt chuyển giai đoạn',6,'10/11/2026','10/11/2026 17:40:00','11/11/2026',5,null,'',0,0],
+      ['025','Đề xuất nhiệm vụ mới','Xét duyệt hồ sơ đăng ký',1,'09/11/2026','09/11/2026 07:30:00',null,4,null,'',0,1],
+      ['024','Duyệt kế hoạch giải ngân','Rà soát kế hoạch giải ngân',2,'11/11/2026',null,null,2,null,'',0,0],
+      ['018','Phê duyệt nghiệm thu','Ký duyệt biên bản nghiệm thu',9,'05/11/2026','05/11/2026 13:00:00','05/11/2026',2,null,'',2,0],
+      ['014','Rà soát hồ sơ thuyết minh','Rà soát, góp ý thuyết minh',2,'30/10/2026','30/10/2026 09:00:00','30/10/2026',3,'03/11/2026 10:20:15','',0,0],
+      ['019','Thẩm định dự toán','Thẩm định dự toán chi tiết',3,'26/10/2026','26/10/2026 14:00:00','27/10/2026',2,'30/10/2026 16:05:00','',0,0],
+      ['027','Ký VOffice quyết định giao nhiệm vụ','Ký số VOffice',5,'09/11/2026','09/11/2026 10:00:00','09/11/2026',1,'10/11/2026 10:00:00','',0,0],
+      ['023','Góp ý thuyết minh','Góp ý chuyên quản mua sắm',2,'02/11/2026','02/11/2026 08:30:00','02/11/2026',3,'04/11/2026 11:00:00','huy',0,0],
+      ['031','Cập nhật tiến độ quý','Báo cáo tiến độ định kỳ',7,'20/10/2026','20/10/2026 09:00:00','21/10/2026',5,null,'arch',0,0]];
+    const all=T.map((x,i)=>{const giao=P(x[5]), xl=P(x[8]), han=giao?addWD(norm(giao),x[7]+x[10]):null;
+      const done=!!xl, ref=done?xl:NOW, v=han?r3((han-ref)/864e5):null, late=v!=null&&v<0;
+      let tp='-'; if(v!=null){ if(done){const n=Math.round(Math.abs(v)); tp=n===0?'Đúng hạn':v>0?'Sớm '+n+' ngày':'Trễ '+n+' ngày';} else tp=(v>=0?'+':'-')+Math.abs(v).toFixed(3);}
+      const tags=[]; if(x[9]==='huy') tags.push({t:'Nhánh BPMN bị hủy',bg:'#F3EDED',fg:'#5E5454'}); if(x[9]==='arch') tags.push({t:'Nhiệm vụ đã dừng',bg:'#F3EDED',fg:'#5E5454'}); if(x[10]) tags.push({t:'Tiếp tục sau tạm dừng '+x[10]+' ngày',bg:'#FFF4D6',fg:'#8A5A00'}); if(x[11]) tags.push({t:'Giao nhóm',bg:'#E9F0FE',fg:'#1446B0'});
+      return {i,nv:x[0],code:CODE(x[0]),title:x[1],sub:x[2],step:'Bước '+x[3]+'/12',den:x[4],giaoD:fD(giao),giaoT:fT(giao),nhan:x[6]||'-',hanD:fD(han),hanT:fT(han),xlD:fD(xl),xlT:fT(xl),
+        done,kind:x[9],late,tp,tpC:late?'#C81B26':v==null?'#8A7F7F':'#119251',warn:done&&late,tags,hasTags:!!tags.length};});
+    const open=all.filter(o=>!o.done&&o.kind!=='arch'), doneS=all.filter(o=>o.done), arch=all.filter(o=>o.kind==='arch');
+    const statL=all.filter(o=>o.kind!=='huy'&&o.kind!=='arch'), late=statL.filter(o=>o.late).length, onT=statL.length-late;
+    let list=tab==='open'?open:tab==='done'?doneS:arch;
+    const q=qq.trim().toLowerCase(); if(q) list=list.filter(o=>(o.title+' '+o.sub+' '+o.code).toLowerCase().includes(q));
+    const wIc=this.ic('warning',14);
+    const qRows=list.map((o,k)=>{const p=PILL[o.late?'late':'ok'];return {...o,no:k+1,pill:p[0],pBg:p[1],pFg:p[2],wIc,open:()=>{this.setState({qd:o.i});window.scrollTo(0,0);}};});
+    const dt=st.qd!=null?all[st.qd]:null, dN=dt?NV[dt.nv].n:'';
+    const DST=[['Khởi tạo hồ sơ',1,'PM - trangdt75 - 03/08/2026 09:07'],['Khởi tạo luồng xét duyệt cấp Tập đoàn RD02.02',1,'PM - trangdt75 - 03/08/2026 10:14'],['Xây dựng dự thảo HS đề nghị xét duyệt (HSXD dự thảo 1)',1,'PM - trangdt75 - 03/08/2026 10:14',1],['Rà soát tính đầy đủ của HSXD dự thảo 1 (Lần 1)',1,'PM - trangdt75 - 03/08/2026 10:14'],['Lấy ý kiến đơn vị chủ trì',1,'PM - trangdt75 - 03/08/2026 10:14'],['Tổng hợp ý kiến đơn vị chủ trì',1,'PM - trangdt75 - 03/08/2026 10:14'],['Thẩm định chuyên môn HSXD dự thảo 1',1,'PM - trangdt75 - 03/08/2026 10:14'],['Hoàn chỉnh HSXD dự thảo 2',1,'PM - trangdt75 - 03/08/2026 10:14'],['Thẩm định thuyết minh khoa học',0,'']];
+    const dDocs=Array.from({length:11},(_,i)=>({no:i+1,name:dN,date:'30/07/2026 00:00:00'}));
+    const detail={dCode:dt?dt.code:'',dTitle:dt?dt.title:'',dBack:()=>this.setState({qd:null}),
+      dInfo:[['Mã hồ sơ','HS2026-001'],['Tên hồ sơ',dN],['Loại hồ sơ','Xét duyệt'],['Quy trình','RD02.01 - Xét duyệt NV KHCN cấp cơ sở'],['Mã nhiệm vụ',dt?dt.code:''],['Tên nhiệm vụ',dN],['Cấp nhiệm vụ','Tập đoàn'],['Đơn vị chủ trì','TT Nghiên cứu Tác chiến ĐT'],['Chủ nhiệm đề tài','GS.TS Trần Văn Nghĩa'],['Tổng dự toán','1.000.000.000'],['Thời gian thực hiện','02/2026 - 08/2027'],['Lĩnh vực','Viễn thông']].map(([l,v])=>({l,v})),
+      dSteps:DST.map((s,i)=>({label:(i+1)+'. '+s[0],st:s[1]?'Hoàn thành':'Chưa xử lý',sBg:s[1]?'#E8F6EE':'#F3EDED',sFg:s[1]?'#119251':'#7A6F6F',by:s[2],hasBy:!!s[2],note:!!s[3],dot:s[1]?'#119251':'#C9BFBF',dotBd:s[1]?'#119251':'#C9BFBF',lineOn:i<DST.length-1,lineC:s[1]?'#BFE5CF':'#EDE5E5'})),
+      dDocs, dOut:dDocs};
+
+    const TTH={'Thực hiện':'Đang thực hiện','Xét duyệt':'Đang xét duyệt','Nghiệm thu':'Đang nghiệm thu','Quyết toán':'Đang quyết toán'};
+    const ord={late:0,blocked:1,pend:2,ok:3};
+    let ts=codes.map(c=>[c,NV[c]]).sort((a,b)=>(ord[a[1].st]??3)-(ord[b[1].st]??3));
+    const run=ts.filter(t=>t[1].ph==='Thực hiện').length, wn=ts.filter(t=>warn(t[1])).length;
+    const tqq=tq.trim().toLowerCase(); if(tqq) ts=ts.filter(([c,v])=>(v.n+' '+CODE(c).toLowerCase()+' '+v.pm).toLowerCase().includes(tqq));
+    const tRows=ts.map(([c,v],i)=>{const lt=v.st==='late';const p=lt?['Trễ hạn','#FDECEC','#C81B26']:v.ph==='Thực hiện'?[TTH[v.ph],'#E8F6EE','#119251']:[TTH[v.ph]||v.ph,'#FFF6DD','#9A6B00'];
+      return {no:i+1,pill:p[0],pBg:p[1],pFg:p[2],code:CODE(c),n:v.n,pm:v.pm,unit:v.unit,ph:v.ph,pr:v.pr+'%',prW:v.pr+'%',prC:lt?'#E3222F':'#119251',dbtm:v.db+'% / '+v.tm+'%',warn:!!warn(v),due:v.due};});
+    const tabs=[['open','Chưa hoàn thành'],['done','Đã hoàn thành'],['arch','Lưu trữ']];
+    const CC=this.colsCfg('q',[{k:'no',l:'STT',w:'44px',lock:1},{k:'st',l:'Trạng thái',w:'104px'},{k:'code',l:'Mã nhiệm vụ',w:'150px'},{k:'title',l:'Tên việc',w:'minmax(180px,1.3fr)',mw:180},{k:'step',l:'Bước cần xử lý',w:'minmax(200px,1.4fr)',mw:200},{k:'den',l:'Ngày đến',w:'96px'},{k:'giao',l:'Ngày giao việc',w:'96px'},{k:'nhan',l:'Ngày nhận việc',w:'96px'},{k:'han',l:'Hạn xử lý',w:'96px'},{k:'xl',l:'Ngày xử lý',w:'96px'},{k:'tp',l:'Thời gian (ngày)',w:'120px'}],n=>14*(n-1)+24);
+    return {
+      qC:CC.cfg, qCP:CC.panel, qKpis:[{l:'Tổng số việc',v:open.length+doneS.length,c:'#1F1A1A'},{l:'Việc đã hoàn thành',v:doneS.length,c:'#119251'},{l:'Việc chưa hoàn thành',v:open.length,c:'#1F1A1A'},{l:'Việc quá hạn',v:late,c:late?'#C81B26':'#1F1A1A'},{l:'Tỉ lệ đúng hạn (SLA)',v:Math.round(onT/(statL.length||1)*100)+'%',c:'#119251'}],
+      qTabs:tabs.map(t=>({label:t[1]+' ('+(t[0]==='open'?open:t[0]==='done'?doneS:arch).length+')',fg:tab===t[0]?'#C81B26':'#5E5454',bd:tab===t[0]?'#E3222F':'transparent',onClick:()=>this.setState({qtab:t[0]})})),
+      qRows, qEmpty:!qRows.length, qEmptyT:tab==='arch'?'Chưa có việc lưu trữ':'Không có việc phù hợp', qEmptyD:tab==='arch'?'Việc chưa hoàn thành của hồ sơ/nhiệm vụ bị dừng sẽ hiển thị ở đây.':'Thử bỏ bớt điều kiện tìm kiếm.',
+      qq, onQq:e=>this.setState({qq:e.target.value}), tq, onTq:e=>this.setState({tq:e.target.value}),
+      tKpis:[{l:'Tổng số nhiệm vụ',v:codes.length,c:'#1F1A1A'},{l:'Nhiệm vụ đang thực hiện',v:run,c:'#119251'},{l:'Đang xét duyệt, nghiệm thu, quyết toán',v:codes.length-run,c:'#9A6B00'},{l:'Giải ngân chưa tương xứng',v:wn,c:'#C81B26'},{l:'Nhiệm vụ đã quyết toán',v:Math.round(codes.length*0.45),c:'#1F1A1A'}],
+      tRows, tCount:tRows.length+' nhiệm vụ', ...detail, dCols:(st.vw||1600)-(st.collapsed?64:284)>=1100?'minmax(280px,340px) minmax(0,1fr)':'minmax(0,1fr)'
+    };
+  }
+  renderVals() {
+    const ic=(k,s,rot)=>this.ic(k,s,rot);
+    const I={}; Object.keys(ICON_MAP).forEach(k=>I[k]=ic(k,20)); I.downSm=ic("down",16); I.export=ic("export",18); I.refresh=ic("refresh",16); I.left=ic("chev",16,90); I.right=ic("chev",16,-90); I.tick=ic("tick",16);
+    const st=this.state, A=st.ready, R=ROLES[st.role], F=st.af, D=st.f;
+    const so=R.scopes[F.scope], K=SCOPES[so[1]], sf=so[2], per=PER[F.per], pf=F.per==='tuy'?Math.max(.04,rDaysN(F.from,F.to)/30):per[1]*(1-F.time*0.06);
+    const S=n=>Math.max(0,Math.round(n*sf)), SP=n=>Math.max(0,Math.round(n*sf*pf));
+    const periodLabel=F.per==='tuy'?isoVN(F.from)+' – '+isoVN(F.to):(F.pv||per[0]+' '+per[2][F.time]);
+    // rows
+    let codes=so[4]?SCOPES.org.rows.filter(c=>NV[c].unit===so[4]):sf<1&&so[1]==='tt'?K.rows.slice(0,Math.max(2,Math.round(K.rows.length*sf*1.6))):sf<1?K.rows.slice(0,Math.max(3,Math.round(K.rows.length*sf*1.3))):K.rows;
+    if(F.loai) codes=codes.filter(c=>NV[c].lv===LOAI[F.loai]);
+    if(F.st) codes=codes.filter(c=>NV[c].ph===STF[F.st][1]);
+    if(F.lv) codes=codes.filter(c=>NV[c].f===F.lv-1);
+    const alK=st.al&&ATT.find(a=>a[0]===st.al), lc=alK?codes.filter(c=>ALR(NV[c])[st.al]>0):codes;
+    const selCode=codes.includes(st.sel)?st.sel:codes[0]||K.rows[0];
+    const v=NV[selCode], sS=stat(v), dev=v.pr-v.tm, lateP=dev<0, wv=warn(v);
+    const vwz=st.vw||1600;
+    const order={ov:0,t3:1};
+    const ZD={ov:['Tổng quan','Tổng quan','Bức tranh tổng thể, cảnh báo, nhân sự, ngân sách và phân tích theo cấp quản lý'],
+      t3:['Danh sách nhiệm vụ','Danh sách nhiệm vụ KHCN','Thông tin đầy đủ từng nhiệm vụ: đơn vị, chủ nhiệm, trạng thái, thời gian, kinh phí, tiến độ và cảnh báo'],
+      t1:['Chỉ số tổng thể','Các chỉ số tổng thể','Trạng thái chung, nhân sự, ngân sách, sản phẩm và hiệu quả thương mại'],
+      t2:['Cơ cấu và danh mục','Phân tích cơ cấu, danh mục NV KHCN và sản phẩm','Số lượng và kinh phí theo năm; phân bố theo lĩnh vực; sản phẩm theo dạng']};
+    const zh={t1:{no:'',title:'',desc:''},t2:{no:'',title:'',desc:''}}; Object.keys(order).forEach(k=>{const o=order[k]; zh[k]={no:String(o+1).padStart(2,'0'),title:ZD[k][1],desc:ZD[k][2]};});
+    const goTo=id=>()=>{ const el=document.getElementById(id); if(el) window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-64,behavior:"smooth"}); };
+    const zoneNav=Object.keys(order).sort((a,b)=>order[a]-order[b]).map(k=>({no:zh[k].no,label:ZD[k][0],go:goTo('z-'+k)}));
+    // menu
+    const m=st.menu; let menuItems=[], menuTitle='';
+    const setF=(key,i)=>()=>this.setState(s=>({menu:null,f:{...s.f,[key]:i}}));
+    if(m){
+      if(m.key==='role'){ menuTitle='Chọn vai trò'; RG.forEach((g,gi)=>{ menuItems.push({head:true,label:g[0],sub:g[1],bt:gi?'#F0E9E9':'transparent',mt:gi?'4px':'0px'}); ROLES.forEach((r,i)=>{ if(r.g===gi) menuItems.push({label:r.name,sub:r.user+(r.sub?' · '+r.sub:''),on:i===st.role,pick:()=>this.setState({menu:null,role:i,f:{...DEF},af:{...DEF},sel:null})}); }); }); }
+      
+      if(m.key==='time'){ menuTitle=PER[D.per][0]; menuItems=PER[D.per][2].map((t,i)=>({label:(D.per==='ngay'||D.per==='tuan'?'':PER[D.per][0]+' ')+t,on:i===D.time,pick:setF('time',i)})); }
+      else if(m.key==='scope'){ menuTitle='Phạm vi · '+R.name; menuItems=R.scopes.map((s,i)=>({label:s[0],sub:s[3],on:i===D.scope,pick:setF('scope',i)})); }
+      else if(m.key==='loai'){ menuTitle='Loại nhiệm vụ'; menuItems=LOAI.map((t,i)=>({label:t,on:i===D.loai,pick:setF('loai',i)})); }
+      else if(m.key==='lv'){ menuTitle='Lĩnh vực KHCN'; menuItems=['Tất cả'].concat(FIELDS).map((t,i)=>({label:t,on:i===D.lv,pick:setF('lv',i)})); }
+      else if(m.key==='st'){ menuTitle='Trạng thái'; menuItems=STF.map((t,i)=>({label:t[0],on:i===D.st,pick:setF('st',i)})); }
+      menuItems=menuItems.map(o=>o.head?o:({...o,item:true,hasSub:!!o.sub,bg:o.on?'#FFF1F2':'transparent',fg:o.on?'#C81B26':'#1F1A1A',fw:o.on?600:400}));
+    }
+    const fdefs=[['time','Thời gian',D.per==='tuy'?isoVN(D.from)+' – '+isoVN(D.to):(D.pv||PER[D.per][0]+' '+PER[D.per][2][D.time])],['scope','Phạm vi',R.scopes[D.scope][0]],['loai','Loại nhiệm vụ',LOAI[D.loai]],['lv','Lĩnh vực KHCN',D.lv?FIELDS[D.lv-1]:'Tất cả'],['st','Trạng thái',STF[D.st][0]]];
+    const dirty=JSON.stringify(D)!==JSON.stringify(F);
+    // stages
+    const sl=STG.map(x=>x[0]), sc=STG.map(x=>x[2]);
+    const sb=K.stg.map(S), sTot=sb.reduce((a,b)=>a+b,0)||1;
+    // attention
+    const warnCodes=codes.filter(c=>warn(NV[c]));
+    const AL=codes.map(c=>[c,ALR(NV[c])]);
+    const goList=k=>()=>{ this.setState({al:k}); goTo('z-t3')(); };
+    const cl=l=>l.length?l.slice(0,3).map(c=>CODE(c)).join(', ')+(l.length>3?' +'+(l.length-3):''):'Không có nhiệm vụ';
+    const attn=ATT.map(([k,label,icon,ry,rr])=>{const yl=AL.filter(a=>a[1][k]===1).map(a=>a[0]), rl=AL.filter(a=>a[1][k]===2).map(a=>a[0]), all=AL.filter(a=>a[1][k]>0).map(a=>a[0]), yr=!!ry;
+      return {label,icon:ic(icon,18),yr,one:!yr,y:yl.length,r:rl.length,n:all.length,c:k==='vuot'?'#119251':k==='cho'?'#C98500':rl.length?'#D91F2B':'#C98500',note:cl(all),bg:st.al===k?'#FFF1F2':'transparent',go:goList(k),
+        move:e=>this.showTip(e,label,yr?[['Sắp chạm ngưỡng · '+yl.length,ry,'#F2B705'],['Vượt ngưỡng · '+rl.length,rr,'#E3222F']]:[['Số nhiệm vụ',String(all.length)]])};});
+    const attnN=AL.filter(a=>['cham','dt','het','gn','sla'].some(k=>a[1][k]>0)).length;
+    const ns=S(K.ns), pbp=parseInt(K.pb), gan=Math.round(ns*pbp/100);
+    const kp=S(K.kp), dp=parseInt(K.duyet), cp=parseInt(K.chi);
+    const GK={pm:['Chủ nhiệm đề tài',v=>v.pm],tt:['Trung tâm nghiên cứu',v=>v.unit],khoi:['Khối',v=>KHOI(v.unit).split(' - ')[0]],lv:['Lĩnh vực/ngành',v=>FIELDS[v.f]]}, ga=st.ga||'tt';
+    const grp={}; codes.forEach(c=>{const v=NV[c],k=GK[ga][1](v);(grp[k]=grp[k]||[]).push(v);});
+    const PC=[['#1E6FD9','#4A8FE8'],['#F07400','#FF9A3D'],['#FFCF3F','#FFE07F'],['#5AB4F5','#8DCBF8'],['#455A64','#6B808A'],['#1452A8','#3A74C4'],['#C95F00','#E88433'],['#90A4AE','#B6C4CA']];
+    const pies=Object.keys(GK).filter(k=>k!=='pm').map(k=>{const m={};codes.forEach(c=>{const nm=GK[k][1](NV[c]);m[nm]=(m[nm]||0)+1;});const ks=Object.keys(m).sort((x,y)=>m[y]-m[x]),tot=codes.length||1;let acc=0;
+      const items=ks.map((nm,i)=>({name:nm,n:m[nm],pct:Math.round(m[nm]/tot*100)+'%',c:'linear-gradient(135deg,'+PC[i%PC.length][0]+','+PC[i%PC.length][1]+')',c0:PC[i%PC.length][0],c1:PC[i%PC.length][1]}));
+      const stops=items.map(x=>{const s=acc;acc+=x.n/tot*360;return x.c0+' '+s.toFixed(1)+'deg, '+x.c1+' '+acc.toFixed(1)+'deg';});
+      return {title:GK[k][0],items,bg:items.length?'conic-gradient('+stops.join(',')+')':'#EEE'};});
+    const gRows=Object.keys(grp).map(k=>{const l=grp[k],n=l.length,avg=f=>Math.round(l.reduce((a,v)=>a+f(v),0)/n),late=l.filter(v=>ALR(v).cham>0).length,pr=avg(v=>v.pr),db=avg(v=>v.db);
+      return {name:k,n,run:l.filter(v=>v.ph==='Thực hiện').length,late,lc:late?'#C81B26':'#1F1A1A',pr:pr+'%',prW:A?pr+'%':'0%',db:db+'%',dbW:A?db+'%':'0%',dt:fmt(l.reduce((a,v)=>a+v.dt,0))};}).sort((a,b)=>b.n-a.n);
+    // T1
+    const ps=K.pipeS;
+    const t1=[{label:'Trạng thái chung các NV KHCN',span:12,tiles:[['Tổng NV KHCN lũy kế',S(K.tot)],['Đang thực hiện',S(K.run),'#119251'],['Đang xét duyệt',S(ps[0]),'#B7791F'],['Đang nghiệm thu',S(ps[1]),'#B7791F'],['Đang quyết toán',S(ps[2]),'#B7791F']]},
+      {label:'Nhân sự nghiên cứu',span:5,tiles:[['Tổng số nhân sự',S(K.ns)],['Tỉ lệ phân bổ',K.pb]]},
+      {label:'Ngân sách chi nghiên cứu',span:7,tiles:[['KP đã duyệt',fmt(SP(K.kp))+' tỷ'],['Tỉ lệ duyệt / KHN',K.duyet],['Tỉ lệ chi / duyệt',K.chi,'#B7791F']]},
+      {label:'Sản phẩm KHCN và tài sản trí tuệ',span:5,tiles:[['SP đã hoàn thành',SP(K.sp)],['Tài sản trí tuệ',SP(K.ip)]]},
+      {label:'Hiệu quả thương mại',span:7,tiles:[['Tổng doanh thu',fmt(SP(K.revt))+' tỷ','#119251'],['Hiệu quả / chi phí',K.eff]]}]
+      .map(g=>({...g,span:vwz<1100?12:g.span,n:g.tiles.length,tiles:g.tiles.map(x=>({l:x[0],v:String(x[1]),c:x[2]||'#1F1A1A'}))}));
+    const rvd=K.rev[st.rv].map(SP), rmx=Math.max(...rvd,1);
+    // T2 charts
+    const tip=(e,t,rows)=>this.showTip(e,t,rows);
+    const bar=(t,cats,vals,col,o)=>{const max=niceMax(Math.max(...vals)); return {title:t,sub:o.sub,span:o.span,isBar:true,isHbar:false,yt:yTicks(max),cats:cats.map((l,i)=>({label:l,c:col,h:A?(vals[i]/max*100)+'%':'0%',d:(0.15+i*0.05).toFixed(2)+'s',move:e=>tip(e,l,[[o.k,nf(vals[i])+o.u,col]])}))};};
+    const hb=(t,vals,o)=>{const max=Math.max(...vals,1); return {title:t,sub:o.sub,span:o.span,isBar:false,isHbar:true,rows:FIELDS.map((l,i)=>({label:l,v:nf(vals[i])+(o.s||''),c:FCOL[i],w:A?(vals[i]/max*100)+'%':'0%',op:F.lv&&F.lv-1!==i?0.32:1,d:(0.15+i*0.06).toFixed(2)+'s',move:e=>tip(e,l,[[o.k,nf(vals[i])+o.u,FCOL[i]],['Tỷ trọng',Math.round(vals[i]/vals.reduce((a,b)=>a+b,0)*100)+'%']])}))};};
+    const yrs=K.years.map(S), fund=K.fund.map(S);
+    let t2=[bar('Số lượng NV KHCN theo năm bắt đầu',YEARS,yrs,'#1F65EE',{span:6,sub:'Tổng '+yrs.reduce((a,b)=>a+b,0)+' nhiệm vụ',k:'Số nhiệm vụ',u:' NV'}),
+      bar('Tổng kinh phí nghiên cứu theo năm',YEARS,fund,'#E3222F',{span:6,sub:'Đã duyệt · tổng '+fmt(fund.reduce((a,b)=>a+b,0))+' tỷ',k:'Kinh phí',u:' tỷ'}),
+      hb('Phân bố đề tài',K.de.map(S),{span:4,sub:'Theo lĩnh vực · số đề tài',k:'Số đề tài',u:' đề tài'}),
+      hb('Phân bố nhân sự',K.nsn.map(S),{span:4,sub:'Theo lĩnh vực · số người',k:'Nhân sự',u:' người'}),
+      hb('Phân bố kinh phí',K.kpn.map(S),{span:4,sub:'Theo lĩnh vực · tỷ đồng',k:'Kinh phí',u:' tỷ',s:' tỷ'})];
+    t2=t2.map(c=>({...c,span:vwz<800?12:vwz<1280?(c.isBar?12:c.span===4?(c.title==='Phân bố kinh phí'?12:6):c.span):c.span}));
+    const prod=K.prod.map(SP), pt=prod.reduce((a,b)=>a+b,0)||1;
+    const ex=!st.collapsed;
+    const NAV=[{label:"Dashboard",k:"category"},{label:"Việc của tôi",k:"task",badge:String(R.q.length)},{label:"Quản trị KHCN",k:"buildings",chev:true}];
+    const tp=st.tip; const vw=typeof window!=="undefined"?window.innerWidth:1600;
+    const disbList=codes.filter(c=>NV[c].tm>0).sort((a,b)=>NV[a].db/NV[a].tm-NV[b].db/NV[b].tm).slice(0,6).map(c=>{const x=NV[c],w=warn(x);return {n:x.n,code:CODE(c),note:w?'Giải ngân chậm':'Tương xứng',v:x.db+'% / '+x.tm+'%',c:w?'#E3222F':'#1F65EE',w:A?x.db+'%':'0%',tm:x.tm+'%',onClick:()=>this.setState({sel:c})};});
+    return {
+      I, role:R, scopeName:so[0], periodLabel,
+      navRef:this.navRef, navUpd:this.navUpd, navShowL:!!st.navL, navShowR:!!st.navR, navScrollL:()=>{const el=this.navRef.current; if(el) el.scrollBy({left:-Math.max(200,el.clientWidth*0.6),behavior:"smooth"});}, navScrollR:()=>{const el=this.navRef.current; if(el) el.scrollBy({left:Math.max(200,el.clientWidth*0.6),behavior:"smooth"});},
+      openRole:e=>this.openMenu('role',e), goQueue:()=>goPg(1),
+      perTabs:PERK.concat('tuy').map(k=>({label:PER[k][0],bg:D.per===k?'#fff':'transparent',fg:D.per===k?'#C81B26':'#fff',onClick:k==='tuy'?e=>this.openMenu('range',e):()=>this.setState(s=>({f:{...s.f,per:k,time:0},af:{...s.af,per:k,time:0}}))})),
+      alOn:!!alK, alLabel:alK?alK[1]:'', alClear:()=>this.setState({al:null}),
+      gTabs:Object.keys(GK).map(k=>({label:GK[k][0],bg:ga===k?'#fff':'transparent',fg:ga===k?'#C81B26':'#7A6F6F',onClick:()=>this.setState({ga:k})})), pies, gHead:GK[ga][0], gRows, gCols:'minmax(200px,2fr) 80px 110px 100px minmax(120px,1fr) minmax(120px,1fr) 140px',
+      hr:{total:fmt(ns),gan:fmt(gan),kg:fmt(ns-gan),p1:pbp+'%',p2:(100-pbp)+'%',w:A?pbp+'%':'0%'},
+      bd:{kp:fmt(kp),rows:[{l:'Tỉ lệ duyệt',v:dp+'%',c:'#1F65EE',w:A?dp+'%':'0%',note:'Tổng KP đã duyệt '+fmt(kp)+' / Tổng KHN '+fmt(Math.round(kp*100/dp))+' tỷ'},{l:'Tỉ lệ chi',v:cp+'%',c:'#E3222F',w:A?cp+'%':'0%',note:'Tổng đã chi '+fmt(Math.round(kp*cp/100))+' / Tổng đã duyệt '+fmt(kp)+' tỷ'}]},
+      filters:fdefs.map(([k,l,val])=>({label:l,value:val,bd:D[k]!==F[k]?'#fff':'rgba(255,255,255,0.22)',open:e=>{ this.openMenu(k==='time'&&D.per==='tuy'?'range':k,e); if(k==='time'&&D.per!=='tuy') this.setState({pkm:D.per,pky:2026,pkmo:10}); }})),
+      dirty, apply:()=>this.setState(s=>({af:{...s.f}})), reset:()=>this.setState({f:{...DEF},af:{...DEF}}),
+      menuOn:!!m&&m.key!=='range'&&m.key!=='time', ...this.pickVals(m,D,I), ...(()=>{const tpv=st.tpv||D.per, rf=st.rf||D.from||isoAdd(TODAY_ISO,-29), rt=st.rt||D.to||TODAY_ISO, ok=rf&&rt&&rf<=rt;
+        return {timeOn:!!m&&m.key==='range', tPreset:false, tCustom:true,
+        tTabs:PERK.concat('tuy').map(k=>({label:k==='tuy'?'Tùy chọn':PER[k][0],bg:tpv===k?'#fff':'transparent',fg:tpv===k?'#C81B26':'#5E5454',onClick:()=>this.setState({tpv:k})})),
+        tList:tpv==='tuy'?[]:PER[tpv][2].map((t,i)=>{const on=D.per===tpv&&D.time===i;return {label:(tpv==='ngay'||tpv==='tuan'?'':PER[tpv][0]+' ')+t,on,bd:on?'#E3222F':'#EDE7E7',bg:on?'#FFF1F2':'#fff',fg:on?'#C81B26':'#1F1A1A',fw:on?600:400,pick:()=>this.setState(s=>({menu:null,f:{...s.f,per:tpv,time:i}}))};}),
+        tQuick:[['7 ngày qua',-6],['30 ngày qua',-29],['90 ngày qua',-89],['Từ đầu năm','2026-01-01']].map(([l,v])=>({label:l,pick:()=>this.setState({rf:typeof v==='string'?v:isoAdd(TODAY_ISO,v),rt:TODAY_ISO})})),
+        rf, rt, onRf:e=>this.setState({rf:e.target.value}), onRt:e=>this.setState({rt:e.target.value}),
+        rDays:ok?rDaysN(rf,rt)+' ngày · '+isoVN(rf)+' – '+isoVN(rt):'Ngày bắt đầu phải trước ngày kết thúc', rOp:ok?1:0.4,
+        applyRange:()=>{ if(ok) this.setState(s=>({menu:null,f:{...s.f,per:'tuy',time:0,from:rf,to:rt},af:{...s.af,per:'tuy',time:0,from:rf,to:rt}})); }};})(), menuX:m?m.x+'px':'0px', menuY:m?m.y+'px':'0px', menuTitle, menuItems, closeMenu:()=>this.setState({menu:null}),
+      kpis:[['Tổng số nhiệm vụ KHCN',fmt(S(K.tot)),'Lũy kế đến hiện tại','#1F1A1A','#F3EDED','task'],['Đang thực hiện',String(S(K.run)),'Tính từ khi hoàn thành xét duyệt','#1F65EE','#E9F0FE','statusUp'],['Đúng tiến độ',String(S(K.ok)),Math.round(K.ok/K.run*100)+'% số NV đang thực hiện','#119251','#E6F5EC','tick'],['Đang nghiệm thu',String(S(K.stg[2])),'Nhiệm vụ','#C98500','#FFF3D9','doc'],['Mở mới',String(SP(K.nw)),'Trong kỳ '+periodLabel,'#D91F2B','#FFE8EA','calendar']].map(a=>({label:a[0],value:a[1],sub:a[2],color:a[3],iconBg:a[4],icon:ic(a[5],20)})),
+      ord:{...order,t1:9,t2:9}, zh, zoneNav,
+      stages:sb.map((n,i)=>{const act=st.hs===i;return {label:sl[i],n,c:sc[i],w:A?(n/sTot*100)+'%':'0%',d:(0.4+i*0.08)+'s',op:st.hs==null||act?1:0.4,tileBg:act?'#fff':'#F8F4F4',tileBd:act?sc[i]:'transparent',enter:()=>this.setState({hs:i}),leave:()=>this.setState({hs:null,tip:null}),move:e=>this.showTip(e,sl[i]+' · '+STG[i][1],[['Số nhiệm vụ',n+' NV',sc[i]],['Tỷ trọng',Math.round(n/sTot*100)+'%']])};}), stageTotal:sb.reduce((a,b)=>a+b,0),
+      attn, attnCount:attnN,
+      queue:R.q.concat(Q_MORE.filter(x=>!R.q.some(y=>y[1]===x[1]))).sort((p,q)=>pd(p[3])-pd(q[3])).slice(0,5).map(x=>{const d=dn(x[3]);return {title:x[1],sub:x[2],due:d<0?'Trễ '+(-d)+' ngày':d===0?'Hôm nay':x[3].slice(0,5),c:d<0?'#FF6B74':d<=3?'#FFC14D':'#B8ADAD'};}), queueCount:Math.min(5,R.q.length+Q_MORE.filter(x=>!R.q.some(y=>y[1]===x[1])).length),
+      sel:{n:v.n,code:CODE(selCode),phase:TTH[v.ph]||v.ph,budget:fmt(v.dt*1e9),period:v.tu+' – '+v.den,khoi:KHOI(v.unit),pm:v.pm,lv:v.lv,status:sS[0],sBg:sS[1],sFg:sS[2],db:v.db,pr:v.pr,tm:v.tm,
+        dueLabel:v.due+' · '+(dn(v.due)<0?'trễ '+(-dn(v.due))+' ngày':'còn '+dn(v.due)+' ngày'),dueC:dn(v.due)<0?'#D91F2B':'#1F1A1A',
+        warnText:wv?'Chưa tương xứng · đã qua '+v.tm+'% thời gian':'Tương xứng thời gian đã qua',warnC:wv?'#D91F2B':'#119251',
+        devIcon:ic(lateP?'arrowDown':'up',14),devText:(lateP?'Chậm ':'Vượt ')+Math.abs(dev)+'% so với thời gian',devColor:lateP?'#D91F2B':'#119251'},
+      disbTicks:ticks(v.db,v.tm,wv?'#E3222F':'#1F65EE').map((k,i)=>({...k,h:A?k.h:'0%',d:(0.4+i*0.018).toFixed(3)+'s',move:e=>this.showTip(e,k.isRef?'Mốc thời gian đã qua':'Mốc giải ngân '+k.p.toFixed(1).replace('.',',')+'%',[['Giá trị mốc',(v.dt*k.p/100).toFixed(1).replace('.',',')+' tỷ'],['Đã giải ngân',v.db+'% · '+(v.dt*v.db/100).toFixed(1).replace('.',',')+' tỷ',wv?'#E3222F':'#1F65EE'],['Thời gian đã qua',v.tm+'%','#1F1A1A']])})),
+      progTicks:ticks(v.pr,v.tm,lateP?'#F9C02F':'#119251').map((k,i)=>({...k,h:A?k.h:'0%',d:(0.5+i*0.018).toFixed(3)+'s',move:e=>this.showTip(e,k.isRef?'Mốc thời gian đã qua':'Mốc tiến độ '+k.p.toFixed(1).replace('.',',')+'%',[['Thực tế',v.pr+'%',lateP?'#F9C02F':'#119251'],['Thời gian đã qua',v.tm+'%','#1F1A1A'],['Chênh lệch',(dev>0?'+':'')+dev+'%',null,dev>=0?'#7BE0A4':'#FFB0B5']])})),
+      milestones:['Xét duyệt','Thực hiện','Nghiệm thu','Quyết toán'].map((l,i)=>{const cur=['Xét duyệt','Thực hiện','Nghiệm thu','Quyết toán'].indexOf(v.ph);return {label:l,c:i<=cur?'#1F65EE':'#E4E7EC',fg:i===cur?'#1446B0':'#5E5454',fw:i===cur?600:400};}),
+      disbList, warnCount:warnCodes.length,
+      tblWide:vwz>=1280, tblCompact:vwz<1280, tblCols:vwz>=1280?"36px minmax(220px,2.4fr) minmax(150px,1.3fr) 150px 140px minmax(90px,.8fr) minmax(72px,.7fr)":"32px minmax(180px,2.2fr) minmax(120px,1.2fr) 124px minmax(84px,.8fr) minmax(64px,.7fr)",
+      rows:lc.map((c,i)=>{const x=NV[c],s=x.st==='late'?['Trễ hạn','#FFE8EA','#C81B26']:x.ph==='Thực hiện'?['Đúng tiến độ','#E6F5EC','#0E7A43']:[TTH[x.ph]||x.ph,'#FFF4D6','#8A5A00'],w=warn(x),al=ALR(x);return {stt:i+1,alerts:ACH(al),field:FIELDS[x.f],period:x.tu+' – '+x.den,due:x.due,dueC:x.ph==='Thực hiện'&&dn(x.due)<0?'#D91F2B':'#7A6F6F',spi:al.spi==null?'SPI —':'SPI '+al.spi.toFixed(2).replace('.',','),spiC:al.cham===2?'#C81B26':al.cham===1?'#8A5A00':al.vuot?'#0E7A43':'#7A6F6F',n:x.n,code:CODE(c),lv:x.lv,khoi:KHOI(x.unit),pm:x.pm,status:s[0],sBg:s[1],sFg:s[2],budget:fmt(x.dt*1e9),disbW:x.db+'% / '+x.tm+'%',disbT:w?'#C81B26':'#1F1A1A',disbBar:A?x.db+'%':'0%',disbC:w?'#E3222F':'#1F65EE',progW:x.pr+'%',progBar:A?x.pr+'%':'0%',progC:x.st==='late'?'#F9C02F':'#119251',bg:c===selCode?'#FFF4F4':'transparent',onClick:()=>this.setState({sel:c})};}),
+      rowCount:lc.length, noRows:!lc.length, scopeTotal:S(K.total),
+      t1Groups:t1,
+      revTabs:[['dong','Theo dòng'],['nganh','Theo ngành'],['sp','Theo sản phẩm']].map(([k,l])=>({label:l,bg:st.rv===k?'#fff':'transparent',fg:st.rv===k?'#C81B26':'#7A6F6F',onClick:()=>this.setState({rv:k})})),
+      revRows:REVL[st.rv].map((l,i)=>({label:l,v:fmt(rvd[i])+' tỷ',c:FCOL[i],w:A?(rvd[i]/rmx*100)+'%':'0%',move:e=>this.showTip(e,l,[['Doanh thu',fmt(rvd[i])+' tỷ',FCOL[i]],['Tỷ trọng',Math.round(rvd[i]/(rvd.reduce((a,b)=>a+b,0)||1)*100)+'%'],['Kỳ',periodLabel]])})),
+      revTotal:fmt(rvd.reduce((a,b)=>a+b,0)),
+      t2Charts:t2,
+      prods:PRODN.map((p,i)=>({label:p[0],desc:p[1],c:p[2],v:prod[i],pct:Math.round(prod[i]/pt*100)+'%',w:A?(prod[i]/pt*100)+'%':'0%',move:e=>this.showTip(e,p[0]+' · '+p[1],[['Số sản phẩm',String(prod[i]),p[2]],['Tỷ trọng',Math.round(prod[i]/pt*100)+'%'],['Kỳ',periodLabel]])})), prodTotal:pt+' sản phẩm',
+      catalog:SPX.map((p,i)=>({n:p[0],d:p[1],l:p[2],code:CODE(p[3]),y:p[4],ip:p[5],rev:fmt(SP(K.rev.sp[i])),nc:'#1F1A1A'})).concat([{n:'Sản phẩm khác',d:'',l:'',code:'',y:'',ip:'',rev:fmt(SP(K.rev.sp[4])),nc:'#8A7F7F'}]),
+      showLoader:st.loading, loaderOp:st.fading?0:1, mainOp:A?1:0, mainT:A?"none":"translateY(12px)",
+      tipOn:!!tp, tipRef:this.tipRef, tipX:tp?(this._tp||tp).x+"px":"0px", tipY:tp?(this._tp||tp).y+"px":"0px", tipT:tp?this.tipTf((this._tp||tp).x,(this._tp||tp).y):"none", tipTitle:tp?tp.title:"", tipRows:tp?tp.rows:[], hideTip:()=>this.setState({tip:null}),
+      expanded:ex, collapsed:!ex, navW:ex?"284px":"64px",
+      toggleNav:()=>this.setState(s=>({collapsed:!s.collapsed})), toggleLabel:ex?"Thu gọn":"Mở rộng", toggleIcon:ic("chev",18,ex?90:-90), toggleJc:ex?"flex-start":"center",
+      showHome:st.screen!=='dash', isGrid:st.hv!=='list', isList:st.hv==='list',
+      setGrid:()=>this.setState({hv:'grid'}), setList:()=>this.setState({hv:'list'}),
+      gBg:st.hv!=='list'?"#fff":"transparent", gFg:st.hv!=='list'?"#C81B26":"#fff", lBg:st.hv==='list'?"#fff":"transparent", lFg:st.hv==='list'?"#C81B26":"#fff",
+      I_arrow:ic("arrowCircle",20), I_grid:ic("category",16), I_target:ic("target",20), I_list:ic("task",16), I_bell:ic("bell",20), I_people:ic("people",28),
+      mods:[["Người dùng tập trung","Quản lý tài khoản, phân quyền và xác thực tập trung","people","QT"],["Danh mục dùng chung","Danh mục, mã chuẩn dùng chung giữa các phân hệ","category","DM"],["Quản trị khoa học công nghệ","Điều hành nhiệm vụ, đề tài và sản phẩm KHCN","chart","KH",1],["Quản lý nhân công","Theo dõi nhân lực, chấm công và phân bổ nguồn lực","task","NC"],["Đầu tư mua sắm","Kế hoạch đầu tư, gói thầu và hợp đồng mua sắm","money","DT"],["Văn bản & hồ sơ","Lưu trữ, tra cứu văn bản và hồ sơ điện tử","doc","VB"]].slice(0,5).map((m,i)=>{const hv=st.hm===i;return {img:'uploads/Bo_5_icon_phan_he_dong_bo/'+['02_Nguoi_dung_tap_trung','03_Danh_muc_dung_chung','01_Quan_tri_Khoa_hoc_Cong_nghe','04_Quan_ly_nhan_cong_Phan_quyen','05_Dau_tu_mua_sam_Man_hinh'][i]+'.png',icOp:st.hm===i?0:1,iconLg:ic(m[2],44),enter:()=>this.setState({hm:i}),leave:()=>this.setState(s=>s.hm===i?{hm:null}:null),hOp:hv?1:0,gTf:hv?'translateY(0) scale(1)':'translateY(24px) scale(0.85)',cBd:hv?'#7A0F14':'#EDE7E7',numSt:hv?'rgba(255,255,255,0.4)':'#EBDCDC',numFill:hv?'#fff':'transparent',numSt2:hv?'#fff':'rgba(255,255,255,0.45)',icBg2:hv?'#fff':'#FDECEC',tFg:hv?'#fff':'#1F1A1A',dFg:hv?'rgba(255,255,255,0.85)':'#5E5454',lFg:hv?'#fff':'#C81B26',name:m[0],desc:m[1],icon:ic(m[2],28),iconSm:ic(m[2],22),code:m[3],no:String(i+1).padStart(2,'0'),live:!!m[4],tag:m[4]?"Đang mở":"Truy cập",tagBg:m[4]?"#FDECEC":"#F3F0F0",tagFg:m[4]?"#C81B26":"#5E5454",open:()=>{ if(m[4]) this.enterDash(); }, pick:()=>{ if(m[4]) this.enterDash(); else this.setState({modOpen:false}); }, iconXs:ic(m[2],18), pickBg:m[4]?"#FDF3F3":"transparent", pickFw:m[4]?600:500,rowBg:"#fff",rowFg:"#1F1A1A",rowBd:"#EDE7E7",numC:"#D9C6C6",icBg:"#FDECEC",goBg:"#F7EDED",goFg:"#C81B26"};}),
+      I_arrowSm:ic("arrowCircle",16), get feat(){return this.mods.find(m=>m.live);}, get rest(){return this.mods.filter(m=>!m.live);},
+      dashDisp:st.nav===0?"flex":"none", showHs:st.nav===3, ...this.hsVals(ic), ...(PG===2?this.nvVals(ic):{}), showQueue:st.nav===1&&st.qd==null, showDetail:st.nav===1&&st.qd!=null, showTasks:st.nav===2,
+      ...this.workVals(R,codes),
+      goHome:()=>{ if(PG===0) this.setState({screen:'home',modOpen:false}); else location.href=encodeURI('Dashboard Dieu Hanh.dc.html'); }, userDir:ex?"row":"column",
+      modOpen:!!st.modOpen, toggleMod:()=>this.setState(s=>({modOpen:!s.modOpen})), closeMod:()=>this.setState({modOpen:false}), modX:ex?"294px":"74px",
+      nav:(()=>{const op=st.op||{khcn:1}, ak=(st.nk&&!['dash','viec','nv'].includes(st.nk))||(st.nk==='dash'&&st.nav===0)||(st.nk==='viec'&&st.nav===1)||(st.nk==='nv'&&st.nav===2)?st.nk:(st.nav===1?'viec':st.nav===2?'nv':'dash'), out=[];
+        const LX={2:'22px',3:'48px'}, ML={1:'0px',2:'36px',3:'60px'}, CW={2:'12px',3:'10px'};
+        const walk=(arr,lv,anc)=>arr.forEach((n,idx)=>{ if(lv>1&&!ex) return; const kids=n.c&&n.c.length, open=!!(kids&&op[n.k]), act=ak===n.k, inAct=kids&&JSON.stringify(n.c).includes('"'+ak+'"'), last=idx===arr.length-1, L1=lv===1;
+          const lines=[]; for(let d=2;d<lv;d++){ if(anc[d]) lines.push({x:LX[d],b:'-2px'}); } if(lv>1) lines.push({x:LX[lv],b:last?'calc(50% + 12px)':'-2px'});
+          const actLeaf=act&&!kids, openP=kids&&(open&&ex);
+          out.push({label:n.l,hasIcon:L1,icon:L1?ic(n.i,20):null,ml:ex?ML[lv]:'0px',pad:L1?'12px 14px':'10px 14px',lines,tree:lv>1,cx:LX[lv]||'0px',cw:CW[lv]||'0px',
+            fw:actLeaf||openP?600:500,
+            fg:actLeaf?'#C81B26':openP?'#1F1A1A':inAct?'#C81B26':'#2E2626', ic:actLeaf||openP||inAct?'#C81B26':'#4A4040',
+            bg:actLeaf?'#FDECEC':(openP&&L1)?'#F6F0F0':'transparent', hv:actLeaf?'#FDECEC':'#F8F3F3', jc:ex?'flex-start':'center',
+            badge:n.b, showBadge:!!n.b&&ex, showDot:!!n.b&&!ex,
+            showChevron:ex&&(!!kids||(lv>1&&actLeaf)), chev:ic('chev',16,kids?(open?180:0):-90), chC:actLeaf?'#C81B26':openP?'#1F1A1A':'#8A7F7F',
+            onClick:kids?()=>this.setState(s=>{const o={...(s.op||{khcn:1})};arr.forEach(x=>{if(x.k!==n.k&&x.c) o[x.k]=0;});o[n.k]=s.collapsed?1:!o[n.k];return {collapsed:false,op:o};}):()=>{ if(n.s!=null&&n.s!==PG){goPg(n.s);return;} this.setState(n.s!=null?{nk:n.k,nav:n.s,qd:null,nvView:'list'}:{nk:n.k,qd:null}); }});
+          if(open&&ex){ const na={...anc}; na[lv+1]=!last||lv===1?true:false; na[lv]=!last; walk(n.c,lv+1,na);} });
+        walk(NAVT(R),1,{}); return out;})()
+    };
+  }
+}
+</script>
+</body>
+</html>
