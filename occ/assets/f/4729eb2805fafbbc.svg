@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="238" height="12" viewBox="0 0 238 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#232;&#163;&#133;&#233;&#165;&#176;">
+<g id="1 (Stroke)" opacity="0.5" filter="url(#filter0_f_0_23889)">
+<path d="M149.453 7H9.98114L5 5H149.453V7Z" fill-rule="evenodd" clip-rule="evenodd" fill="#3086F3"/>
+</g>
+<path id="1 (Stroke)_2" d="M149.453 8H10.1269L6 5H149.453V8Z" fill-rule="evenodd" clip-rule="evenodd" fill="#2D98B3"/>
+<path id="3 (Stroke)" d="M149.453 7V6H238V7H149.453Z" fill="#F2F4F7" fill-opacity="0.15"/>
+</g>
+<defs>
+<filter id="filter0_f_0_23889" x="0" y="0" width="154.453" height="12" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.5" result="effect1_foregroundBlur_0_23889"/>
+</filter>
+</defs>
+</svg>

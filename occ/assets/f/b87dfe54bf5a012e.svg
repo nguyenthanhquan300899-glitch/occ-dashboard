@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="656.088" height="90.198" viewBox="0 0 656.088 90.198" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Line">
+<use xlink:href="#stroke0_0_23205" stroke="url(#paint0_linear_0_23205)"/>
+<use xlink:href="#stroke0_0_23205" stroke="url(#paint1_linear_0_23205)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_23205" x1="328.044" y1="1.00025" x2="328.044" y2="89.198" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8338EC"/>
+<stop offset="1" stop-color="#4A2086"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_23205" x1="19.0892" y1="3.49734" x2="302.549" y2="465.667" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F9C02F"/>
+<stop offset="1" stop-color="#93711C"/>
+</linearGradient>
+<path id="stroke0_0_23205" d="M1.0001 72.2369L55.5052 79.0214L110.017 89.198H164.522L219.027 75.6291L273.539 50.1875L328.044 29.8341L382.549 23.0497L437.061 29.8341L491.566 40.0108H546.071L600.583 24.7458L655.088 1.00025" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+</svg>
