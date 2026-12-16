@@ -1195,7 +1195,17 @@
       var r = img.getBoundingClientRect(); if (r.width < 3 || r.width > 16) return;
       var k = nameOf(h); if (!hosts[k] || r.left > hosts[k].r.left) hosts[k] = { img: img, r: r };
     });
-    Object.keys(hosts).forEach(function (k) { var w = hosts[k].img.parentElement; if (w) w.classList.add('occ-ping'); });
+    Object.keys(hosts).forEach(function (k) {
+      var w = hosts[k].img.parentElement; if (!w) return;
+      w.classList.add('occ-ping');
+      if (reduce || w.querySelector(':scope > .occ-ring')) return;
+      var ring = document.createElement('span'); ring.className = 'occ-ring';
+      var col = getComputedStyle(w).getPropertyValue('--occ-ring'); if (col) ring.style.borderColor = col;
+      w.appendChild(ring);
+      /* every ring runs on the document clock, so all pulses across charts stay in step */
+      var an = ring.animate([{ transform: 'scale(1)', opacity: .7 }, { transform: 'scale(2.8)', opacity: 0 }], { duration: 1600, easing: 'ease-out', iterations: Infinity });
+      an.startTime = 0;
+    });
   });
 
   var liveBtn = document.querySelector('[data-name="Live indicator"]');
