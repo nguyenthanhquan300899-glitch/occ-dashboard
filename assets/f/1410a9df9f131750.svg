@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Swatch" cx="4" cy="4" r="4" fill="url(#paint0_linear_0_23265)"/>
+<defs>
+<linearGradient id="paint0_linear_0_23265" x1="11.1845" y1="8.71845" x2="2.19046" y2="0.363917" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A1A1A1"/>
+<stop offset="0.506311" stop-color="#9D9D9D"/>
+<stop offset="1" stop-color="#CDCDCD" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

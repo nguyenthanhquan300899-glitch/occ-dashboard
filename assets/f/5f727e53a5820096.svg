@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Swatch" cx="4" cy="4" r="4" fill="url(#paint0_linear_0_23554)"/>
+<defs>
+<linearGradient id="paint0_linear_0_23554" x1="0.777548" y1="-3.89138e-08" x2="7.34031" y2="1.03139" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00738F"/>
+<stop offset="1" stop-color="#065468"/>
+</linearGradient>
+</defs>
+</svg>

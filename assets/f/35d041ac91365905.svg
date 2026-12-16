@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Swatch">
+<circle cx="4" cy="4" r="4" fill="url(#paint0_linear_0_23458)"/>
+<circle cx="4" cy="4" r="4" fill="url(#paint1_linear_0_23458)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_23458" x1="4" y1="0" x2="4" y2="8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8338EC"/>
+<stop offset="1" stop-color="#4A2086"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_23458" x1="0.221244" y1="0.226499" x2="12.3199" y2="2.8864" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F9C02F"/>
+<stop offset="1" stop-color="#93711C"/>
+</linearGradient>
+</defs>
+</svg>

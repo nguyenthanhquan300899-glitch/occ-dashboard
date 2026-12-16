@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="5.36679" height="5.43899" viewBox="0 0 5.36679 5.43899" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="DataPoint">
+<ellipse cx="2.68339" cy="2.71949" rx="2.68339" ry="2.71949" fill="white"/>
+<mask id="stroke0_0_23723" fill="white">
+<path d="M5.36679 2.71949C5.36679 4.22143 4.16539 5.43899 2.68339 5.43899C1.2014 5.43899 0 4.22143 0 2.71949C0 1.21756 1.2014 0 2.68339 0C4.16539 0 5.36679 1.21756 5.36679 2.71949Z"/>
+</mask>
+<ellipse cx="2.68339" cy="2.71949" rx="2.68339" ry="2.71949" stroke-width="1.35975" stroke="#FFB800" stroke-opacity="0.6" mask="url(#stroke0_0_23723)"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="DataPoint">
+<circle cx="4" cy="4" r="4" fill="white"/>
+<circle cx="4" cy="4" r="3" stroke-width="2" stroke="url(#paint0_linear_0_23314)"/>
+<circle cx="4" cy="4" r="3" stroke-width="2" stroke="url(#paint1_radial_0_23314)" stroke-opacity="0.6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_23314" x1="2.34574e-08" y1="2.19829" x2="5.39204" y2="8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#955AF8"/>
+<stop offset="1" stop-color="#663AE9"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_23314" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(4.59254 -3.39819) rotate(69.3625) scale(5.48189 15.1924)">
+<stop stop-color="white" stop-opacity="0.8"/>
+<stop offset="1" stop-color="white" stop-opacity="0.2"/>
+</radialGradient>
+</defs>
+</svg>
