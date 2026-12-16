@@ -1047,7 +1047,6 @@
     vis.forEach(function (c, i) {
       var d = i * 60;
       setTimeout(function () {
-        c.classList.remove('occ-upd'); void c.offsetWidth; c.classList.add('occ-upd');
         if (reduce) return;
         if (/^KPI - /.test(nameOf(c))) kpiNumbers(c).forEach(function (p) { countUp(p, 0.9); });
         else if (nameOf(c) !== 'Chart - 2D Fleet Map') {
