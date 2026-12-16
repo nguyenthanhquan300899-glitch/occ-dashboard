@@ -554,13 +554,22 @@
     var plot = M.pts.reduce(function (a, p) { return { y0: Math.min(a.y0, p.y), y1: Math.max(a.y1, p.y) }; }, { y0: 1e9, y1: -1e9 });
     var gridEl = card.querySelector('[data-name="Plot"],[data-name="ChartAndAxis"]');
     M.h = gridEl ? rectIn(gridEl).h : Math.max(60, plot.y1 - plot.y0);
-    var imgs = $$('img', card).filter(function (el) {
+    var imgs = $$('img, svg', card).filter(function (el) {
+      if (el.tagName.toLowerCase() === 'svg' && (el.parentElement.closest('svg') || el.closest('[data-name="Donut"]'))) return false;
       if (pts.indexOf(el) >= 0) return false;
       var host = el.closest('[data-name]'); var n = host ? nameOf(host) : '';
       if (!/^(Series|Area|Line)/.test(n)) return false;
       var r = el.getBoundingClientRect(); return r.width > 60;
     });
     var jobs = imgs.map(function (img) {
+      if (img.tagName.toLowerCase() === 'svg') {
+        var vb0 = (img.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+        if (vb0.length !== 4) return Promise.resolve();
+        img.style.overflow = 'visible';
+        var ps0 = $$('path', img).map(function (p) { var d = p.getAttribute('d') || ''; return /[a-z]/.test(d.replace(/e[-+]?\d/gi, '')) ? null : { el: p, segs: parsePath(d) }; }).filter(Boolean);
+        if (ps0.length) M.layers.push({ svg: img, vb: vb0, r: rectIn(img), paths: ps0 });
+        return Promise.resolve();
+      }
       var src = img.getAttribute('src');
       return (svgCache[src] || (svgCache[src] = fetch(src).then(function (r) { return r.text(); }).catch(function () { return ''; }))).then(function (t) {
         if (!t || !img.isConnected) return;
