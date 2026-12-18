@@ -785,6 +785,14 @@
   function buildBars(card) {
     var bm = barModel(card), groups = [];
     if (bm) {
+      /* a full-height wrapper holding the bar and its label: scale the bar itself, the label rides on top */
+      bm.marks.forEach(function (k) {
+        var kids = Array.prototype.slice.call(k.el.children), bar = kids.filter(function (c) { return c.tagName === 'DIV'; })[0], lp = kids.filter(function (c) { return c.tagName === 'P'; })[0];
+        if (!bar || !lp || kids.length !== 2) return;
+        var rb = rectIn(bar), rw = rectIn(k.el);
+        if (rb.h >= rw.h * 0.98) return;
+        k.el = bar; k.rc = rb; k.lbl = k.lbl || lp;
+      });
       var byG = {};
       bm.marks.forEach(function (k) { (byG[k.g] = byG[k.g] || []).push(k); });
       Object.keys(byG).forEach(function (g) {
@@ -803,7 +811,12 @@
           var lbls = unit.map(function (k) {
             if (k.lbl) return k.lbl;
             var sb = k.el.nextElementSibling, nm = nameOf(k.el).split(':').pop().trim();
-            return sb && sb.tagName === 'P' && nm && sb.textContent.trim() === nm ? sb : null;
+            if (sb && sb.tagName === 'P' && nm && sb.textContent.trim() === nm) return sb;
+            var own = /:/.test(nameOf(k.el)) ? numOf(nameOf(k.el).split(':').pop()) : null;
+            var cp = own != null && Array.prototype.filter.call(k.el.children, function (c) { return c.tagName === 'P' && numOf(c.textContent) === own; })[0];
+            if (cp) return cp;
+            var pn = k.el.parentElement && nameOf(k.el.parentElement), pv = pn && /:/.test(pn) ? numOf(pn.split(':').pop()) : null;
+            return sb && sb.tagName === 'P' && pv != null && numOf(sb.textContent) === pv ? sb : null;
           }).filter(function (p, i, a) { return p && a.indexOf(p) === i; });
           lbls.forEach(function (p) { if (!p.hasAttribute('data-orig')) p.setAttribute('data-orig', p.textContent.trim()); });
           groups.push({ els: unit.map(function (k) { return k.el; }), v: v, len: v ? uu.y1 - uu.y0 : uu.x1 - uu.x0, lbls: lbls, k: 1 });
@@ -1034,8 +1047,26 @@
       if (tb && vals.length) tb.textContent = 'TB: ' + (vals.reduce(function (a, b) { return a + b; }, 0) / vals.length).toFixed(1) + '%';
     });
   }
+  /* OTP sân bay: an airport blinks while both its OTP đi and OTP đến are under target */
+  function otpMiss() {
+    $$('[data-name="Sân bay - cuộn"]').forEach(function (sc) {
+      var plot = sc.closest('[data-name="Vùng biểu đồ"]') || sc.parentElement, tg = {};
+      $$('[data-name^="MT OTP "]', plot).forEach(function (t) { var m = nameOf(t).match(/^MT (OTP \S+) ([\d.]+)%/); if (m) tg[m[1]] = +m[2]; });
+      Array.prototype.forEach.call(sc.children, function (g) {
+        var v = {};
+        $$('[data-name*=" - OTP "]', g).forEach(function (b) {
+          var key = (nameOf(b).match(/ - (OTP \S+):/) || [])[1], lp = b.querySelector('p');
+          if (key) v[key] = numOf(lp ? lp.textContent : nameOf(b).split(':').pop());
+        });
+        var miss = tg['OTP đi'] != null && tg['OTP đến'] != null && v['OTP đi'] < tg['OTP đi'] && v['OTP đến'] < tg['OTP đến'];
+        g.classList.toggle('occ-miss', !!miss);
+      });
+    });
+  }
+  otpMiss();
   function refresh() {
     updateAircraft();
+    setTimeout(otpMiss, 1300);
     updateCrew();
     updateRoutes();
     var live = document.querySelector('[data-name="Live indicator"]');
